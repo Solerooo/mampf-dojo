@@ -462,6 +462,15 @@ const xp = page => page.evaluate(() => berechneSpielstand(Z).xp);
   await geheZu(page, 'woche');
   await foto(page, '21-dark-woche');
 
+  console.log('\n12) Neues Icon: Backup gleich beim ersten Start');
+  {
+    const soll = await page.evaluate(() => { const o = JSON.parse(exportiereDaten(Z)); o.daten.einstellungen.start = 'aus'; return { datei: JSON.stringify(o), xp: SP.xp, r: Z.leben.routinen.length, w: Z.wochen.length }; });
+    const k2 = await browser.newContext({ viewport: { width: 393, height: 852 }, isMobile: true, hasTouch: true, colorScheme: 'dark', locale: 'de-DE', timezoneId: 'Europe/Berlin', serviceWorkers: 'block' }), p2 = await k2.newPage(); p2.on('pageerror', e => fehler.push(e.message));
+    await p2.goto(BASIS); await p2.waitForSelector('[data-a="ob-weiter"]'); await foto(p2, '22-erster-start'); await lesbar(p2, 'Erster Start'); await p2.setInputFiles('#import-datei', { name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(soll.datei) });
+    await p2.waitForSelector('#nav [data-tab="heute"]'); const ist = await p2.evaluate(() => ({ xp: SP.xp, r: Z.leben.routinen.length, w: Z.wochen.length }));
+    pruefe(ist.xp === soll.xp && ist.r === soll.r && ist.w === soll.w, `Backup ohne Fragen übernommen (${ist.xp} XP, ${ist.r} Gewohnheiten)`); await p2.reload(); await p2.waitForSelector('#nav [data-tab="heute"]'); pruefe(await p2.evaluate(() => SP.xp) === soll.xp, 'bleibt nach Neustart erhalten'); await k2.close();
+  }
+
   console.log('\nKonsolenfehler: ' + (fehler.length ? fehler.join('\n') : 'keine'));
   if (fehler.length) nichtOk++;
   console.log(`\nErgebnis: ${ok} ok, ${nichtOk} Fehler`);

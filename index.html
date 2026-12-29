@@ -893,7 +893,7 @@ textarea { width: 100%; border: 0; border-bottom: 2px solid var(--tinte-a); bord
 /* ---------------------------------------------------------------------
    App-Version: Bei JEDER Änderung hier UND in sw.js (VERSION) erhöhen!
    --------------------------------------------------------------------- */
-const APP_VERSION = '2.2.0';
+const APP_VERSION = '2.2.1';
 
 /* Supermarkt-Abteilungen in Lauf-Reihenfolge (Einkaufsliste wird so sortiert) */
 const ABTEILUNGEN = [
@@ -4547,7 +4547,7 @@ function renderOnboarding() {
     inhalt = `<div class="ob-hero speed">${maskottchen('freut', 'gross')}</div>
       <h1 class="titel-mega">DOJO</h1>
       <p class="ob-lead">Dein Leben als Training. Jeder Muskel hat ein Level, jede Mahlzeit, jede Seite und jede Einheit bringt dich weiter.</p>
-      `;
+      <label class="btn btn-ghost voll" for="import-datei">Ich habe ein Backup</label><input type="file" id="import-datei" accept=".json,application/json" hidden>`;
   } else if (s === 1) {
     inhalt = `<h2 class="titel">Deine Daten</h2><p class="muted">Schon vorausgefüllt – einfach anpassen.</p>
       <label class="feld"><span>Wie soll ich dich nennen?</span><input type="text" maxlength="24" value="${esc(o.name)}" data-ob="name" placeholder="Dein Name (optional)" autocomplete="given-name"></label>
@@ -5324,6 +5324,11 @@ function importieren(input) {
   leser.onload = () => {
     try {
       const neu = importiereDaten(String(leser.result));
+      if (!Z.profil) { // Frisch eingerichtete App: Backup direkt übernehmen, ohne Fragen. Bilder und Fotos stecken nicht im Backup.
+        if (!neu.profil) { toast('Die Datei enthält nur Ziele. Richte die App erst ein und lade sie danach.', 'fehler'); input.value = ''; return; }
+        Z = neu; Z.leben.bilder = Z.leben.bilder.filter(b => bildSrc(b)); Z.leben.fotoAm = null; PREIS_OVERRIDES = Z.preise || {}; initRezepte(); UI.ob = null; UI.obSchritt = 0; UI.spruch = null; UI.wocheId = null; UI.tab = 'heute'; aktualisiereZiele(Z); merkeTag(Z, berechneSpielstand(Z));
+        speichern(); render(); scrollTo(0, 0); toast('Willkommen zurück. Dein Backup ist drin.', 'erfolg'); return;
+      }
       frage('Backup dazuladen? Beide Stände werden zusammengeführt, deine Einträge hier bleiben erhalten.', 'Dazuladen', () => {
         Z = verschmelze(Z, neu); Z.leben.bilder = Z.leben.bilder.filter(b => bildSrc(b)); PREIS_OVERRIDES = Z.preise || {}; initRezepte(); UI.spruch = null; UI.wocheId = null; aktualisiereZiele(Z); merkeTag(Z, berechneSpielstand(Z));
         speichern(); render(); toast('Backup ist drin.', 'erfolg');
