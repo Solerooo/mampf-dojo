@@ -36,13 +36,27 @@ async function kleineTapZiele(page, wo) {
   });
   pruefe(klein.length === 0, `${wo}: alle Tap-Ziele ≥ 44 px` + (klein.length ? ' → ' + klein.slice(0, 6).join(' | ') : ''));
 }
-/* Wege durch die App: Leiste unten, Rang-Knopf, Werkzeuge */
+/* Schrift gegen ihren Grund, während das Handy selbst im Dunkelmodus läuft (Kontrast mindestens 4,5, groß 3) */
+async function lesbar(page, wo) {
+  const schwach = await page.evaluate(() => {
+    const zahlen = c => (c.match(/[\d.]+/g) || []).map(Number), lin = c => (c /= 255) <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4, hell = p => .2126 * lin(p[0]) + .7152 * lin(p[1]) + .0722 * lin(p[2]);
+    const out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let t;
+    while ((t = w.nextNode())) {
+      const el = t.parentElement; if (!t.textContent.trim() || el.closest('#toast-root, #overlay-root, .xp-float') || !el.checkVisibility || !el.checkVisibility() || ['SCRIPT', 'STYLE', 'OPTION'].includes(el.tagName) || el.closest('svg')) continue;
+      let deck = 1, grund = null; for (let e = el; e; e = e.parentElement) { const s = getComputedStyle(e); deck *= +s.opacity; if (!grund) { if (s.backgroundImage !== 'none' || (e !== el && e.querySelector(':scope > .held-figur, :scope > img')) || getComputedStyle(e, '::before').backgroundImage !== 'none') { grund = 'bild'; break; } const g = zahlen(s.backgroundColor); if (g.length === 3 || g[3] === 1) grund = g; } }
+      if (!grund || grund === 'bild') continue; const s = getComputedStyle(el), f = zahlen(s.color), a = (f[3] == null ? 1 : f[3]) * deck, m = [0, 1, 2].map(i => f[i] * a + grund[i] * (1 - a)), x = hell(m), y = hell(grund), k = (Math.max(x, y) + .05) / (Math.min(x, y) + .05), px = parseFloat(s.fontSize);
+      if (k < (px >= 24 ? 3 : 4.45)) out.push(t.textContent.trim().slice(0, 24) + ' ' + k.toFixed(1));
+    }
+    return out;
+  });
+  pruefe(!schwach.length, `${wo}: alles lesbar im Dunkelmodus` + (schwach.length ? ` → ${schwach.length}: ` + schwach.slice(0, 5).join(' | ') : ''));
+}
+/* Wege durch die App: Leiste unten, Rang-Knopf, Mehr */
 async function geheZu(page, tab) {
   if (tab === 'profil') return page.click('.rang-knopf');
-  if (['heute', 'koerper', 'einblicke', 'leben'].includes(tab)) return page.click(`#nav [data-tab="${tab}"]`);
-  await page.click('#nav [data-a="werkzeuge"]');
-  await page.click(`.werkzeuge [data-tab="${['woche', 'rezepte'].includes(tab) ? 'tag' : tab}"]`);
-  if (['woche', 'rezepte'].includes(tab)) await page.click(`.unter [data-tab="${tab}"]`);
+  if (['heute', 'tag', 'training', 'koerper'].includes(tab)) return page.click(`#nav [data-tab="${tab}"]`);
+  if (['woche', 'einkauf', 'rezepte'].includes(tab)) { await page.click('#nav [data-tab="tag"]'); return page.click(`.unter [data-tab="${tab}"]`); }
+  await page.click('#nav [data-a="mehr"]'); await page.click(`.mehr [data-tab="${tab}"]`);
 }
 const xp = page => page.evaluate(() => berechneSpielstand(Z).xp);
 
@@ -50,7 +64,7 @@ const xp = page => page.evaluate(() => berechneSpielstand(Z).xp);
   const browser = await chromium.launch();
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
-    locale: 'de-DE', timezoneId: 'Europe/Berlin', colorScheme: 'light', acceptDownloads: true,
+    locale: 'de-DE', timezoneId: 'Europe/Berlin', colorScheme: 'dark', acceptDownloads: true,
     permissions: ['clipboard-read', 'clipboard-write'],
   });
   const page = await context.newPage();
@@ -332,9 +346,9 @@ const xp = page => page.evaluate(() => berechneSpielstand(Z).xp);
   await page.click('.gw-info[data-id="dusche"]'); await page.click('[data-a="gw-aus"]'); await warte(100); pruefe(await offen('dusche') === 0, 'überspringen klappt');
   await page.click('[data-a="gw-filter"][data-wert="aus"]'); await page.click('[data-a="gw-wieder"]'); await page.click('[data-a="gw-filter"][data-wert="offen"]'); pruefe(await offen('dusche') === 1, 'und wieder aufnehmen');
   await page.click('.gw-info[data-id="dusche"]'); await page.click('[data-a="gw-aendern"]'); await page.fill('#f-gwname', 'Eiskalt duschen'); await page.click('form[data-form="gewohnheit"] button[type="submit"]'); pruefe((await page.textContent('.gw-liste')).includes('Eiskalt duschen'), 'Gewohnheit umbenannt');
-  await page.click('#nav [data-a="werkzeuge"]'); await warte(350); await foto(page, '17h-werkzeuge'); pruefe(await page.locator('.werkzeuge li').count() === 12, 'zwölf Werkzeuge'); await page.click('.werkzeuge [data-a="atem-auf"]'); await warte(500); await foto(page, '17i-atem'); await page.click('[data-a="atem-stop"]');
-  await page.click('#nav [data-a="werkzeuge"]'); await page.click('.werkzeuge [data-a="vokabeln"]'); for (let i = 0; i < 5; i++) { await page.click('[data-a="vok-auf"]'); await page.click('[data-a="vok-antwort"][data-wert="1"]'); } pruefe((await page.textContent('.sheet')).includes('5 von 5'), 'Vokabelrunde'); await zu();
-  await page.evaluate(() => navigator.clipboard.writeText('Schritte: 7.250\nGewicht: 63,9 kg')); await page.click('#nav [data-a="werkzeuge"]'); await page.click('.werkzeuge [data-a="health-auf"]'); await warte(350); await foto(page, '17i2-health'); await kleineTapZiele(page, 'Health'); await page.click('[data-a="health-ein"]'); await warte(300);
+  await page.click('#nav [data-a="mehr"]'); await warte(350); await foto(page, '17h-mehr'); pruefe(await page.locator('.mehr li').count() === 13 && await page.locator('.mehr small').count() === 13, 'Mehr: 13 Einträge, jeder mit Erklärung'); await lesbar(page, 'Mehr'); await kleineTapZiele(page, 'Mehr'); await page.click('.mehr [data-a="atem-auf"]'); await warte(500); await foto(page, '17i-atem'); await page.click('[data-a="atem-stop"]');
+  await page.click('#nav [data-a="mehr"]'); await page.click('.mehr [data-a="vokabeln"]'); for (let i = 0; i < 5; i++) { await page.click('[data-a="vok-auf"]'); await page.click('[data-a="vok-antwort"][data-wert="1"]'); } pruefe((await page.textContent('.sheet')).includes('5 von 5'), 'Vokabelrunde'); await zu();
+  await page.evaluate(() => navigator.clipboard.writeText('Schritte: 7.250\nGewicht: 63,9 kg')); await page.click('#nav [data-a="mehr"]'); await page.click('.mehr [data-a="health-auf"]'); await warte(350); await foto(page, '17i2-health'); await kleineTapZiele(page, 'Health'); await page.click('[data-a="health-ein"]'); await warte(300);
   pruefe(await page.evaluate(() => Z.leben.health[heute()].schritte === 7250 && aktuellesGewicht(Z) === 63.9), 'Health-Werte aus der Zwischenablage übernommen'); await zu();
   await geheZu(page, 'einblicke'); for (const w of ['werte', 'dran', 'weg']) { await page.click(`[data-a="einblick"][data-wert="${w}"]`); await foto(page, '17j-einblicke-' + w, true); await keinHorizontalScroll(page, 'Einblicke ' + w); await kleineTapZiele(page, 'Einblicke ' + w); }
   await geheZu(page, 'koerper'); await warte(1300); await foto(page, '17k-koerper', true); await keinHorizontalScroll(page, 'Körper'); await kleineTapZiele(page, 'Körper');
@@ -344,6 +358,9 @@ const xp = page => page.evaluate(() => berechneSpielstand(Z).xp);
   await geheZu(page, 'leben'); await page.click('[data-a="ziel-auf"]'); await page.fill('#f-ziel', 'Testziel'); await page.click('form[data-form="ziel"] button[type="submit"]'); await warte(100); await page.click('.ziel-ok'); await warte(150); await zu(); pruefe(await page.evaluate(() => Z.leben.ziele[0].fertig === heute()), 'Ziel angelegt und geschafft');
   await foto(page, '17l-ziele', true); await page.click('.karte[data-id="kopf"]'); pruefe((await page.textContent('#main')).includes('Japanisch'), 'Bereich Kopf öffnet'); await keinHorizontalScroll(page, 'Bereich');
   await zu();
+  pruefe((await page.locator('#nav .nav-name').allTextContents()).join() === 'Heute,Essen,Training,Körper,Mehr', 'Leiste: Heute, Essen, Training, Körper, Mehr');
+  for (const [tab, name] of [['heute', 'Heute'], ['tag', 'Essen'], ['woche', 'Woche'], ['einkauf', 'Einkauf'], ['rezepte', 'Rezepte'], ['training', 'Training'], ['koerper', 'Körper'], ['leben', 'Ziele'], ['einblicke', 'Einblicke'], ['profil', 'Profil']]) { await geheZu(page, tab); await warte(250); await lesbar(page, name); }
+  await geheZu(page, 'heute');
   const xpVorReset2 = await xp(page);
   await geheZu(page, 'profil');
   await page.evaluate(() => { document.querySelectorAll('details[data-id="daten"]').forEach(d => { d.open = true; }); });

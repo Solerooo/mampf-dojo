@@ -75,6 +75,7 @@ pruefe(!/https?:\/\/(cdn|fonts|unpkg|cdnjs)/.test(html) && !/<script[^>]+src=/.t
 /* ------------------------------------------------------------------ */
 abschnitt('2) Version');
 const swVersion = (fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8').match(/const VERSION = '([^']+)'/) || [])[1];
+pruefe(!/prefers-color-scheme/.test(fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')), 'Farben hängen nicht am Dunkelmodus des Handys');
 pruefe(swVersion === A.APP_VERSION, `APP_VERSION (${A.APP_VERSION}) = sw.js VERSION (${swVersion})`);
 const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'manifest.webmanifest'), 'utf8'));
 pruefe(manifest.icons.some(i => i.purpose === 'maskable') && manifest.icons.some(i => i.sizes === '512x512') && manifest.icons.some(i => i.sizes === '192x192'), 'Manifest: Icons 192/512 + maskable');

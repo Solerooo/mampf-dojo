@@ -25,6 +25,9 @@ Live: https://solerooo.github.io/mampf-dojo/ (GitHub Pages, Branch `main`, Root)
 ## Design-System „Tusche“ (seit 2.0.0)
 - Hellgrauer Grund, schwarze Tinte, tiefrote Tafeln mit abgeschnittenen Ecken (`clip-path`). **Rot ist der einzige Akzent.**
   Der Block „DOJO 2 – TUSCHE“ im `<style>` überschreibt die älteren Regeln davor. Dunkel: `:root[data-nacht]`.
+  **Nie `prefers-color-scheme` benutzen:** Hell/Dunkel kommt nur aus der Einstellung in der App. Roter Text: `--rot-t`, rote Flächen: `--rot-a`.
+  `tests/e2e.js` läuft im Dunkelmodus und misst auf jeder Seite den Kontrast (`lesbar`).
+- Leiste unten: Heute, Essen, Training, Körper, Mehr (`TABS`). Alles Weitere steht mit Erklärung im Blatt „Mehr“ (`mehrSheet`).
 - Schriften lokal: `Anton` (Überschriften, Zahlen, Knöpfe), `DMSerif` (Sprüche), `DelaSFX` nur für die japanischen Zeichen in
   der Oberfläche. Neue Kanji/Katakana in Knöpfen oder Kacheln → Schrift neu subsetten, sonst fehlen Zeichen.
 - Überschriften mit `zieh()` (äußere Buchstaben gestreckt). Keine Emojis: `ohneBunt()` entfernt Bildzeichen aus den alten Texten.
