@@ -406,7 +406,7 @@ input[type=range] { width: 100%; accent-color: var(--pink); min-height: 44px; }
 .tipps li { margin: 6px 0; }
 
 /* ---------- Bottom-Sheet ---------- */
-.sheet-hintergrund { position: fixed; inset: 0; background: rgba(12, 6, 26, .6); z-index: 40; animation: einblenden .2s; }
+.sheet-hintergrund { position: fixed; inset: 0; background: rgba(13, 11, 11, .68); z-index: 40; animation: einblenden .2s; }
 .sheet {
   position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 480px; max-height: 88vh; max-height: 88dvh;
   overflow-y: auto; overscroll-behavior: contain; background: var(--papier); color: var(--text); border: 4px solid var(--tusche); border-bottom: 0;
@@ -812,6 +812,67 @@ textarea { width: 100%; border: 0; border-bottom: 2px solid var(--tinte-a); bord
 .boss .muted, .boss .muted.klein { color: #5F5B58; }
 .wochen-punkte .halb i { color: var(--grund); }
 .overlay-kana { color: #FF7A7E; }
+
+/* =====================================================================
+   AB 2.2.0
+   ===================================================================== */
+/* Japanisch-Streifen und Titel */
+.jp-streif { display: grid; grid-template-columns: auto 1fr 26px; gap: 12px; align-items: center; width: 100%; min-height: 48px; margin: -4px 0 -14px; padding: 6px 12px; border: 0; border-left: 5px solid var(--rot-a); background: var(--blatt); color: var(--text); text-align: left; font: 500 15px/1.25 var(--font); cursor: pointer; }
+.jp-streif b { font: 700 23px/1.1 "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif; white-space: nowrap; } .jp-streif i { font-style: normal; font-weight: 700; margin-right: 4px; } .jp-streif svg, .lek-karte svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.klingt { animation: klingt .5s; } @keyframes klingt { 30% { transform: scale(1.03); } }
+.held { position: relative; } .titel-jp { position: absolute; right: 0; top: 10px; margin: 0; display: grid; justify-items: center; gap: 4px; } .titel-jp b { writing-mode: vertical-rl; font: 700 25px/1.1 "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif; color: #fff; background: var(--rot-a); padding: 8px 5px; } .titel-jp span { font-size: 13px; font-weight: 600; color: var(--grau); }
+
+/* Gewohnheiten: beschriftete Knöpfe */
+.gw { grid-template-columns: 1fr 116px; min-height: 92px; } .gw-info { align-self: stretch; } .gw-info img { height: 100%; min-height: 92px; } .gw-info > span { padding: 8px 0; }
+.gw-rechts { display: grid; gap: 6px; padding: 8px 10px 8px 0; align-content: center; } .gw-tun, .gw-fertig { min-height: 46px; width: 100%; border: 0; padding: 4px 6px; display: grid; place-content: center; justify-items: center; font: 700 15px/1.15 var(--font); cursor: pointer; touch-action: manipulation; background: var(--blatt-2); color: var(--text); clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px)); }
+.sheet .gw-tun { background: none; } .gw-haupt { background: linear-gradient(100deg, #7A0D13, #B5121B 70%) !important; color: #fff !important; } .gw-tun small, .gw-fertig small { font: 600 13px/1.2 var(--font); } .gw-tun:disabled, .gw-fertig:disabled { opacity: 1; color: var(--grau) !important; background: var(--blatt-2) !important; } .gw.ok .gw-tun { background: none; gap: 5px; }
+.sheet .gw { grid-template-columns: 1fr 64px; min-height: 84px; } .sheet .gw-info img { min-height: 84px; } .sheet .gw-tun { height: 100%; }
+/* Siegel nach „Erledigt“ */
+.siegel { position: fixed; z-index: 36; pointer-events: none; animation: siegel-weg .34s 1.12s cubic-bezier(.5, 0, 1, .6) both; } .siegel > .gw, .siegel > .wichtig { height: 100%; margin: 0; list-style: none; } .siegel-text { position: absolute; inset: 0; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 0 18px; background: linear-gradient(100deg, #3B0508, #B5121B 75%); color: #fff; clip-path: var(--ecke-k); animation: siegel-auf .24s cubic-bezier(.2, .9, .3, 1) both; }
+.siegel-text b { font: 400 27px/1 var(--font-display); } .siegel-text em { font: 400 24px/1 var(--font-display); animation: siegel-xp .5s .3s cubic-bezier(.2, 1.6, .4, 1) both; } .siegel-stempel { width: 58px; height: 58px; display: grid; place-items: center; background: #fff; color: #B5121B; font-size: 34px; transform: rotate(-8deg); animation: stempel .26s .12s cubic-bezier(.3, 0, .2, 1) both; }
+@keyframes siegel-auf { from { clip-path: polygon(0 0, 0 0, 0 0, 0 100%, 0 100%, 0 100%); } to { clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px)); } } @keyframes stempel { from { transform: scale(2.6) rotate(14deg); opacity: 0; } 60% { opacity: 1; } to { transform: rotate(-8deg); } } @keyframes siegel-xp { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } } @keyframes siegel-weg { to { transform: translateX(105%); opacity: 0; } }
+
+/* Das Wichtigste, Abend, Fotos */
+.wichtig { background: #0D0B0B; color: #fff; padding: 18px 20px 14px; clip-path: var(--ecke); } .wichtig p { margin: 0; font-size: 15px; color: #D9D5D1; } .wichtig h2 { font: 400 29px/1.12 var(--font-display); margin: 6px 0 12px; overflow-wrap: anywhere; } .wichtig .knopf-reihe { align-items: center; margin: 0; } .wichtig .btn-text { flex: 0 0 auto; color: #fff; } .wichtig .btn { flex: 1; background: #fff; color: #0D0B0B !important; min-height: 54px; }
+.wichtig.frage-wichtig { background: var(--blatt); color: var(--text); padding: 16px 18px; } .wichtig.frage-wichtig label { font: 400 22px/1.2 var(--font-display); } .wichtig.frage-wichtig div { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 10px; } .wichtig.frage-wichtig .btn { background: var(--gelb); color: #fff !important; } :root[data-nacht] .wichtig:not(.frage-wichtig) { background: #F3F1EE; color: #0D0B0B; } :root[data-nacht] .wichtig:not(.frage-wichtig) p { color: #5F5B58; } :root[data-nacht] .wichtig:not(.frage-wichtig) .btn { background: #0D0B0B; color: #fff !important; } :root[data-nacht] .wichtig:not(.frage-wichtig) .btn-text { color: #0D0B0B; } :root[data-nacht] .wichtig.frage-wichtig .btn { color: #0D0B0B !important; }
+.abend-karte, .foto-karte { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; padding: 18px; background: var(--blatt); clip-path: var(--ecke); } .abend-karte { background: linear-gradient(120deg, #0D0B0B, #3B0508); color: #fff; } .abend-karte h2, .foto-karte h2 { font: 400 24px/1.1 var(--font-display); margin: 0 0 4px; } .abend-karte p, .foto-karte p { margin: 0; font-size: 15px; } .foto-karte p { color: var(--grau); } .abend-karte .btn { background: #fff; color: #0D0B0B !important; }
+.quote-kopf .riesig small { font-size: 30px; } .saetze { list-style: none; margin: 10px 0 0; padding: 0; } .saetze li { position: relative; border-top: 1px solid var(--strich); padding: 14px 44px 14px 0; } .saetze p { font: 400 21px/1.25 var(--serif); margin: 2px 0 4px; } .saetze .motiv-j { font-size: 19px; } .saetze small { color: var(--grau); font-size: 14px; } .saetze .btn-x { position: absolute; right: 0; top: 8px; min-width: 44px; min-height: 44px; }
+.motiv-titel { font: 600 14px/1 var(--font); margin: 0 0 14px; color: var(--rot-a); } .motiv-text .motiv-tun { margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid rgba(13, 11, 11, .16); font: 500 16px/1.4 var(--font); } .motiv-knoepfe { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 4px 0 0 20px; } .motiv-knoepfe .btn-text { color: inherit; } .mit-bild .motiv-titel { color: #fff; } .mit-bild .motiv-text .motiv-tun { border-color: rgba(255, 255, 255, .3); } .mit-bild .motiv-knoepfe { position: relative; margin: 0; padding: 6px 20px 12px 38px; background: rgba(13, 5, 5, .88); }
+
+/* Kalorienlücke, Prüfungen, Arbeit */
+.luecke ul, .pruefungen, .arbeit ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .luecke button { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; min-height: 72px; border: 0; padding: 10px 16px; background: var(--blatt); color: var(--text); text-align: left; font: inherit; cursor: pointer; clip-path: var(--ecke-k); } .luecke b { display: block; font-size: 17px; line-height: 1.2; } .luecke small { display: block; font-size: 14px; line-height: 1.3; color: var(--grau); } .luecke em { font: 400 21px/1.1 var(--font-display); text-align: right; white-space: nowrap; } .luecke em small { font: 500 13px/1.3 var(--font); } .luecke button:active { background: var(--blatt-2); }
+.pruefungen li { display: grid; grid-template-columns: 64px 1fr 48px; gap: 14px; align-items: center; background: var(--blatt); padding: 0 12px 0 0; min-height: 76px; clip-path: var(--ecke-k); } .pruefungen img { width: 64px; height: 100%; min-height: 76px; object-fit: cover; } .pruefungen b { display: block; font-size: 16px; line-height: 1.25; } .pruefungen small { font-size: 14px; color: var(--grau); } .pruefungen li > span { padding: 8px 0; } .pruefungen em { font: 400 21px/1.1 var(--font-display); text-align: center; } .pruefungen em small { display: block; font: 600 13px/1.2 var(--font); } .pruefungen .ok img { filter: grayscale(1); }
+.arbeit li { display: grid; grid-template-columns: 62px 1fr auto; gap: 10px; align-items: center; background: var(--blatt); padding: 8px 10px 8px 16px; clip-path: var(--ecke-k); } .arbeit li > b { font: 400 40px/1 var(--font-display); } .arbeit li > span { font-weight: 700; font-size: 17px; } .arbeit li div { display: flex; gap: 6px; } .arbeit li button { width: 52px; height: 52px; border: 0; background: var(--blatt-2); color: var(--text); font: 700 24px/1 var(--font); cursor: pointer; touch-action: manipulation; } .arbeit li button:disabled { color: var(--grau); } .arbeit li .plus { width: 72px; background: linear-gradient(100deg, #7A0D13, #B5121B 70%); color: #fff; } .arbeit .status { margin-top: 18px; } .arbeit-ziel { display: grid; grid-template-columns: 1fr 88px auto; gap: 8px; align-items: center; margin-top: 14px; font-weight: 600; }
+
+/* Japanisch heute, Tafel */
+.jp-neu { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; } .jp-neu button { border: 0; background: var(--blatt); color: var(--text); padding: 14px 10px; display: grid; justify-items: center; gap: 4px; cursor: pointer; clip-path: var(--ecke-k); } .jp-neu b { font: 700 58px/1.1 "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif; } .jp-neu span { font: 700 18px/1.2 var(--font); } .jp-neu em { font: 400 19px/1.2 var(--serif); } .jp-neu .jp-wort { grid-column: 1 / -1; } .jp-wort b { font-size: 38px; } .jp-neu > button:first-child:nth-last-child(2) { grid-column: 1 / -1; }
+.jp-tipp { margin: 0 0 12px; font-size: 16px; } .jp-tipp b { font-size: 24px; } .jp-raster { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; } .jp-raster button { min-height: 62px; border: 0; background: var(--blatt-2); color: var(--text); display: grid; place-content: center; justify-items: center; cursor: pointer; padding: 0; } .jp-raster b { font: 700 27px/1.15 "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif; } .jp-raster small { font-size: 13px; } .jp-raster .kann { background: var(--rot-a); color: #fff; } .jp-raster .an { outline: 3px solid var(--text); outline-offset: -3px; }
+
+/* Vollbild: Lektion und Tagesstart */
+.vollbild { position: fixed; inset: 0; z-index: 60; margin: 0 auto; max-width: 480px; background: var(--grund); color: var(--text); overflow-y: auto; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top); } .voll-kopf { display: grid; grid-template-columns: 1fr 48px; gap: 12px; align-items: center; padding: 8px 8px 0 18px; position: relative; z-index: 2; } .voll-kopf .leiste { margin: 0; height: 8px; } .voll-kopf .btn-x { min-width: 48px; min-height: 48px; font-size: 20px; color: inherit; }
+.voll-inhalt { flex: 1; display: flex; flex-direction: column; padding: 0 18px calc(20px + env(safe-area-inset-bottom)); } .lek-mitte { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12px 0 18px; } .lek-mitte p { margin: 0; } .vollbild .lek-art { font-size: 17px; font-weight: 600; color: var(--grau); margin: 0 0 14px; }
+.lek-karte { border: 0; background: var(--blatt); color: var(--text); width: min(100%, 300px); aspect-ratio: 1; display: grid; place-items: center; position: relative; cursor: pointer; clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 30px 100%, 0 calc(100% - 30px)); font: inherit; } .lek-karte b { font: 700 min(46vw, 184px)/1 "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif; } .lek-karte.wort { width: 100%; aspect-ratio: auto; padding: 34px 14px 38px; } .lek-karte.wort b { font-size: clamp(34px, 12.5vw, 60px); line-height: 1.2; } .lek-karte svg { position: absolute; right: 12px; bottom: 12px; } .lek-karte.frage { width: min(64%, 220px); cursor: default; } .lek-karte.frage b { font-size: min(28vw, 116px); } .lek-karte.frage b:not([lang]) { font-family: var(--font-display); font-weight: 400; } .lek-karte.frage.wort { width: 100%; } .lek-karte.frage.wort b { font-size: clamp(34px, 12.5vw, 60px); }
+.lek-laut { font: 400 46px/1.1 var(--font-display); padding-top: 16px; } .lek-laut.klein { font-size: 26px; padding-top: 12px; } .lek-klang { font-size: 16px; color: var(--grau); padding-top: 4px; } .lek-de { font: 400 29px/1.2 var(--serif); padding-top: 10px; } .lek-tipp { font-size: 17px; line-height: 1.4; max-width: 330px; padding-top: 14px; } .lek-antworten { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 22px; } .lek-antworten button { min-height: 62px; border: 0; background: var(--blatt); color: var(--text); font: 700 18px/1.2 var(--font); padding: 8px; cursor: pointer; clip-path: var(--ecke-k); overflow-wrap: anywhere; } .lek-antworten.zeichen button { font: 700 42px/1.1 "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif; min-height: 78px; } .lek-antworten .richtig { background: var(--rot-a); color: #fff; } .lek-antworten .falsch { background: #0D0B0B; color: #fff; text-decoration: line-through; } .lek-antworten .blass { color: var(--grau); }
+.lek-siegel, .gross-siegel { display: grid; place-items: center; width: 150px; height: 150px; background: var(--rot-a); color: #fff; font-size: 92px; transform: rotate(-8deg); animation: stempel .34s cubic-bezier(.3, 0, .2, 1) both; margin-bottom: 26px; } .gross-siegel { margin: 0 auto 10px; background: #fff; color: #B5121B; } .besiegelt .overlay-gross { font-size: clamp(38px, 12vw, 56px); }
+.start-punkte { display: flex; gap: 6px; } .start-punkte i { flex: 1; height: 6px; background: rgba(127, 120, 118, .4); } .start-punkte .an { background: var(--rot-a); } .start.s0 { background: #0D0B0B; color: #fff; } .start.s0 .start-punkte i:not(.an) { background: rgba(255, 255, 255, .28); } .start.s0::before { content: ''; position: absolute; inset: 0 0 38% 0; background: radial-gradient(90% 60% at 62% 34%, #B5121B, rgba(59, 5, 8, 0)); }
+.start-oben { flex: 1; min-height: 300px; position: relative; } .start-figur { position: absolute; bottom: -34px; left: 54%; transform: translateX(-50%); height: 112%; width: auto; max-width: none; animation: start-figur .7s cubic-bezier(.1, .8, .2, 1) both; } @keyframes start-figur { from { opacity: 0; transform: translateX(-38%) scale(1.06); } } .start-jp { position: absolute; left: 0; top: 14px; margin: 0; writing-mode: vertical-rl; font: 700 40px/1.1 "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif; }
+.start-unten { position: relative; display: grid; gap: 12px; } .start-unten p { margin: 0; } .start-gruss { font: 400 27px/1.1 var(--serif); } .start-tag .zieh { color: inherit; font-size: clamp(58px, 19vw, 92px); padding: .06em 0; } .start-info { font-size: 16px; color: #D9D5D1; } .start-frage { font-weight: 600; } .start-schlaf { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; } .start-schlaf button { min-height: 50px; border: 0; background: rgba(255, 255, 255, .16); color: #fff; font: 400 22px/1 var(--font-display); cursor: pointer; } .start-schlaf .an { background: #fff; color: #0D0B0B; }
+.start-mitte { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px 0 18px; } .start-mitte p { margin: 0; } .start-zeichen { display: flex; gap: 10px; margin-top: 22px; } .start-zeichen button { border: 0; background: var(--blatt); color: var(--text); min-width: 92px; padding: 10px; display: grid; justify-items: center; gap: 2px; cursor: pointer; } .start-zeichen b { font: 700 40px/1.1 "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif; } .start-zeichen span { font-weight: 700; } .start-mitte.satz { text-align: left; align-items: flex-start; } .satz .motiv-t { font-size: 36px; } .satz .motiv-t.lang { font-size: 28px; } .satz .motiv-l { color: var(--grau); } .start-von { color: var(--grau); padding-top: 14px; } .start-tun { border-left: 5px solid var(--rot-a); padding: 4px 0 4px 14px; margin-top: 22px !important; font-size: 18px; line-height: 1.4; }
+
+/* Fotos */
+.foto-vergleich { position: relative; margin: 14px 0 0; aspect-ratio: 3 / 4; overflow: hidden; background: #0D0B0B; } .foto-vergleich img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .foto-vergleich .alt { clip-path: inset(0 calc(100% - var(--p)) 0 0); } .foto-vergleich i { position: absolute; top: 0; bottom: 0; left: var(--p); width: 3px; margin-left: -1.5px; background: #fff; } .foto-vergleich span { position: absolute; bottom: 10px; right: 10px; background: rgba(13, 5, 5, .8); color: #fff; font-size: 14px; font-weight: 600; padding: 5px 9px; } .foto-vergleich i + span { right: auto; left: 10px; } #foto-regler { width: 100%; min-height: 48px; accent-color: var(--rot-a); } .galerie.fotos .an { outline: 4px solid var(--rot-a); }
+
+/* Rangaufstieg */
+.aufstieg { padding: 0; background: #0D0B0B; } .aufstieg::before { display: none; } .aufstieg canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .auf-text { position: absolute; left: 0; right: 0; bottom: calc(28px + env(safe-area-inset-bottom)); padding: 0 22px; display: grid; justify-items: center; gap: 10px; color: #fff; text-align: center; opacity: 0; } .auf-text p { margin: 0; } .aufstieg.da .auf-text { opacity: 1; } .aufstieg.da .auf-text > * { animation: auf-rein .42s cubic-bezier(.1, .9, .3, 1) both; } .aufstieg.da .auf-gross { animation-delay: .12s !important; } .aufstieg.da .auf-satz { animation-delay: .5s !important; } .aufstieg.da .btn { animation-delay: .8s !important; }
+.auf-klein { font: 400 26px/1 var(--serif); } .auf-gross .zieh { color: #fff; font-size: clamp(56px, 18.5vw, 90px); } .auf-satz { font-size: 18px; line-height: 1.4; max-width: 320px; } .aufstieg .btn { min-width: 220px; margin-top: 8px; } .aufstieg.da .auf-stempel { position: absolute; right: 18px; top: -46px; background: #fff; color: #B5121B; font-size: 38px; line-height: 1; padding: 12px 10px; writing-mode: vertical-rl; animation: stempel .3s .55s cubic-bezier(.3, 0, .2, 1) both; } @keyframes auf-rein { from { transform: scale(1.5); opacity: 0; } to { transform: none; opacity: 1; } }
+.masken button { width: 100%; border: 0; background: none; color: inherit; padding: 0; font: inherit; cursor: pointer; display: block; }
+@media (max-width: 370px) { .gw { grid-template-columns: 1fr 104px; } .gw-info { grid-template-columns: 66px 1fr; gap: 10px; } .gw-info img { width: 66px; } .sp-werte dt { font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .siegel, .siegel *, .start-figur, .lek-siegel, .gross-siegel { animation-duration: .01s !important; animation-delay: 0s !important; } }
+
+.vollbild [hidden] { display: grid !important; visibility: hidden; } .abstand { margin-top: 18px; } .abend-kopf span { max-width: none; } .gw-info > span { padding-right: 12px; }
+.start-unten::before { content: ''; } .start.s0 .start-unten::before { position: absolute; left: -18px; right: -18px; bottom: 100%; height: 150px; margin-bottom: -46px; background: linear-gradient(rgba(13, 11, 11, 0), #0D0B0B 68%); } .start.s0 .start-unten > * { position: relative; }
+.auf-level .auf-gross .zieh { font-size: clamp(46px, 15vw, 72px); }
+.overlay-text [lang=ja] { white-space: nowrap; } .wichtig.frage-wichtig label { display: block; text-align: left; }
 </style>
 </head>
 <body>
@@ -832,7 +893,7 @@ textarea { width: 100%; border: 0; border-bottom: 2px solid var(--tinte-a); bord
 /* ---------------------------------------------------------------------
    App-Version: Bei JEDER Änderung hier UND in sw.js (VERSION) erhöhen!
    --------------------------------------------------------------------- */
-const APP_VERSION = '2.1.0';
+const APP_VERSION = '2.2.0';
 
 /* Supermarkt-Abteilungen in Lauf-Reihenfolge (Einkaufsliste wird so sortiert) */
 const ABTEILUNGEN = [
@@ -2295,6 +2356,12 @@ ERFOLGE.push(
   { id: 'ziel1',      emoji: '', name: 'Ziel getroffen',     text: 'Das erste große Ziel abgehakt.',              check: s => s.zieleFertig >= 1 },
   { id: 'muskel5',    emoji: '', name: 'Erster Muskel auf 5', text: 'Ein Muskel hat Level 5 erreicht.',            check: s => s.besterMuskel >= 5 },
   { id: 'alle3',      emoji: '', name: 'Keine Schwachstelle', text: 'Alle Muskeln mindestens auf Level 3.',         check: s => s.schwaechsterMuskel >= 3 },
+  { id: 'jp1',        emoji: '', name: 'あ',                  text: 'Die erste Japanisch-Lektion geschafft.',       check: s => s.lektionen >= 1 },
+  { id: 'jp23',       emoji: '', name: 'Hiragana komplett',  text: 'Alle 46 Hiragana gelernt.',                   check: s => s.lektionen >= 23 },
+  { id: 'jp66',       emoji: '', name: 'Kurs geschafft',     text: 'Alle 66 Japanisch-Lektionen.',                check: s => s.lektionen >= 66 },
+  { id: 'pruef3',     emoji: '', name: 'Geprüft',            text: 'Drei Wochenprüfungen bestanden.',             check: s => s.pruefungen >= 3 },
+  { id: 'abend7',     emoji: '', name: 'Sieben Siegel',      text: 'Sieben Tage bewusst abgeschlossen.',          check: s => s.abende >= 7 },
+  { id: 'termin10',   emoji: '', name: 'Zehn Termine',       text: 'Zehn Termine am Telefon vereinbart.',         check: s => s.termine >= 10 },
 );
 for (const k of Object.keys(SPRUECHE)) delete SPRUECHE[k];
 Object.assign(SPRUECHE, {
@@ -2341,7 +2408,7 @@ const KATALOG = [
   { id: 'schritte',     text: 'Schritte',               weg: 'training', bild: 'laufen',     art: 'schritte', menge: 6000, ziel: 10000, plus: 1000, einheit: 'Schritte', schwer: 1, werte: { disziplin: .6, staerke: .4 } },
   { id: 'enthaltsam',   text: 'Enthaltsamkeit',         weg: 'leben',    bild: 'halt',       art: 'check', schwer: 1, werte: { disziplin: 1, selbst: .5 } },
   { id: 'tagebuch',     text: 'Tagebuch',               weg: 'kopf',     bild: 'tagebuch',   art: 'tagebuch', schwer: 1, werte: { weisheit: 1, selbst: .8 } },
-  { id: 'vokabeln',     text: 'Fünf Wörter Japanisch',  weg: 'kopf',     bild: 'pinsel',     art: 'vokabeln', schwer: 1, werte: { weisheit: 1, fokus: .3 } },
+  { id: 'vokabeln',     text: 'Japanisch-Lektion',  weg: 'kopf',     bild: 'pinsel',     art: 'vokabeln', schwer: 1, werte: { weisheit: 1, fokus: .3 } },
   { id: 'fokus',        text: 'Fokus-Block',            weg: 'arbeit',   bild: 'fokus',      art: 'zeit',    menge: 25, ziel: 90, plus: 15, einheit: 'Min', schwer: 2, werte: { fokus: 2 } },
   { id: 'projekt',      text: 'Ein Block fürs Projekt', weg: 'projekt',  bild: 'projekt',    art: 'check', schwer: 2, werte: { fokus: 1, selbst: 1 } },
   { id: 'gespraech',    text: 'Gespräch üben',          weg: 'arbeit',   bild: 'arbeit',     art: 'check', schwer: 2, werte: { selbst: 2 } },
@@ -2395,6 +2462,147 @@ const WEISE = [
   { t: 'Nicht die Dinge beunruhigen die Menschen, sondern ihre Meinungen über die Dinge.', v: 'Epiktet', w: 'Handbüchlein der Moral' },
   { j: '猿も木から落ちる', l: 'saru mo ki kara ochiru', t: 'Auch Affen fallen vom Baum.', v: 'Japanisches Sprichwort' },
   { t: 'Wer immer strebend sich bemüht, den können wir erlösen.', v: 'Johann Wolfgang von Goethe', w: 'Faust II' },
+];
+</script>
+
+<script data-teil="daten">
+'use strict';
+/* =====================================================================
+   1f. AB 2.2.0: Japanisch-Kurs ab null, Gedanken zum Satz des Tages,
+   Wochenprüfungen, Arbeits-Zähler, schnelle Kalorien
+   ===================================================================== */
+/* Zeichen in Lernreihenfolge: [Zeichen, Umschrift, Eselsbrücke]. 46 Hiragana, 46 Katakana, 20 Kanji. */
+const HIRAGANA = [
+  ['あ', 'a', 'Ein Kreuz mit Schleife. A wie Anfang.'], ['い', 'i', 'Zwei Striche nebeneinander, wie zwei i ohne Punkt.'], ['う', 'u', 'Ein gebeugter Rücken mit Last: Uff!'], ['え', 'e', 'Oben der Kopf, unten die Beine: Er rennt.'], ['お', 'o', 'Wie あ, aber rechts fliegt ein Ball weg: Oh!'],
+  ['か', 'ka', 'Eine Klinge kappt etwas, rechts fliegt der Splitter.'], ['き', 'ki', 'Ein Schlüssel mit Zähnen. Englisch: key.'], ['く', 'ku', 'Ein offener Schnabel: Kuckuck.'], ['け', 'ke', 'Links die Scheide, rechts das Schwert: Kendo.'], ['こ', 'ko', 'Zwei kurze Striche, wie zwei Koi im Teich.'],
+  ['さ', 'sa', 'Wie き, nur mit einem Strich weniger.'], ['し', 'shi', 'Ein Angelhaken. Schi, leise, sonst flieht der Fisch.'], ['す', 'su', 'Eine Schlaufe am Seil: Sie saust nach unten.'], ['せ', 'se', 'Sieht aus wie ein Sessel mit Lehne.'], ['そ', 'so', 'Ein Zickzack in einem Zug: So geht das.'],
+  ['た', 'ta', 'Links steckt ein kleines t drin.'], ['ち', 'chi', 'Fast eine 5. Klingt wie der Anfang von Tschüss mit i.'], ['つ', 'tsu', 'Eine Welle, die sich bricht: Tsunami.'], ['て', 'te', 'Eine offene Hand. Hand heißt auf Japanisch te.'], ['と', 'to', 'Ein Zeh mit Dorn. Englisch: toe.'],
+  ['な', 'na', 'Kreuz, Punkt und Knoten: Na, das ist viel auf einmal.'], ['に', 'ni', 'Links ein Bein, rechts der Knick: ein Knie.'], ['ぬ', 'nu', 'Zwei Nudeln über Kreuz, unten mit Schlaufe.'], ['ね', 'ne', 'Eine Katze mit Ringelschwanz. Katze heißt neko.'], ['の', 'no', 'Ein Verbotsschild: No!'],
+  ['は', 'ha', 'Steht es allein im Satz, spricht man es wa.'], ['ひ', 'hi', 'Ein breites Grinsen: Hihi.'], ['ふ', 'fu', 'Der Fuji mit Wolken links und rechts.'], ['へ', 'he', 'Ein flacher Hügel: He, da geht es rauf.'], ['ほ', 'ho', 'Wie は, aber oben mit einem Strich mehr.'],
+  ['ま', 'ma', 'Zwei Querstriche und eine Schlaufe: Mama mit Schal.'], ['み', 'mi', 'Erinnert an eine schräge 21.'], ['む', 'mu', 'Eine Kuh mit Schwanz und Punkt: Muh.'], ['め', 'me', 'Wie ぬ ohne Schlaufe. Auge heißt auf Japanisch me.'], ['も', 'mo', 'Ein Angelhaken mit zwei Würmern: more Köder.'],
+  ['や', 'ya', 'Ein Kopf mit Hörnern: ein Yak.'], ['ゆ', 'yu', 'Ein Fisch mit großem Auge. Klingt wie ju.'], ['よ', 'yo', 'Ein Jo-Jo an der Schnur.'], ['ら', 'ra', 'Eine 5 mit Kappe: ein Rapper.'], ['り', 'ri', 'Zwei Halme am Wasser: Ried.'],
+  ['る', 'ru', 'Eine 3 mit Schlaufe am Ende.'], ['れ', 're', 'Wie ね, aber das Ende schwingt nach außen.'], ['ろ', 'ro', 'Wie る, aber ohne Schlaufe.'], ['わ', 'wa', 'Wie ね, aber rund und ohne Schlaufe.'], ['を', 'o', 'Zeigt im Satz, womit etwas passiert. Klingt wie o.'], ['ん', 'n', 'Ein geschwungenes kleines n.'],
+];
+/* Katakana schreiben Fremdwörter: Eselsbrücke ist ein Wort, das du schon kennst */
+const KATAKANA = [['ア', 'a', 'アニメ', 'anime', 'Anime'], ['イ', 'i', 'イタリア', 'itaria', 'Italien'], ['ウ', 'u', 'ウール', 'ūru', 'Wolle'], ['エ', 'e', 'エアコン', 'eakon', 'Klimaanlage'], ['オ', 'o', 'オレンジ', 'orenji', 'Orange'],
+  ['カ', 'ka', 'カメラ', 'kamera', 'Kamera'], ['キ', 'ki', 'キス', 'kisu', 'Kuss'], ['ク', 'ku', 'クラス', 'kurasu', 'Klasse'], ['ケ', 'ke', 'ケーキ', 'kēki', 'Kuchen'], ['コ', 'ko', 'コーラ', 'kōra', 'Cola'],
+  ['サ', 'sa', 'サッカー', 'sakkā', 'Fußball'], ['シ', 'shi', 'シャツ', 'shatsu', 'Hemd'], ['ス', 'su', 'スーパー', 'sūpā', 'Supermarkt'], ['セ', 'se', 'セール', 'sēru', 'Ausverkauf'], ['ソ', 'so', 'ソース', 'sōsu', 'Soße'],
+  ['タ', 'ta', 'タオル', 'taoru', 'Handtuch'], ['チ', 'chi', 'チーム', 'chīmu', 'Team'], ['ツ', 'tsu', 'ツアー', 'tsuā', 'Tour'], ['テ', 'te', 'テスト', 'tesuto', 'Test'], ['ト', 'to', 'トマト', 'tomato', 'Tomate'],
+  ['ナ', 'na', 'ナイフ', 'naifu', 'Messer'], ['ニ', 'ni', 'ニュース', 'nyūsu', 'Nachrichten'], ['ヌ', 'nu', 'ヌードル', 'nūdoru', 'Nudeln'], ['ネ', 'ne', 'ネクタイ', 'nekutai', 'Krawatte'], ['ノ', 'no', 'ノート', 'nōto', 'Heft'],
+  ['ハ', 'ha', 'ハンバーガー', 'hanbāgā', 'Hamburger'], ['ヒ', 'hi', 'ヒーロー', 'hīrō', 'Held'], ['フ', 'fu', 'フランス', 'furansu', 'Frankreich'], ['ヘ', 'he', 'ヘルメット', 'herumetto', 'Helm'], ['ホ', 'ho', 'ホテル', 'hoteru', 'Hotel'],
+  ['マ', 'ma', 'マスク', 'masuku', 'Maske'], ['ミ', 'mi', 'ミルク', 'miruku', 'Milch'], ['ム', 'mu', 'ムード', 'mūdo', 'Stimmung'], ['メ', 'me', 'メール', 'mēru', 'E-Mail'], ['モ', 'mo', 'モデル', 'moderu', 'Modell'],
+  ['ヤ', 'ya', 'ヤード', 'yādo', 'Yard'], ['ユ', 'yu', 'ユーロ', 'yūro', 'Euro'], ['ヨ', 'yo', 'ヨガ', 'yoga', 'Yoga'], ['ラ', 'ra', 'ライオン', 'raion', 'Löwe'], ['リ', 'ri', 'リスト', 'risuto', 'Liste'],
+  ['ル', 'ru', 'ルール', 'rūru', 'Regel'], ['レ', 're', 'レモン', 'remon', 'Zitrone'], ['ロ', 'ro', 'ロボット', 'robotto', 'Roboter'], ['ワ', 'wa', 'ワイン', 'wain', 'Wein'], ['ヲ', 'o', '', '', ''], ['ン', 'n', 'パン', 'pan', 'Brot'],
+].map(([z, u, w, l, d]) => [z, u, w ? `Wie in ${w}, ${l}: ${d}.` : 'Gibt es, siehst du aber fast nie.']);
+const KANJI = [
+  ['一', 'ichi', 'Ein Strich: eins.', 'eins'], ['二', 'ni', 'Zwei Striche: zwei.', 'zwei'], ['三', 'san', 'Drei Striche: drei.', 'drei'], ['人', 'hito', 'Zwei Beine im Schritt: ein Mensch.', 'Mensch'], ['日', 'hi', 'Die Sonne im Fensterrahmen.', 'Sonne, Tag'],
+  ['本', 'hon', 'Ein Baum, unten die Wurzel markiert: der Ursprung.', 'Buch, Ursprung'], ['水', 'mizu', 'Ein Fluss, links und rechts spritzt es.', 'Wasser'], ['火', 'hi', 'Ein Lagerfeuer mit zwei Funken.', 'Feuer'], ['木', 'ki', 'Stamm, Äste, Wurzeln: ein Baum.', 'Baum'], ['金', 'kane', 'Unter dem Dach liegt Gold.', 'Geld, Gold'],
+  ['土', 'tsuchi', 'Ein Trieb wächst aus dem Boden.', 'Erde'], ['山', 'yama', 'Drei Gipfel: ein Berg.', 'Berg'], ['川', 'kawa', 'Drei Strömungen: ein Fluss.', 'Fluss'], ['口', 'kuchi', 'Ein offener Mund.', 'Mund'], ['大', 'dai', 'Ein Mensch breitet die Arme aus: groß.', 'groß'],
+  ['小', 'shō', 'In der Mitte ein Strich, daneben nur Krümel: klein.', 'klein'], ['上', 'ue', 'Der Strich steht über der Linie: oben.', 'oben'], ['下', 'shita', 'Der Strich hängt unter der Linie: unten.', 'unten'], ['力', 'chikara', 'Ein angespannter Arm: Kraft.', 'Kraft'], ['心', 'kokoro', 'Eine Schale mit drei Tropfen: das Herz.', 'Herz, Geist'],
+];
+const ZEICHEN = HIRAGANA.map(x => ({ z: x[0], u: x[1], t: x[2], art: 'hiragana' })).concat(KATAKANA.map(x => ({ z: x[0], u: x[1], t: x[2], art: 'katakana' })), KANJI.map(x => ({ z: x[0], u: x[1], t: x[2], d: x[3], art: 'kanji' })));
+/* Ein Wort pro Lektion: [Japanisch, Umschrift, so klingt es, Deutsch, wann du es brauchst] */
+const KURS = [
+  ['おはよう', 'ohayō', 'o-ha-joo', 'Guten Morgen', 'Zu Freunden. Höflich hängst du „gozaimasu“ an.'],
+  ['ありがとう', 'arigatō', 'a-ri-ga-too', 'Danke', 'Zu Fremden: arigatō gozaimasu.'],
+  ['はい', 'hai', 'hai', 'Ja', 'Heißt oft auch nur: Ich höre dir zu.'],
+  ['いいえ', 'iie', 'ii-e', 'Nein', 'Klingt hart. Viele sagen lieber „chotto“, also „etwas schwierig“.'],
+  ['すみません', 'sumimasen', 'ßu-mi-ma-ßen', 'Entschuldigung', 'Auch, wenn du den Kellner rufst.'],
+  ['こんにちは', 'konnichiwa', 'kon-ni-tschi-wa', 'Guten Tag', 'Das letzte Zeichen は spricht man hier wa.'],
+  ['こんばんは', 'konbanwa', 'kom-ban-wa', 'Guten Abend', 'Sobald es dunkel wird.'],
+  ['おやすみ', 'oyasumi', 'o-ja-ßu-mi', 'Gute Nacht', 'Sag es heute vor dem Einschlafen.'],
+  ['いただきます', 'itadakimasu', 'i-ta-da-ki-mass', 'Guten Appetit', 'Vor dem ersten Bissen. Das letzte u hört man kaum.'],
+  ['ごちそうさま', 'gochisōsama', 'go-tschi-ßoo-ßa-ma', 'Danke für das Essen', 'Nach dem letzten Bissen.'],
+  ['おいしい', 'oishii', 'o-i-schii', 'lecker', 'Sag es heute bei einer Mahlzeit laut.'],
+  ['みず', 'mizu', 'mi-su, weiches s', 'Wasser', 'Sag es heute bei jedem Glas.'],
+  ['ごはん', 'gohan', 'go-hann', 'Reis, Mahlzeit', 'Dasselbe Wort für Reis und für Essen.'],
+  ['たべる', 'taberu', 'ta-be-ru', 'essen', 'Dein wichtigstes Verb beim Zunehmen.'],
+  ['のむ', 'nomu', 'no-mu', 'trinken', 'Mizu o nomu: Wasser trinken.'],
+  ['いく', 'iku', 'i-ku', 'gehen', 'Jimu ni iku: ins Gym gehen.'],
+  ['みる', 'miru', 'mi-ru', 'sehen, anschauen', 'Anime o miru: Anime schauen.'],
+  ['よむ', 'yomu', 'jo-mu', 'lesen', 'Hon o yomu: ein Buch lesen.'],
+  ['きょう', 'kyō', 'kjoo', 'heute', 'Eine Silbe, lang gezogen.'],
+  ['あした', 'ashita', 'asch-ta', 'morgen', 'Das i hört man fast nicht.'],
+  ['つよい', 'tsuyoi', 'zu-joi', 'stark', 'Motto tsuyoi: noch stärker.'],
+  ['がんばって', 'ganbatte', 'gam-bat-te', 'Gib alles!', 'Ruft man sich vor Prüfungen und Kämpfen zu.'],
+  ['だいじょうぶ', 'daijōbu', 'dai-dschoo-bu', 'Alles gut', 'Als Frage und als Antwort.'],
+  ['アニメ', 'anime', 'a-ni-me', 'Anime', 'Kurz für animēshon.'],
+  ['マンガ', 'manga', 'man-ga', 'Manga', 'Liest man von rechts nach links.'],
+  ['ラーメン', 'rāmen', 'raa-men', 'Ramen', 'Der Strich ー macht den Laut lang.'],
+  ['コーヒー', 'kōhī', 'koo-hii', 'Kaffee', 'Zweimal lang ziehen.'],
+  ['パン', 'pan', 'pan', 'Brot', 'Kommt vom portugiesischen pão.'],
+  ['ビール', 'bīru', 'bii-ru', 'Bier', 'Nicht verwechseln: biru mit kurzem i heißt Hochhaus.'],
+  ['バス', 'basu', 'ba-ßu', 'Bus', 'Kleiner Kreis oder zwei Striche ändern den Laut: ハ ha, バ ba, パ pa.'],
+  ['タクシー', 'takushī', 'ta-ku-schii', 'Taxi', 'Die Türen gehen in Japan von selbst auf.'],
+  ['ホテル', 'hoteru', 'ho-te-ru', 'Hotel', 'Japanisch hat kein l, daraus wird r.'],
+  ['トイレ', 'toire', 'to-i-re', 'Toilette', 'Toire wa doko desu ka: Wo ist die Toilette?'],
+  ['カメラ', 'kamera', 'ka-me-ra', 'Kamera', 'Klingt fast wie auf Deutsch.'],
+  ['ゲーム', 'gēmu', 'gee-mu', 'Videospiel', 'Vom englischen game.'],
+  ['ジム', 'jimu', 'dschi-mu', 'Gym', 'Sag es, wenn du heute hingehst.'],
+  ['プロテイン', 'purotein', 'pu-ro-te-in', 'Protein, Eiweißshake', 'Steht so auf dem Pulver.'],
+  ['スポーツ', 'supōtsu', 'ßu-poo-zu', 'Sport', 'Supōtsu o suru: Sport machen.'],
+  ['テレビ', 'terebi', 'te-re-bi', 'Fernseher', 'Von television bleibt nur der Anfang.'],
+  ['スマホ', 'sumaho', 'ßu-ma-ho', 'Smartphone', 'Das Ding, das du gerade hältst.'],
+  ['コンビニ', 'konbini', 'kom-bi-ni', 'Laden, der immer offen hat', 'Beste Reisbällchen um drei Uhr nachts.'],
+  ['メニュー', 'menyū', 'men-juu', 'Speisekarte', 'Menyū o kudasai: Die Karte, bitte.'],
+  ['チケット', 'chiketto', 'tschi-ket-to', 'Ticket', 'Das kleine ッ ist eine kurze Pause.'],
+  ['アルバイト', 'arubaito', 'a-ru-bai-to', 'Nebenjob', 'Kommt vom deutschen Wort Arbeit.'],
+  ['ドイツ', 'doitsu', 'do-i-zu', 'Deutschland', 'Doitsu kara kimashita: Ich komme aus Deutschland.'],
+  ['ビジネス', 'bijinesu', 'bi-dschi-ne-ßu', 'Geschäft', 'Business auf Japanisch.'],
+  ['一番', 'ichiban', 'i-tschi-ban', 'Nummer eins, am besten', 'Ichiban oishii: am leckersten.'],
+  ['二人', 'futari', 'fu-ta-ri', 'zu zweit', 'Futari desu: Wir sind zu zweit.'],
+  ['三日', 'mikka', 'mik-ka', 'drei Tage', 'Mikka bōzu, Drei-Tage-Mönch: einer, der schnell aufgibt. Du nicht.'],
+  ['人生', 'jinsei', 'dschin-ßee', 'das Leben', 'Das ganze Menschenleben.'],
+  ['毎日', 'mainichi', 'mai-ni-tschi', 'jeden Tag', 'Dein Prinzip in einem Wort.'],
+  ['日本', 'nihon', 'ni-hon', 'Japan', 'Wörtlich: Ursprung der Sonne.'],
+  ['お水', 'omizu', 'o-mi-su, weiches s', 'Wasser (höflich)', 'Omizu o kudasai: Wasser, bitte.'],
+  ['花火', 'hanabi', 'ha-na-bi', 'Feuerwerk', 'Wörtlich: Blumenfeuer.'],
+  ['木', 'ki', 'ki', 'Baum', 'Zwei davon, 林, sind ein Wäldchen, drei, 森, ein Wald.'],
+  ['お金', 'okane', 'o-ka-ne', 'Geld', 'Das o vorne macht es höflich.'],
+  ['土曜日', 'doyōbi', 'do-joo-bi', 'Samstag', 'Wörtlich: Erdtag.'],
+  ['富士山', 'fujisan', 'fu-dschi-ßan', 'der Fuji', '3.776 Meter hoch.'],
+  ['川', 'kawa', 'ka-wa', 'Fluss', 'Steckt in vielen Nachnamen, etwa Ogawa.'],
+  ['入口', 'iriguchi', 'i-ri-gu-tschi', 'Eingang', 'Wörtlich: Mund zum Hineingehen.'],
+  ['大好き', 'daisuki', 'dai-ßki', 'sehr mögen', 'Anime daisuki: Ich liebe Anime.'],
+  ['小さい', 'chiisai', 'tschii-ßai', 'klein', 'Das Gegenteil ist ōkii, groß.'],
+  ['上手', 'jōzu', 'dschoo-su, weiches s', 'gut darin', 'Hörst du, sobald du ein Wort Japanisch sagst.'],
+  ['地下鉄', 'chikatetsu', 'tschi-ka-te-zu', 'U-Bahn', 'Wörtlich: Eisen unter der Erde.'],
+  ['努力', 'doryoku', 'dor-jo-ku', 'Anstrengung, Fleiß', 'Das Wort hinter jedem Training im Shōnen-Manga.'],
+  ['初心', 'shoshin', 'scho-schin', 'Anfängergeist', 'Der Kopf eines Anfängers. Genau richtig für die nächste Runde.'],
+];
+/* Lektion n (0–65): Hiragana 1–23, Katakana 24–46 mit je zwei Zeichen, danach täglich ein Kanji */
+function lektion(n) { const k = n % KURS.length; return { nr: k, zeichen: k < 46 ? [2 * k, 2 * k + 1] : [92 + k - 46], wort: k, teil: k < 23 ? 'Hiragana' : k < 46 ? 'Katakana' : 'Kanji' }; }
+/* Seitentitel auf Japanisch: jeden Tag dieselben Wörter an derselben Stelle */
+const TITEL_JP = { Essen: ['食事', 'shokuji'], Training: ['鍛錬', 'tanren'], Körper: ['体', 'karada'], Ziele: ['目標', 'mokuhyō'], Woche: ['週', 'shū'], Einkauf: ['買い物', 'kaimono'], Rezepte: ['料理', 'ryōri'], Einblicke: ['成長', 'seichō'] };
+/* Satz des Tages: was du heute damit machst (gleiche Reihenfolge wie WEISE) */
+const WEISE_HEUTE = [
+  'Heute zählt nur, dass du übst. Nicht, wie gut.', 'Geh hin, auch wenn der Körper keine Lust hat.', 'Mach eine Sache besser als gestern. Eine reicht.', 'Nimm das, was dich gerade nervt, als Gewicht zum Stemmen.', 'Gestern ausgefallen? Heute ist Versuch acht.',
+  'Such dir etwas, das du längst weißt, und tu es vor dem Mittag.', 'Halte die Kette. Klein ist erlaubt, null nicht.', 'Fang mit der Aufgabe an, die du am längsten schiebst.', 'Sag einmal Nein zu dir selbst.', 'Mach heute den Anruf oder den Schritt, vor dem du dich drückst.',
+  'Bleib sitzen, bis es warm wird: 25 Minuten an einer Sache.', 'Schreib dein Warum in einem Satz ins Tagebuch.', 'Fünf Minuten anfangen. Der Rest kommt.', 'Mach eine Sache heute mit voller Wucht.', 'Nur der nächste Schritt. Nicht der ganze Weg.',
+  'Entscheide heute etwas selbst, statt zu fragen.', 'Gib einen Fehler zu und ändere genau diesen.', 'Weniger planen, eine Sache fertig machen.', 'Denk daran, warum du angefangen hast.', 'Tu heute, was der tun würde, der du sein willst.',
+  'Eine Seite, ein Glas, ein Satz. Es sammelt sich.', 'Frag heute nach etwas, das du haben willst.', 'Schau dir deine schwächste Stelle ehrlich an.', 'Steh auf, sobald der Wecker klingelt.', 'Dieselbe kleine Sache wie gestern. Noch einmal.',
+  'Verdien dir den Abend.', 'Einmal dem Handy widerstehen. Das ist der Kampf.', 'Ändere eine Kleinigkeit an deinem Ablauf.', 'Entscheide so, dass du es morgen nicht bereust.', 'Was unter zwei Minuten dauert, machst du sofort.',
+  'Ein kleiner Schritt zählt. Trag ihn ein.', 'Unordnung im Kopf ist erlaubt. Mach etwas daraus.', 'Leg bei einem Gespräch das Handy ganz weg.', 'Trink, iss, schlaf. Der Rest baut darauf auf.', 'Warte nicht auf Motivation. Fang ohne sie an.',
+  'Was ärgert dich gerade? Such eine zweite Sicht darauf.', 'Etwas geht schief? Aufstehen, weiterklettern.', 'Streng dich an und verzeih dir den Rest.',
+];
+/* Drei Prüfungen pro Woche: je eine für Körper, Kopf und Haltung. Immer aus den Einträgen berechnet. */
+const PRUEFUNG_XP = 75, PRUEFUNG_ALLE = 100;
+const PRUEFUNGEN = [
+  [{ id: 'einheiten', bild: 'training', text: 'Alle geplanten Einheiten schaffen', einheit: 'Einheiten' }, { id: 'kcal', bild: 'essen', text: 'An fünf Tagen das Kalorienziel treffen', soll: 5, einheit: 'Tage' }, { id: 'reps', bild: 'liege', text: '150 Wiederholungen sammeln', soll: 150, einheit: 'Reps' }],
+  [{ id: 'seiten', bild: 'lesen', text: '70 Seiten lesen', soll: 70, einheit: 'Seiten' }, { id: 'jp', bild: 'pinsel', text: 'Fünf Japanisch-Lektionen', soll: 5, einheit: 'Lektionen' }, { id: 'fokus', bild: 'fokus', text: 'Zwei Stunden Fokus-Uhr', soll: 120, einheit: 'Min' }],
+  [{ id: 'wichtig', bild: 'projekt', text: 'Viermal das Wichtigste erledigen', soll: 4, einheit: 'Mal' }, { id: 'schlaf', bild: 'aufstehen', text: 'Fünf Nächte mit sieben Stunden Schlaf', soll: 5, einheit: 'Nächte' }, { id: 'abend', bild: 'tagebuch', text: 'Fünfmal den Tag abschließen', soll: 5, einheit: 'Tage' }],
+];
+/* Arbeit: was du am Telefon schaffst */
+const ARBEIT = [{ id: 'anrufe', name: 'Anrufe', eins: 'Anruf', xp: 1 }, { id: 'gespraeche', name: 'Gespräche', eins: 'Gespräch', xp: 3 }, { id: 'termine', name: 'Termine', eins: 'Termin', xp: 40 }];
+/* Schnelle Kalorien ohne Kochen, Werte kommen aus der Zutatentabelle */
+const SCHNELL = [
+  { name: 'Erdnussbutter-Shake', wie: '400 ml Milch, Banane, 40 g Erdnussbutter, 50 g Haferflocken', z: [['milch', 400], ['banane', 1], ['erdnussbutter', 40], ['haferflocken', 50]] },
+  { name: 'Kakao-Shake', wie: '400 ml Milch, Banane, 40 g Haferflocken, Kakao, Honig', z: [['milch', 400], ['banane', 1], ['haferflocken', 40], ['kakao', 10], ['honig', 15]] },
+  { name: 'Skyr mit Granola', wie: '250 g Skyr, 60 g Granola, Honig', z: [['skyr', 250], ['granola', 60], ['honig', 15]] },
+  { name: 'Quark mit Banane und Nüssen', wie: '250 g Quark, Banane, 30 g Mandeln', z: [['quark', 250], ['banane', 1], ['mandeln', 30]] },
+  { name: 'Bagel mit Frischkäse und Lachs', wie: 'Bagel, 50 g Frischkäse, 50 g Räucherlachs', z: [['bagel', 1], ['frischkaese', 50], ['raeucherlachs', 50]] },
+  { name: 'Milch und Banane', wie: '300 ml Milch, eine Banane', z: [['milch', 300], ['banane', 1]] },
+  { name: 'Handvoll Cashews', wie: '40 g Cashews', z: [['cashews', 40]] },
 ];
 </script>
 
@@ -2657,6 +2865,7 @@ function migriere(d) {
   for (const k of ['tage', 'einheiten', 'reps', 'sport']) if (!Array.isArray(d.training[k])) d.training[k] = leeresTraining()[k];
   for (const e of d.training.einheiten.concat(d.training.laufend || [])) { e.uebungen = (e.uebungen || []).filter(u => UEBUNGEN[u.id]); if (!PLAENE[e.plan]) e.plan = 'A'; }
   d.koerper = Object.assign(leererKoerper(), d.koerper); d.lesen = Object.assign(leeresLesen(), d.lesen); d.leben = Object.assign(leeresLeben(), d.leben);
+  for (const r of d.leben.routinen) if (r.kat === 'vokabeln' && r.text === 'Fünf Wörter Japanisch') r.text = 'Japanisch-Lektion';
   // Veraltete Standard-Prospektlinks automatisch erneuern (selbst geänderte Links bleiben)
   const ALTE_LINKS = { 'https://www.aldi-sued.de/de/angebote.html': 'aldi', 'https://www.edeka.de/eh/angebote.jsp': 'edeka' };
   if (Array.isArray(d.prospekte)) d.prospekte.forEach(x => { const neu = ALTE_LINKS[x.url] && PROSPEKTE_STANDARD.find(p => p.id === ALTE_LINKS[x.url]); if (neu) x.url = neu.url; });
@@ -3554,7 +3763,8 @@ function berechneSpielstand(z) {
   for (const d of Object.keys(training.proTag)) if (tu[d]) tu[d].schadenBonus = training.proTag[d].roh * TXP.bossFaktor;
   const leben = lebenStand(z), muskeln = muskelStand(z, proTag);
   const werte = werteStand(z, proTag, training.proTag);
-  xp += leben.xp;
+  const pruefungen = pruefungenGesamt(z, proTag, training.proTag);
+  xp += leben.xp + pruefungen.xp;
   let bosse = 0;
   for (const w of z.wochen) {
     if (w.einkauf && w.einkauf.erledigt) xp += XP.einkauf;
@@ -3572,7 +3782,7 @@ function berechneSpielstand(z) {
   const level = levelAusXP(xp);
   const heuteInfo = proTag[h] || null;
   return {
-    xp, level, rang: rangFuer(level), streak, besteStreak, bosse, proTag, tu, training, leben, muskeln, werte,
+    xp, level, rang: rangFuer(level), streak, besteStreak, bosse, proTag, tu, training, leben, muskeln, werte, pruefungen,
     levelStart: xpFuerLevel(level), levelEnde: xpFuerLevel(level + 1),
     multHeute: 1 + Math.min(XP.streakMax, XP.streakProTag * (heuteInfo ? heuteInfo.streakVorher : streak)),
   };
@@ -3589,7 +3799,7 @@ function berechneStatistik(z, sp) {
     wiegungen: z.gewichte.length, level: sp.level, angebotsWochen: 0,
     kochmodus: z.zaehler.kochmodus || 0, exporte: z.zaehler.exporte || 0,
     einheiten: sp.training.einheiten, reps: sp.training.reps, rekorde: sp.training.rekorde, schatten: sp.training.schatten, combos: sp.training.combos,
-    seiten: sp.leben.seiten, volleTage: sp.leben.volleTage, zieleFertig: sp.leben.zieleFertig, buecher: z.lesen.buecher.filter(b => b.fertig).length,
+    seiten: sp.leben.seiten, volleTage: sp.leben.volleTage, zieleFertig: sp.leben.zieleFertig, lektionen: Object.keys(z.leben.kursTage).length, pruefungen: sp.pruefungen.ok, abende: Object.keys(z.leben.abend).length, termine: arbeitSumme(z, '2000-01-01', heute()).termine, buecher: z.lesen.buecher.filter(b => b.fertig).length,
     besterMuskel: Math.max(...MUSKELN.map(m => sp.muskeln[m.id].level)), schwaechsterMuskel: Math.min(...MUSKELN.map(m => sp.muskeln[m.id].level)),
   };
   const kuechen = new Set(), rezepte = new Set();
@@ -3811,7 +4021,7 @@ Object.assign(AUSDRUCK, { training: 'kampf', trainiert: 'stolz', reps: 'kampf' }
    ===================================================================== */
 const MK = { puffer: .35, /* Startlevel sitzt nicht genau auf der Kante */ stufe: 4.5, ruhe: 7, verlust: .012, gutGegessen: 1.2, seitenProSatz: 10 };
 const LXP = { routine: 20, routineMax: 12, seite: 1, seitenMax: 60, vollerTag: 100, ziel: 150, zielGross: 400, plananteil: .7 };
-function leeresLeben() { return { start: null, werte0: {}, namen: {}, routinen: [], ziele: [], erledigt: {}, voll: {}, hp: {}, vok: {}, menge: {}, zeit: [], tagebuch: {}, aus: {}, timer: null, bilder: [], bildSw: true, health: {} }; }
+function leeresLeben() { return { start: null, werte0: {}, namen: {}, routinen: [], ziele: [], erledigt: {}, voll: {}, hp: {}, vok: {}, menge: {}, zeit: [], tagebuch: {}, aus: {}, timer: null, bilder: [], bildSw: true, health: {}, kurs: {}, kursTage: {}, schlaf: {}, wichtig: {}, morgen: {}, abend: {}, arbeit: {}, arbeitZiel: 0, sprueche: [], fotoAm: null }; }
 /* Erledigt-Vermerk: "bereich:schwierigkeit:gewohnheit" (ältere Einträge: nur der Bereich) */
 function vermerk(r) { return `${r.weg}:${r.schwer || 2}:${r.kat || ''}`; }
 function liesVermerk(s) { const [w, x, k] = String(s).split(':'); return { weg: w, schwer: +x || 2, kat: k || null }; }
@@ -3894,6 +4104,12 @@ function lebenStand(z) {
   for (const d of Object.keys(z.leben.erledigt)) if (d <= h) {
     Object.keys(z.leben.erledigt[d]).slice(0, LXP.routineMax).forEach(id => { const v = liesVermerk(z.leben.erledigt[d][id]); gib(d, v.weg, SCHWER_XP[v.schwer]); });
   }
+  const L = z.leben;
+  for (const d of Object.keys(L.kursTage)) if (d <= h) gib(d, 'kopf', LXP.lektion);
+  for (const d of Object.keys(L.wichtig)) if (d <= h && L.wichtig[d].ok) gib(d, 'leben', LXP.wichtig);
+  for (const d of Object.keys(L.abend)) if (d <= h) gib(d, 'leben', LXP.abend);
+  for (const d of Object.keys(L.schlaf)) if (d <= h && L.schlaf[d] >= LXP.schlafAb) gib(d, 'leben', LXP.schlaf);
+  for (const d of Object.keys(L.arbeit)) if (d <= h) { const x = arbeitXp(L.arbeit[d]); if (x) gib(d, 'arbeit', x); }
   for (const g of z.leben.ziele) if (g.fertig && g.fertig <= h) { const x = g.gross ? LXP.zielGross : LXP.ziel; r.xp += x; proWeg[g.weg] = (proWeg[g.weg] || 0) + x; r.zieleFertig++; }
   for (const d of Object.keys(z.leben.voll)) if (d <= h) { r.xp += LXP.vollerTag; r.volleTage++; }
   return r;
@@ -3960,6 +4176,8 @@ function werteStand(z, essen, training) {
     const g = training[d]; if (g && g.einheit) gib({ staerke: 3, selbst: 1, disziplin: 1 }); else if (g && g.aktiv) gib({ staerke: .8 });
     const e = z.leben.erledigt[d]; if (e) for (const id of Object.keys(e)) { const v = liesVermerk(e[id]), k = kat(v.kat); gib(k ? k.werte : WEG_WERTE[v.weg] || {}); }
     if (z.leben.voll[d]) gib({ disziplin: 1.5, selbst: 1 });
+    if (z.leben.kursTage[d]) gib({ weisheit: .8, fokus: .3 }); if (z.leben.wichtig[d] && z.leben.wichtig[d].ok) gib({ fokus: 1, disziplin: .8 });
+    if (z.leben.abend[d]) gib({ disziplin: .4, weisheit: .3 }); if (z.leben.schlaf[d] >= LXP.schlafAb) gib({ staerke: .3, disziplin: .3 }); if (z.leben.arbeit[d]) gib({ selbst: Math.min(1.5, arbeitXp(z.leben.arbeit[d]) / 50) });
     if (d <= wo) for (const w of WERTE) r[w.id].woche = wertAus(p[w.id]);
   }
   for (const w of WERTE) r[w.id].wert = wertAus(p[w.id]);
@@ -4051,11 +4269,69 @@ function verschmelze(alt, neu) {
   r.training.ziele = Object.assign({}, a.training.ziele, r.training.ziele); r.training.laufend = a.training.laufend || r.training.laufend;
   for (const k of ['buecher', 'log']) r.lesen[k] = liste(a.lesen[k], r.lesen[k]);
   for (const k of ['routinen', 'ziele', 'zeit']) r.leben[k] = liste(a.leben[k], r.leben[k]);
-  for (const k of ['erledigt', 'menge', 'aus', 'tagebuch', 'voll', 'hp', 'vok', 'namen', 'werte0', 'health']) r.leben[k] = tage(a.leben[k], r.leben[k]);
-  r.leben.start = neu.leben.start || a.leben.start; r.leben.bilder = [...new Set((a.leben.bilder || []).concat(r.leben.bilder || []))]; r.leben.timer = null;
+  for (const k of ['erledigt', 'menge', 'aus', 'tagebuch', 'voll', 'hp', 'vok', 'namen', 'werte0', 'health', 'kurs', 'kursTage', 'schlaf', 'wichtig', 'morgen', 'abend', 'arbeit']) r.leben[k] = tage(a.leben[k], r.leben[k]);
+  r.leben.start = neu.leben.start || a.leben.start; r.leben.bilder = [...new Set((a.leben.bilder || []).concat(r.leben.bilder || []))]; r.leben.timer = null; r.leben.sprueche = [...new Set((r.leben.sprueche || []).concat(a.leben.sprueche || []))]; r.leben.arbeitZiel = r.leben.arbeitZiel || a.leben.arbeitZiel || 0; r.leben.fotoAm = a.leben.fotoAm || null;
   r.koerper = { ab: a.koerper.ab < r.koerper.ab ? a.koerper.ab : r.koerper.ab, start: Object.assign({}, a.koerper.start, r.koerper.start) };
   r.tage = Object.assign({}, a.tage, r.tage); delete r.tage[heute()]; // heute wird neu berechnet
   return r;
+}
+</script>
+
+<script data-teil="logik">
+'use strict';
+/* =====================================================================
+   2f. AB 2.2.0: Japanisch-Lektionen, Wichtigstes, Schlaf, Arbeit,
+   Wochenprüfungen, schnelle Kalorien. Kein DOM.
+   ===================================================================== */
+Object.assign(LXP, { lektion: 15, wichtig: 30, abend: 10, schlaf: 10, schlafAb: 7, arbeitMax: 120 });
+
+/* ---------- Japanisch: eine Lektion am Tag, Wiederholung nach Abstand ---------- */
+function jpGeschafft(z, vor) { return Object.keys(z.leben.kursTage).filter(d => d < (vor || heute())).length; }
+/* Lektion von heute: ändert sich erst am nächsten Tag nach einer geschafften */
+function jpHeute(z) { return lektion(jpGeschafft(z)); }
+function jpFertig(z) { return !!z.leben.kursTage[heute()]; }
+function jpKannst(z) { const n = Object.keys(z.leben.kursTage).length, r = []; for (let i = 0; i < Math.min(n, KURS.length); i++) { const l = lektion(i); l.zeichen.forEach(x => r.push('z' + x)); r.push('w' + l.wort); } return r; }
+function jpFaellig(z) { const h = heute(); return jpKannst(z).filter(id => !z.leben.kurs[id] || z.leben.kurs[id].t <= h).sort((a, b) => ((z.leben.kurs[a] || {}).t || '') < ((z.leben.kurs[b] || {}).t || '') ? -1 : 1); }
+function jpAntwort(z, id, gewusst) {
+  const alt = z.leben.kurs[id] || { b: 0 }, b = gewusst ? Math.min(VOK_ABSTAND.length - 1, alt.b + 1) : 0;
+  z.leben.kurs[id] = { b, t: addTage(heute(), gewusst ? VOK_ABSTAND[b] : 0) };
+}
+/* Eine Frage mit vier Antworten. art: 'zeichen' (welches Zeichen?), 'laut' (wie klingt es?), 'wort' (was heißt es?) */
+function jpFrage(id, rnd) {
+  const i = +id.slice(1), misch = l => l.map(x => [rnd(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  if (id[0] === 'w') { const w = KURS[i], a = misch(KURS.filter((x, k) => k !== i && x[3] !== w[3])).slice(0, 3).map(x => x[3]); return { id, art: 'wort', zeig: w[0], hilf: w[1], sprich: w[0], frage: 'Was heißt das?', richtig: w[3], antworten: misch(a.concat(w[3])) }; }
+  const q = ZEICHEN[i], nah = ZEICHEN.filter((x, k) => x.art === q.art && Math.abs(k - i) <= 12 && x.u !== q.u && (!q.d || x.d !== q.d));
+  const drei = []; for (const x of misch(nah)) if (drei.length < 3 && !drei.some(y => y.u === x.u)) drei.push(x);
+  if (q.art === 'kanji') return { id, art: 'wort', zeig: q.z, hilf: q.u, sprich: q.z, frage: 'Was bedeutet das Zeichen?', richtig: q.d, antworten: misch(drei.map(x => x.d).concat(q.d)) };
+  return rnd() < .5 ? { id, art: 'zeichen', zeig: q.u, sprich: q.z, frage: 'Welches Zeichen ist das?', richtig: q.z, antworten: misch(drei.map(x => x.z).concat(q.z)) }
+    : { id, art: 'laut', zeig: q.z, sprich: q.z, frage: 'Wie klingt das?', richtig: q.u, antworten: misch(drei.map(x => x.u).concat(q.u)) };
+}
+/* Fragen der Lektion: das Neue, dazu bis zu drei fällige Wiederholungen */
+function jpFragen(z, l, rnd) { const neu = l.zeichen.map(x => 'z' + x).concat('w' + l.wort); return neu.concat(jpFaellig(z).filter(id => !neu.includes(id)).slice(0, 3)).map(id => jpFrage(id, rnd)); }
+
+/* ---------- Schnelle Kalorien ---------- */
+function schnellWerte(s) { return { name: s.name, wie: s.wie, kcal: Math.round(s.z.reduce((a, [id, m]) => a + kcalVon(id, m), 0) / 10) * 10, protein: Math.round(s.z.reduce((a, [id, m]) => a + proteinVon(id, m), 0)) }; }
+function lueckeVorschlaege(z, rest) {
+  const nein = (z.profil && z.profil.unvertraeglich) || [], alle = SCHNELL.filter(s => !s.z.some(([id]) => nein.includes(id))).map(schnellWerte);
+  return alle.map(s => ({ s, d: Math.abs(rest - s.kcal) + (s.kcal > rest + 250 ? 1000 : 0) })).sort((a, b) => a.d - b.d).slice(0, 3).map(x => x.s);
+}
+
+/* ---------- Arbeit ---------- */
+function arbeitSumme(z, von, bis) { const r = { anrufe: 0, gespraeche: 0, termine: 0 }; for (const d of Object.keys(z.leben.arbeit)) if (d >= von && d <= bis) for (const a of ARBEIT) r[a.id] += z.leben.arbeit[d][a.id] || 0; return r; }
+function arbeitXp(t) { return Math.min(LXP.arbeitMax, ARBEIT.reduce((n, a) => n + (t[a.id] || 0) * a.xp, 0)); }
+
+/* ---------- Drei Prüfungen pro Woche ---------- */
+function wochenPruefungen(montag) { const n = Math.round(tageZwischen('2026-12-28', montag) / 7); return PRUEFUNGEN.map((g, i) => g[(((n + i) % g.length) + g.length) % g.length]); }
+function pruefungsStand(z, essen, training, montag) {
+  const h = heute(), tage = [0, 1, 2, 3, 4, 5, 6].map(i => addTage(montag, i)).filter(d => d <= h && d >= z.koerper.ab), zaehl = f => tage.filter(f).length, L = z.leben;
+  const ist = { einheiten: () => zaehl(d => training[d] && training[d].einheit), kcal: () => zaehl(d => essen[d] && essen[d].zielErreicht), reps: () => tage.reduce((n, d) => n + ((training[d] || {}).reps || 0), 0), seiten: () => tage.reduce((n, d) => n + seitenAm(z, d), 0), jp: () => zaehl(d => L.kursTage[d]), fokus: () => tage.reduce((n, d) => n + zeitAm(z, 'fokus', d), 0), wichtig: () => zaehl(d => L.wichtig[d] && L.wichtig[d].ok), schlaf: () => zaehl(d => L.schlaf[d] >= LXP.schlafAb), abend: () => zaehl(d => L.abend[d]) };
+  const liste = wochenPruefungen(montag).map(p => { const soll = p.soll || z.training.ziele[montag] || z.training.tage.length || 1, n = ist[p.id](); return { ...p, soll, ist: n, ok: n >= soll }; });
+  return { montag, liste, alle: liste.every(p => p.ok), xp: liste.filter(p => p.ok).length * PRUEFUNG_XP + (liste.every(p => p.ok) ? PRUEFUNG_ALLE : 0) };
+}
+function pruefungenGesamt(z, essen, training) {
+  let xp = 0, ok = 0; const jetzt = montagVon(heute());
+  for (let m = montagVon(z.koerper.ab); m <= jetzt; m = addTage(m, 7)) { const s = pruefungsStand(z, essen, training, m); xp += s.xp; ok += s.liste.filter(p => p.ok).length; }
+  return { xp, ok, woche: pruefungsStand(z, essen, training, jetzt) };
 }
 </script>
 
@@ -4094,7 +4370,13 @@ const $ = (sel, root) => (root || document).querySelector(sel);
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function zahl(v) { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : null; }
 function reduzierteBewegung() { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
-function vibriere(muster) { try { if (navigator.vibrate) navigator.vibrate(muster); } catch (e) { /* egal */ } }
+function vibriere(muster) {
+  try {
+    if (navigator.vibrate) { navigator.vibrate(muster); return; }
+    if (!muster || !/iPhone/.test(navigator.userAgent)) return;
+    const l = document.createElement('label'); l.style.display = 'none'; l.innerHTML = '<input type="checkbox" switch>'; document.head.appendChild(l); l.click(); l.remove();
+  } catch (e) { /* egal */ }
+}
 function speichern() { Z.stand = Date.now(); speichereZustand(Z); syncAnstossen(); }
 /* Kampf-Leiste. Mit schluessel läuft sie vom letzten angezeigten Wert zum neuen (Geist-Balken bei Verlust). */
 const BALKEN_ALT = {};
@@ -4163,6 +4445,7 @@ function render() {
   animiereBalken();
   wendeEffekteAn();
   if (UI.tab === 'koerper') koerperStart();
+  if (UI.tab === 'heute') levelLeiste();
 }
 /* Reaktions-Effekte nach einer Aktion: Impact auf der Karte, Treffer am Boss */
 function wendeEffekteAn() {
@@ -4197,7 +4480,7 @@ function wocheIndex(w) { return Z.wochen.indexOf(w); }
    ===================================================================== */
 function aktion(fn, optionen) {
   optionen = optionen || {};
-  const vorher = berechneSpielstand(Z);
+  const vorher = berechneSpielstand(Z), karten = sichtbareKarten(), tagD = UI.tab === 'heute' && Z.profil ? anzeigeTag() : heute(), okVorher = new Set(tagesListe(Z, vorher, tagD).filter(x => x.ok).map(x => x.id).concat(Z.leben.wichtig[heute()] && Z.leben.wichtig[heute()].ok ? 'wichtig' : []));
   const bossVorher = Z.wochen.map(w => bossStatus(w, vorher.tu).besiegt);
   const ergebnis = fn();
   const gestern = addTage(heute(), -1); vermerkeMengen(Z, heute()); vermerkeMengen(Z, gestern);
@@ -4207,14 +4490,17 @@ function aktion(fn, optionen) {
   const neueErfolge = pruefeErfolge(Z, nachher);
   const meilensteine = optionen.gewicht ? neueMeilensteine(Z) : [];
   speichern();
-  if (optionen.xpPos && nachher.xp !== vorher.xp) xpFloat(nachher.xp - vorher.xp, optionen.xpPos);
+  const okNeu = tagesListe(Z, nachher, tagD).filter(x => x.ok).map(x => x.id).concat(Z.leben.wichtig[heute()] && Z.leben.wichtig[heute()].ok ? 'wichtig' : []).find(id => !okVorher.has(id) && karten[id]);
+  if (optionen.xpPos && nachher.xp !== vorher.xp && !okNeu) xpFloat(nachher.xp - vorher.xp, optionen.xpPos);
   render();
+  if (okNeu && UI.tab === 'heute') siegelEffekt(karten[okNeu], nachher.xp - vorher.xp);
   let overlay = false;
   if (nachher.level > vorher.level) { levelUpOverlay(nachher.level); overlay = true; }
   Z.wochen.forEach((w, i) => {
     if (!bossVorher[i] && bossStatus(w, nachher.tu).besiegt && !overlay) { bossOverlay(w); overlay = true; }
   });
   if (nachher.training.schatten > vorher.training.schatten && !overlay) { schattenOverlay(); overlay = true; }
+  vorher.pruefungen.woche.liste.forEach((p, i) => { if (!p.ok && nachher.pruefungen.woche.liste[i].ok) setTimeout(() => toast(`Prüfung bestanden: <b>${esc(p.text)}</b>, +${PRUEFUNG_XP} XP`, 'erfolg'), 450); });
   if (voll) setTimeout(() => toast(`Voller Tag: alles erledigt, <b>+${LXP.vollerTag} XP</b>`, 'erfolg'), 250);
   if (nachher.training.combos > vorher.training.combos) setTimeout(() => toast(`Gegessen und trainiert, <b>+${TXP.combo} XP</b>`, 'erfolg'), 600);
   const hoch = MUSKELN.filter(m => nachher.muskeln[m.id].level > vorher.muskeln[m.id].level);
@@ -4391,7 +4677,7 @@ const EXTRA_SCHNELL = [
 function renderEssenTag() {
   const h = heute(), ft = findeTag(Z, h);
   const e = SP.tu[h] || { kcal: 0, protein: 0, ziel: { kcal: ziele(Z).kcal, protein: ziele(Z).protein } };
-  let html = '';
+  let html = lueckeKarte(true);
   if (!ft) {
     html += `<section class="panel leer">${maskottchen('besorgt', 'mittel')}<h2 class="titel">Kein Plan für heute</h2>
       <p>Lass uns schnell deinen Wochenplan erstellen – dauert nur ein paar Sekunden.</p>
@@ -4703,7 +4989,7 @@ function oeffneSheet(html, klasse) {
   const s = $('.sheet', root); if (s) s.focus && s.setAttribute('tabindex', '-1');
 }
 function aktualisiereSheet(html) { const i = $('#sheet-root .sheet-inhalt'); if (i) i.innerHTML = html; else oeffneSheet(html); }
-function schliesseSheet() { $('#sheet-root').innerHTML = ''; document.body.classList.toggle('sheet-offen', !!($('#workout') || $('#zaehler'))); UI.sheet = null; }
+function schliesseSheet() { $('#sheet-root').innerHTML = ''; document.body.classList.toggle('sheet-offen', !!($('#workout') || $('#zaehler') || $('.vollbild'))); UI.sheet = null; }
 
 function konfetti() {
   if (reduzierteBewegung()) return;
@@ -4734,6 +5020,7 @@ function zeigeOverlay(html, klasse) {
 function levelUpOverlay(level) {
   const r = rangInfo(level), neu = r.i > formIndex(level - 1);
   setzeSpruch('levelup');
+  if (!reduzierteBewegung()) return aufstiegSzene(level, neu);
   zeigeOverlay(`<div class="aura">${maske(r.i)}</div><p class="overlay-gross">${neu ? r.rang.name : 'Level ' + level}</p><p class="overlay-level">${neu ? 'Neue Maske, Level ' + level : 'Rang ' + r.voll}</p><p class="overlay-text">${neu ? r.rang.text : esc(UI.spruch.text)}</p>`, 'levelup');
 }
 function bossOverlay(w) {
@@ -4947,7 +5234,7 @@ function renderEinstellungen() {
       <ul class="preis-liste" id="preis-liste">${preise.map(z => `<li><span>${esc(z.name)}<small class="muted"> · ${fmtNurMenge(z.id, z.packung)}</small></span><input type="number" inputmode="decimal" step="0.01" min="0.01" value="${zutatPreis(z.id).toFixed(2)}" data-preis="${z.id}" aria-label="Preis ${esc(z.name)}"></li>`).join('')}</ul>
       <button class="btn btn-ghost btn-klein" data-a="preise-reset">Alle Preise zurücksetzen</button>`)
     + einstellungsGruppe('prospekte', '🗞️ Prospekt-Links', Z.prospekte.map((x, i) => `<label class="feld"><span>${esc(x.name)}</span><input type="url" value="${esc(x.url)}" data-prospekt="${i}"></label>`).join(''))
-    + einstellungsGruppe('darstellung', '🎨 Darstellung', feldAuswahl('einstellungen.theme', 'Farbschema', Z.einstellungen.theme, [['tusche', 'Hell'], ['nacht', 'Dunkel']]))
+    + einstellungsGruppe('darstellung', '🎨 Darstellung', feldAuswahl('einstellungen.theme', 'Farbschema', Z.einstellungen.theme, [['tusche', 'Hell'], ['nacht', 'Dunkel']]) + feldAuswahl('einstellungen.start', 'Tagesstart am Morgen', Z.einstellungen.start || 'an', [['an', 'An'], ['aus', 'Aus']]) + feldAuswahl('einstellungen.ton', 'Töne bei Erledigt und Aufstieg', Z.einstellungen.ton || 'an', [['an', 'An'], ['aus', 'Aus']]))
     + einstellungsGruppe('daten', '💾 Daten & Backup', `
       <p class="muted klein">${SYNC.db ? 'Gespeichert in Claude, gleich auf Handy und Mac. Stand: ' + (SYNC.stand === 'fehler' ? 'gerade nicht erreichbar, wird nachgeholt' : 'gesichert') + '.' : 'Alles bleibt nur auf diesem Gerät. Mach ab und zu ein Backup.'} Dein altes Mampf-Dojo holst du hier mit seiner Backup-Datei herein.</p>
       <div class="knopf-reihe"><button class="btn" data-a="export">📤 Backup exportieren</button><label class="btn btn-ghost" for="import-datei">📥 Backup importieren</label></div>
@@ -5299,6 +5586,8 @@ document.addEventListener('keydown', ev => {
   else if (UI.koch) HANDLER['koch-ende']();
   else if ($('#overlay-root .overlay:not(.lade)')) $('#overlay-root .overlay:not(.lade)').remove();
   else if ($('#sheet-root .sheet')) schliesseSheet();
+  else if ($('#lektion')) HANDLER['lek-zu']();
+  else if ($('#tagstart')) startEnde();
   else if ($('#zaehler')) schliesseZaehler();
   else if ($('#workout')) HANDLER['workout-zu']();
 });
@@ -5327,7 +5616,7 @@ function frage(text, ja, fn) { UI.frage = fn; oeffneSheet(`<h2 class="titel">Sic
 
 function kopfzeile(nurDatum) {
   const r = rangInfo(SP.level), h = heute();
-  return `<header class="kopfzeile"><span class="marke">DOJO</span><button class="rang-knopf" data-a="tab" data-tab="profil" aria-label="Dein Rang: ${r.voll}, Level ${SP.level}. Einstellungen öffnen"><span>${nurDatum ? `<b>${WT_LANG[wochentag(h)]}</b>${fmtTag(h)}` : `<b>Level ${SP.level}</b>${r.voll}`}</span>${maske(r.i)}</button></header>`;
+  return `<header class="kopfzeile"><span class="marke">DOJO</span><button class="rang-knopf" data-a="tab" data-tab="profil" aria-label="Dein Rang: ${r.voll}, Level ${SP.level}. Einstellungen öffnen"><span>${nurDatum ? `<b>${WT_LANG[wochentag(h)]}</b>${fmtTag(h)}` : `<b>Level ${SP.level}</b>${r.voll}`}</span>${maske(r.i)}</button></header>${jpStreif()}`;
 }
 function schattenBand() {
   const s = schattenStatus(Z, SP.training);
@@ -5346,12 +5635,12 @@ function renderKoerper() {
   const marke = ([id, rechts, x, y]) => { const m = MUSKELN.find(q => q.id === id), s = ms[id]; return `<button class="kb-marke ${rechts ? 'rechts' : ''} ${UI.muskel === id ? 'an' : ''} ${s.faellt ? 'faellt' : ''}" style="top:${(zeile[id] / 12).toFixed(2)}%" data-a="muskel" data-id="${id}"><b>${woche ? fmtZahl(s.woche, s.woche % 1 ? 1 : 0) : s.level}</b><span>${m.name}</span></button>`; };
   const linie = ([id, rechts, x, y]) => { const s = 100 / 1200, zy = (zeile[id] + 22) * s, px = 50 + (x - 400) * s * KB_VERH(), py = y * s; return `<path d="M${rechts ? 82 : 18} ${zy}L${px.toFixed(1)} ${py.toFixed(1)}"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r=".55"/>`; };
   const liste = MUSKELN.map(m => Object.assign({ m }, ms[m.id])).sort((a, b) => woche ? b.woche - a.woche : b.wert - a.wert);
-  return kopfzeile() + `<section class="held kb-held"><h1>${zieh('Körper')}</h1>
+  return kopfzeile() + `<section class="held kb-held">${titelMit('Körper')}
       <p class="kb-info">Level <b>${fmtZahl(kl, 1)}</b> im Schnitt, ${kgKurz(aktuellesGewicht(Z))}</p>
       <div class="kb-schalter">${WAEHLE([['vorn', 'Vorn'], ['hinten', 'Hinten']], seite, 'kb-seite', 'aria-label="Ansicht"')}${WAEHLE([['level', 'Level'], ['woche', '7 Tage']], UI.kbModus || 'level', 'kb-modus', 'aria-label="Anzeige"')}</div>
       <div class="kb-buehne"><div id="kb-platz" class="kb-platz" role="img" aria-label="Dein Körper von ${seite}"></div><svg class="kb-linien" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${KB_MARKEN[seite].map(linie).join('')}</svg>${KB_MARKEN[seite].map(marke).join('')}</div>
       <p class="kb-legende"><span>${woche ? 'keine Sätze' : 'schwach'}</span><i></i><span>${woche ? '10 Sätze und mehr' : 'stark'}</span></p></section>
-    ${muskelPanel()}
+    ${muskelPanel()}${fotoKarte()}
     <section class="block"><header class="block-kopf"><h2>${woche ? 'Diese 7 Tage' : 'Stark und schwach'}</h2></header>
       <ol class="rangliste">${liste.map(x => `<li><button data-a="muskel" data-id="${x.m.id}"><span>${x.m.name}</span>${leiste(woche ? x.woche / 12 : (x.wert - 1) / 9, x.faellt ? 'faellt' : '')}<b>${woche ? fmtZahl(x.woche, 1) : x.level}</b></button></li>`).join('')}</ol>
       <p class="leise">Jeder Satz baut auf. Nach ${MK.ruhe} Tagen Pause schrumpft ein Muskel jeden Tag ein Stück. An Tagen mit erreichtem Kalorienziel wächst er schneller.</p>
@@ -5379,7 +5668,7 @@ function koerperCheckSheet() {
 const ESSEN_TABS = [['tag', 'Heute'], ['woche', 'Woche'], ['einkauf', 'Einkauf'], ['rezepte', 'Rezepte']];
 function essenKopf() {
   const e = SP.tu[heute()] || { kcal: 0, protein: 0, ziel: { kcal: ziele(Z).kcal, protein: ziele(Z).protein } }, rest = Math.max(0, e.ziel.kcal - e.kcal);
-  return kopfzeile() + (UI.tab === 'tag' ? `<section class="held"><h1>${zieh('Essen')}</h1><div class="held-tafel flach weg-essen">${figur('essen', 'held-figur')}<div class="werte"><p><b>${fmtZahl(e.kcal)}</b><span>von ${fmtZahl(e.ziel.kcal)} kcal</span>${leiste(e.kcal / e.ziel.kcal)}</p><p><b>${fmtZahl(e.protein)} g</b><span>von ${e.ziel.protein} g Protein</span>${leiste(e.protein / e.ziel.protein)}</p><p class="rest">${rest ? `Noch ${fmtZahl(rest)} kcal` : 'Ziel erreicht'}</p></div></div></section>` : `<section class="held"><h1>${zieh(ESSEN_TABS.find(t => t[0] === UI.tab)[1])}</h1></section>`)
+  return kopfzeile() + (UI.tab === 'tag' ? `<section class="held">${titelMit('Essen')}<div class="held-tafel flach weg-essen">${figur('essen', 'held-figur')}<div class="werte"><p><b>${fmtZahl(e.kcal)}</b><span>von ${fmtZahl(e.ziel.kcal)} kcal</span>${leiste(e.kcal / e.ziel.kcal)}</p><p><b>${fmtZahl(e.protein)} g</b><span>von ${e.ziel.protein} g Protein</span>${leiste(e.protein / e.ziel.protein)}</p><p class="rest">${rest ? `Noch ${fmtZahl(rest)} kcal` : 'Ziel erreicht'}</p></div></div></section>` : `<section class="held">${titelMit(ESSEN_TABS.find(t => t[0] === UI.tab)[1])}</section>`)
     + `<nav class="unter" aria-label="Essen">${ESSEN_TABS.map(([w, n]) => `<button data-a="tab" data-tab="${w}" class="${UI.tab === w ? 'an' : ''}" ${UI.tab === w ? 'aria-current="page"' : ''}>${n}</button>`).join('')}</nav>`;
 }
 
@@ -5388,7 +5677,7 @@ function essenKopf() {
    ===================================================================== */
 function trainingKopf() {
   const P = PLAENE[Z.training.laufend ? Z.training.laufend.plan : UI.planWahl || naechsterPlan(Z)], w = SP.training.wochen[montagVon(heute())];
-  return kopfzeile() + `<section class="held"><h1>${zieh('Training')}</h1><div class="held-tafel flach weg-training">${figur('training', 'held-figur')}<ul class="kacheln"><li><b>${w ? w.einheiten : 0}<small>/${Z.training.tage.length}</small></b><span>diese Woche</span></li><li><b>${SP.training.einheiten}</b><span>Einheiten gesamt</span></li></ul></div>${wochenPunkte()}</section>`;
+  return kopfzeile() + `<section class="held">${titelMit('Training')}<div class="held-tafel flach weg-training">${figur('training', 'held-figur')}<ul class="kacheln"><li><b>${w ? w.einheiten : 0}<small>/${Z.training.tage.length}</small></b><span>diese Woche</span></li><li><b>${SP.training.einheiten}</b><span>Einheiten gesamt</span></li></ul></div>${wochenPunkte()}</section>`;
 }
 
 /* =====================================================================
@@ -5396,7 +5685,7 @@ function trainingKopf() {
    ===================================================================== */
 function renderLeben() {
   if (UI.weg) return renderWeg(weg(UI.weg));
-  return kopfzeile() + `<section class="held"><h1>${zieh('Ziele')}</h1><p class="paar"><s>${paarHeute()[0]}</s><b>${paarHeute()[1]}</b></p></section>
+  return kopfzeile() + `<section class="held">${titelMit('Ziele')}<p class="paar"><s>${paarHeute()[0]}</s><b>${paarHeute()[1]}</b></p></section>
     <section class="block"><header class="block-kopf"><h2>Als Nächstes</h2><button class="btn-text" data-a="ziel-auf" data-weg="leben">Neues Ziel</button></header>${zielListe(naechsteZiele(Z))}
       ${Z.leben.ziele.some(g => g.fertig) ? `<details class="gewicht-liste" data-id="ziele-fertig"><summary>Geschafft (${Z.leben.ziele.filter(g => g.fertig).length})</summary><ul class="extra-liste">${Z.leben.ziele.filter(g => g.fertig).map(g => `<li><span>${esc(g.text)}</span><b>${fmtTag(g.fertig)}</b><button class="btn-x" data-a="ziel-zurueck" data-id="${g.id}" aria-label="Wieder öffnen">↺</button></li>`).join('')}</ul></details>` : ''}</section>
     <section class="block"><header class="block-kopf"><h2>Bereiche</h2></header></section>
@@ -5408,17 +5697,17 @@ function renderWeg(w) {
   return kopfzeile() + `<section class="held"><button class="btn-text zurueck" data-a="weg" data-id="">Alle Bereiche</button><h1>${zieh(wegName(Z, w.id))}</h1>
       <div class="held-tafel flach weg-${w.bild} ${w.id === 'leben' ? 'hell' : ''}">${figur(w.bild, 'held-figur')}<div class="werte"><p><b>Level ${l}</b><span>${fmtZahl(xp - von)} von ${fmtZahl(bis - von)} XP</span>${leiste((xp - von) / (bis - von))}</p><p class="rest">${w.text}</p></div></div></section>
     ${direkt ? `<button class="btn btn-gross btn-essen voll" data-a="tab" data-tab="${direkt[0]}">${direkt[1]}</button>` : ''}
-    ${w.id === 'kopf' ? lesenBlock() : ''}${w.id === 'projekt' ? shopBlock() : ''}
+    ${w.id === 'kopf' ? lesenBlock() : ''}${w.id === 'projekt' ? shopBlock() : ''}${w.id === 'arbeit' ? arbeitBlock() : ''}
     ${direkt ? '' : `<section class="block"><header class="block-kopf"><h2>Gewohnheiten</h2><button class="btn-text" data-a="routine-auf" data-weg="${w.id}">Neue</button></header>
       ${rs.length ? `<ul class="quoten">${rs.map(r => `<li><button data-a="gw-info" data-id="${r.id}">${kachelBild((kat(r.kat) || {}).bild || WEG_BILD[r.weg])}<span><b>${esc(r.text)}</b><small>${r.menge ? fmtN(r.menge) + ' ' + r.einheit + ', ' : ''}${tageText(r)}</small></span></button></li>`).join('')}</ul>` : '<p class="leise">Noch keine Gewohnheit. Klein anfangen: fünf Minuten zählen.</p>'}</section>`}
     <section class="block"><header class="block-kopf"><h2>Ziele</h2><button class="btn-text" data-a="ziel-auf" data-weg="${w.id}">Neues Ziel</button></header>${zielListe(zs)}</section>`;
 }
 function lesenBlock() {
-  const b = Z.lesen.buecher.filter(x => !x.fertig), s = seitenAm(Z, heute()), gelernt = Object.values(Z.leben.vok).filter(v => v.b >= 2).length;
+  const b = Z.lesen.buecher.filter(x => !x.fertig), s = seitenAm(Z, heute());
   return `<section class="block"><header class="block-kopf"><h2>Lesen</h2><b class="zaehl">${s}<small> Seiten heute</small></b></header>
       ${b.length ? `<ul class="buecher">${b.map(x => { const g = Z.lesen.log.filter(l => l.buch === x.id).reduce((a, l) => a + l.seiten, 0); return `<li><b>${esc(x.titel)}</b><small>${g} ${x.seiten ? 'von ' + x.seiten + ' ' : ''}Seiten</small>${x.seiten ? leiste(g / x.seiten) : ''}<button class="btn-text" data-a="buch-fertig" data-id="${x.id}">Zu Ende gelesen</button></li>`; }).join('')}</ul>` : '<p class="leise">Gerade kein Buch offen.</p>'}
       <button class="btn btn-gross btn-essen voll" data-a="seiten-auf">Seiten eintragen</button><button class="btn-text" data-a="buch-auf">Neues Buch</button></section>
-    <section class="block"><header class="block-kopf"><h2>Japanisch</h2><b class="zaehl">${gelernt}<small>/${VOKABELN.length} sitzen</small></b></header><p>Fünf Wörter am Tag. Was du weißt, kommt seltener.</p><button class="btn btn-gross voll" data-a="vokabeln">Fünf Wörter üben</button></section>`;
+    ${jpPanel().replace('Japanisch heute', 'Japanisch')}`;
 }
 
 /* ---------- Shop live aus Shopify (nur in Claude, mit deiner Shopify-Verbindung) ---------- */
@@ -5459,7 +5748,7 @@ function shopBlock() {
 function rangTafel() {
   const r = rangInfo(SP.level), q = (SP.xp - SP.levelStart) / (SP.levelEnde - SP.levelStart);
   return kopfzeile().replace('data-tab="profil"', 'data-tab="heute"') + `<section class="held"><h1>${zieh(r.rang.name)}</h1><div class="held-tafel flach rang-tafel">${maske(r.i, 'gross')}<div class="werte"><p><b>Level ${SP.level}</b><span>Rang ${r.voll}</span>${leiste(q)}</p><p class="rest">Noch ${fmtZahl(SP.levelEnde - SP.xp)} XP bis Level ${SP.level + 1}</p></div></div><p class="kb-info">${r.rang.text}</p></section>
-    <section class="block"><header class="block-kopf"><h2>Ränge</h2></header><ol class="masken">${RAENGE.map((x, i) => `<li class="${i > r.i ? 'zu' : ''} ${i === r.i ? 'an' : ''}">${maske(i)}<b>${x.name}</b><small>${i > r.i ? 'ab Level ' + x.abLevel : i === r.i ? 'Stufe ' + r.stufe : 'geschafft'}</small></li>`).join('')}</ol></section>`;
+    <section class="block"><header class="block-kopf"><h2>Ränge</h2></header><p class="kb-info">Tipp auf eine Maske, dann siehst du den Aufstieg noch mal.</p><ol class="masken">${RAENGE.map((x, i) => `<li class="${i > r.i ? 'zu' : ''} ${i === r.i ? 'an' : ''}"><button data-a="rang-szene" data-i="${i}" aria-label="${x.name}: ${i > r.i ? 'ab Level ' + x.abLevel : 'Aufstieg ansehen'}">${maske(i)}<b>${x.name}</b><small>${i > r.i ? 'ab Level ' + x.abLevel : i === r.i ? 'Stufe ' + r.stufe : 'geschafft'}</small></button></li>`).join('')}</ol></section>`;
 }
 /* ---------- Bögen ---------- */
 function seitenSheet() {
@@ -5583,11 +5872,11 @@ function renderHeute() {
   const leer = f === 'ok' ? 'Noch nichts geschafft. Fang mit dem Leichtesten an.' : f === 'aus' ? 'Nichts übersprungen.' : liste.length >= 3 && ok.length === liste.length ? `Voller Tag. +${LXP.vollerTag} XP.` : aus.length ? 'Nichts mehr offen.' : 'Für diesen Tag ist nichts geplant.';
   return kopfzeile(true) + `<section class="held runde-kopf"><div class="tag-oben"><h1>${zieh('Tag ' + ru.tag)}<small>/${RUNDE}</small></h1><div class="blaettern"><button data-a="tag-vor" data-wert="-1" ${d <= Z.koerper.ab ? 'disabled' : ''} aria-label="Einen Tag zurück">${PFEIL}</button><button data-a="tag-vor" data-wert="1" ${d >= h ? 'disabled' : ''} aria-label="Einen Tag vor">${PFEIL}</button></div></div>
       ${d < h ? `<p class="kb-info"><b>${WT_LANG[wochentag(d)]}, ${fmtTag(d)}</b> ${fest ? 'Nur ansehen.' : 'Hier kannst du noch nachtragen.'} <button class="btn-text" data-a="tag-heute">Zu heute</button></p>` : ''}</section>
-    ${spielerKarte()}
+    ${spielerKarte()}${d === h ? abendKarte() + wichtigKarte() : ''}
     <section class="block gewohnheiten"><div class="reiter" role="group" aria-label="Gewohnheiten">${reiter('offen', offen.length, 'Offen')}${reiter('ok', ok.length, 'Erledigt')}${reiter('aus', aus.length, 'Übersprungen')}<button class="reiter-plus" data-a="katalog" aria-label="Gewohnheit dazunehmen">${PLUS}</button></div>
       ${zeig.length ? `<ul class="gw-liste">${zeig.map(x => gwZeile(x, d, fest)).join('')}</ul>` : `<p class="gw-leer">${leer}</p>`}
       ${f === 'offen' && d === h && offen.length && ok.length ? '<button class="btn-text" data-a="rest-aus">Rest für heute überspringen</button>' : ''}</section>
-    ${d === h ? motivPanel() + waagePanel() + `<section class="block"><header class="block-kopf"><h2>Kommt näher</h2><button class="btn-text" data-a="tab" data-tab="leben">Alle Ziele</button></header>${zielListe(naechsteZiele(Z, 3), true)}</section>` : ''}`;
+    ${d === h ? lueckeKarte() + (arbeitAufHeute() ? arbeitBlock(true) : '') + jpPanel() + motivPanel() + pruefPanel() + waagePanel() + `<section class="block"><header class="block-kopf"><h2>Kommt näher</h2><button class="btn-text" data-a="tab" data-tab="leben">Alle Ziele</button></header>${zielListe(naechsteZiele(Z, 3), true)}</section>` : ''}`;
 }
 function spielerKarte() {
   const r = rangInfo(SP.level), ws = SP.werte, von = SP.levelStart, bis = SP.levelEnde, k = kette(Z);
@@ -5596,11 +5885,14 @@ function spielerKarte() {
       <dl class="sp-werte">${WERTE.map(w => `<div><dt>${w.kurz}</dt><dd>${ws[w.id].wert}</dd>${leiste(ws[w.id].wert / 99)}</div>`).join('')}</dl></section>`;
 }
 function gwZeile(x, d, fest) {
-  const r = x.routine, art = r ? r.art || 'check' : x.id, menge = x.soll ? `${fmtN(x.ist)} / ${fmtN(x.soll)} ${x.einheit}` : x.id === 'training' && x.ist ? `${x.ist} Sätze` : '';
-  const knopf = x.ok ? '<span class="gw-ok sfx-kana">済</span>' : art === 'check' || x.aus ? '<span class="gw-box"></span>' : art === 'zaehler' ? `<span class="gw-plus">+${fmtN(r.schritt || 1)}</span>` : ['zeit', 'tagebuch', 'vokabeln', 'training'].includes(art) ? LOS : art === 'essen' ? PFEIL : PLUS;
-  const was = x.ok ? 'erledigt' : art === 'check' ? 'abhaken' : art === 'zaehler' ? `${fmtN(r.schritt || 1)} ${x.einheit} dazu` : 'öffnen';
-  return `<li class="gw ${x.ok ? 'ok' : ''} ${x.aus ? 'aus' : ''}"><button class="gw-info" data-a="gw-info" data-id="${x.id}">${kachelBild(x.bild)}<span><b>${esc(x.text)}</b><small>${[menge, SCHWER[x.schwer]].filter(Boolean).join(', ')}</small>${x.soll ? leiste(x.ist / x.soll) : ''}</span></button>
-    <button class="gw-tun" data-a="${x.aus ? 'gw-wieder' : 'gw-tun'}" data-id="${x.id}" ${fest ? 'disabled' : ''} aria-label="${esc(x.text)}: ${x.aus ? 'wieder aufnehmen' : was}">${knopf}</button></li>`;
+  const r = x.routine, art = r ? r.art || 'check' : x.id, menge = x.soll ? `${fmtN(x.ist)} von ${fmtN(x.soll)} ${x.einheit}` : x.id === 'training' && x.ist ? `${x.ist} Sätze` : '';
+  const xp = r ? `<small>+${SCHWER_XP[x.schwer]} XP</small>` : '', name = esc(x.text), aus = fest ? 'disabled' : '';
+  const knopf = (a, text, haupt, label) => `<button class="${a === 'gw-fertig' ? 'gw-fertig' : 'gw-tun'} ${haupt ? 'gw-haupt' : ''}" data-a="${a}" data-id="${x.id}" ${aus} aria-label="${name}: ${label || text.replace(/<[^>]+>/g, ' ')}">${text}</button>`;
+  const start = { essen: 'Zum Essen', training: 'Starten', zeit: 'Starten', tagebuch: 'Schreiben', vokabeln: 'Lernen', schritte: 'Holen', reps: 'Eintragen', laufen: 'Eintragen', lesen: 'Eintragen' }[art];
+  const knoepfe = x.aus ? knopf('gw-wieder', 'Doch machen') : x.ok ? knopf('gw-tun', `<span class="gw-ok sfx-kana" aria-hidden="true">済</span>${xp}`, false, art === 'check' ? 'erledigt, antippen macht es rückgängig' : 'erledigt')
+    : art === 'check' ? knopf('gw-tun', 'Erledigt' + xp, true) : art === 'zaehler' ? knopf('gw-tun', `+${fmtN(r.schritt || 1)} ${x.einheit}`) + knopf('gw-fertig', 'Erledigt' + xp, true)
+    : ['reps', 'laufen', 'lesen', 'zeit'].includes(art) ? knopf('gw-tun', start) + knopf('gw-fertig', 'Erledigt' + xp, true) : knopf('gw-tun', start + xp, true);
+  return `<li class="gw ${x.ok ? 'ok' : ''} ${x.aus ? 'aus' : ''}" data-id="${x.id}"><button class="gw-info" data-a="gw-info" data-id="${x.id}">${kachelBild(x.bild)}<span><b>${name}</b>${menge ? `<small>${menge}</small>` : `<small>${SCHWER[x.schwer]}</small>`}${x.soll ? leiste(x.ist / x.soll) : ''}</span></button><div class="gw-rechts">${knoepfe}</div></li>`;
 }
 /* ---------- Eine Gewohnheit im Detail ---------- */
 function gwSheet(id) {
@@ -5639,7 +5931,7 @@ function bildSrc(id) { return BILDER.lokal[id] || (/^[\w-]+$/.test(id) && SYNC.d
 function spruchHeute() { return WEISE[Math.abs(tageZwischen('2026-12-29', heute()) + (UI.motiv || 0)) % WEISE.length]; }
 function motivPanel() {
   const s = spruchHeute(), b = Z.leben.bilder.map(bildSrc).filter(Boolean), src = b.length ? b[Math.abs(tageZwischen('2026-12-29', heute()) + (UI.motiv || 0)) % b.length] : '';
-  return `<section class="motiv ${src ? 'mit-bild' : ''} ${Z.leben.bildSw ? 'sw' : ''}">${src ? `<img src="${src}" alt="" decoding="async">` : ''}<button class="motiv-text" data-a="motiv-weiter" aria-label="Nächster Spruch">${s.j ? `<span class="motiv-j" lang="ja">${s.j}</span><span class="motiv-l">${s.l}</span>` : ''}<span class="motiv-t ${s.t.length > 70 ? 'lang' : ''}">${s.t}</span><small>${s.v}${s.w ? ', ' + s.w : ''}</small></button><button class="btn-text" data-a="bilder-auf">${b.length ? 'Meine Bilder' : 'Eigenes Bild dahinter legen'}</button></section>`;
+  return `<section class="motiv ${src ? 'mit-bild' : ''} ${Z.leben.bildSw ? 'sw' : ''}">${src ? `<img src="${src}" alt="" decoding="async">` : ''}<button class="motiv-text" data-a="motiv-weiter" aria-label="Nächster Spruch"><span class="motiv-titel">${UI.motiv ? 'Noch ein Satz' : 'Satz des Tages'}</span>${s.j ? `<span class="motiv-j" lang="ja">${s.j}</span><span class="motiv-l">${s.l}</span>` : ''}<span class="motiv-t ${s.t.length > 70 ? 'lang' : ''}">${s.t}</span><small>${s.v}${s.w ? ', ' + s.w : ''}</small><span class="motiv-tun">${WEISE_HEUTE[WEISE.indexOf(s)] || ''}</span></button><div class="motiv-knoepfe"><button class="btn-text" data-a="satz-merken" data-t="${esc(s.t)}">${Z.leben.sprueche.includes(s.t) ? 'Gemerkt ✓' : 'Merken'}</button>${Z.leben.sprueche.length ? `<button class="btn-text" data-a="saetze-auf">Meine Sätze (${Z.leben.sprueche.length})</button>` : ''}<button class="btn-text" data-a="bilder-auf">${b.length ? 'Meine Bilder' : 'Eigenes Bild'}</button></div></section>`;
 }
 function bilderSheet() {
   const l = Z.leben.bilder; return `<h2 class="titel">Meine Bilder</h2><p>Deine Anime- und Manga-Bilder. Sie laufen auf „Heute“ und in der Szene vor dem Training. Nur du siehst sie.</p>
@@ -5666,8 +5958,8 @@ document.addEventListener('change', e => { if (e.target.id === 'bild-datei') bil
    ===================================================================== */
 function mehrSheet() {
   const zeile = ([bild, name, text, a, x]) => { const innen = `${kachelBild(bild)}<span><b>${esc(name)}</b><small>${esc(text)}</small></span>`; return `<li>${a === 'link' ? `<a href="${PUSHSCROLL_LINK}" target="_blank" rel="noopener">${innen}</a>` : `<button data-a="${a}" ${a === 'tab' ? `data-tab="${x}"` : x ? `data-id="${x}"` : ''}>${innen}</button>`}</li>`; };
-  const seiten = [['halt', 'Ziele', 'Deine Ziele, Bücher und Bereiche', 'tab', 'leben'], ['aufstehen', 'Einblicke', 'Deine fünf Werte und dein Verlauf', 'tab', 'einblicke'], ['essen', 'Einkauf', 'Einkaufsliste und Budget der Woche', 'tab', 'einkauf'], ['dusche', 'Profil', 'Rang, Gewicht, Einstellungen, Backup', 'tab', 'profil']];
-  const tun = [['lesen', 'Lesen', 'Gelesene Seiten eintragen', 'seiten-auf'], ['fokus', 'Fokus', 'Uhr für konzentriertes Arbeiten', 'uhr-auf', 'fokus'], ['meditieren', 'Meditieren', 'Uhr zum Stillsitzen', 'uhr-auf', 'meditieren'], ['atem', 'Atem', 'Geführt atmen, vier Sekunden je Schritt', 'atem-auf'], ['tagebuch', 'Tagebuch', 'Ein paar Sätze zum Tag', 'tagebuch-auf'], ['pinsel', 'Japanisch', 'Fünf Vokabeln üben', 'vokabeln'], ['koerper', 'Health', 'Schritte und Gewicht vom iPhone holen', 'health-auf'], ['liege', 'PushScroll', 'Öffnet deine Liegestütz-App', 'link'], ['projekt', wegName(Z, 'projekt'), 'Dein Projekt mit Zielen und Zahlen', 'weg', 'projekt']];
+  const seiten = [['halt', 'Ziele', 'Deine Ziele, Bücher und Bereiche', 'tab', 'leben'], ['aufstehen', 'Einblicke', 'Deine fünf Werte und dein Verlauf', 'tab', 'einblicke'], ['essen', 'Einkauf', 'Einkaufsliste und Budget der Woche', 'tab', 'einkauf'], ['arbeit', wegName(Z, 'arbeit'), 'Anrufe, Gespräche, Termine zählen', 'weg', 'arbeit'], ['dusche', 'Profil', 'Rang, Gewicht, Einstellungen, Backup', 'tab', 'profil']];
+  const tun = [['pinsel', 'Japanisch', 'Jeden Tag eine kleine Lektion ab null', 'jp-auf'], ['halt', 'Tag abschließen', 'Zurückschauen und morgen festlegen', 'abend-auf'], ['koerper', 'Fotos', 'Deinen Körper im Vergleich sehen', 'fotos-auf'], ['lesen', 'Lesen', 'Gelesene Seiten eintragen', 'seiten-auf'], ['fokus', 'Fokus', 'Uhr für konzentriertes Arbeiten', 'uhr-auf', 'fokus'], ['meditieren', 'Meditieren', 'Uhr zum Stillsitzen', 'uhr-auf', 'meditieren'], ['atem', 'Atem', 'Geführt atmen, vier Sekunden je Schritt', 'atem-auf'], ['tagebuch', 'Tagebuch', 'Ein paar Sätze zum Tag', 'tagebuch-auf'], ['laufen', 'Health', 'Schritte und Gewicht vom iPhone holen', 'health-auf'], ['liege', 'PushScroll', 'Öffnet deine Liegestütz-App', 'link'], ['projekt', wegName(Z, 'projekt'), 'Dein Projekt mit Zielen und Zahlen', 'weg', 'projekt']];
   return `<h2 class="titel">Mehr</h2><ul class="mehr">${seiten.map(zeile).join('')}</ul><h3 class="titel-klein mehr-titel">Werkzeuge</h3><ul class="mehr">${tun.map(zeile).join('')}</ul>`;
 }
 const UHR = { fokus: { name: 'Fokus', bild: 'g-fokus', zeiten: [15, 25, 45, 60], text: 'Handy weg, eine Sache.' }, meditieren: { name: 'Meditieren', bild: 'g-meditieren', zeiten: [5, 10, 15, 30], text: 'Setz dich hin. Nur atmen.' } };
@@ -5716,13 +6008,14 @@ function tagebuchSheet() {
    ===================================================================== */
 function renderEinblicke() {
   const a = UI.einblick || 'werte';
-  return kopfzeile() + `<section class="held"><h1>${zieh('Einblicke')}</h1></section><nav class="unter drei" aria-label="Einblicke">${[['werte', 'Werte'], ['dran', 'Dranbleiben'], ['weg', 'Dein Weg']].map(([w, n]) => `<button data-a="einblick" data-wert="${w}" class="${a === w ? 'an' : ''}" ${a === w ? 'aria-current="page"' : ''}>${n}</button>`).join('')}</nav>` + (a === 'werte' ? einblickWerte() : a === 'dran' ? einblickDran() : einblickWeg());
+  return kopfzeile() + `<section class="held">${titelMit('Einblicke')}</section><nav class="unter drei" aria-label="Einblicke">${[['werte', 'Werte'], ['dran', 'Dranbleiben'], ['weg', 'Dein Weg']].map(([w, n]) => `<button data-a="einblick" data-wert="${w}" class="${a === w ? 'an' : ''}" ${a === w ? 'aria-current="page"' : ''}>${n}</button>`).join('')}</nav>` + (a === 'werte' ? einblickWerte() : a === 'dran' ? einblickDran() : einblickWeg());
 }
 function einblickWerte() {
+  const schlaf = Object.keys(Z.leben.schlaf).filter(d => d > addTage(heute(), -14)).map(d => Z.leben.schlaf[d]);
   const ws = SP.werte, k = klasse(ws), z = zeitInvestiert(Z, Z.koerper.ab), std = m => m >= 60 ? fmtZahl(m / 60, 1) + ' h' : Math.round(m) + ' min', r = rangInfo(SP.level);
   return `<section class="held-tafel flach rang-tafel klasse-tafel" >${maske(r.i, 'gross')}<div class="werte"><p><span>Deine Klasse</span><b>${k.klasse}</b></p><p class="rest">${k.text}</p></div></section>
     <section class="block"><ul class="wert-liste">${WERTE.slice().sort((a, b) => ws[b.id].wert - ws[a.id].wert).map(w => { const x = ws[w.id], n = x.wert - x.woche; return `<li><button data-a="wert" data-id="${w.id}"><span><b>${w.name}</b><small>Tag 1: ${x.start}</small></span><em class="${n < 0 ? 'ab' : ''}">${n ? (n > 0 ? '▲ ' : '▼ ') + Math.abs(n) : ''}</em><strong>${x.wert}</strong>${leiste(x.wert / 99)}</button></li>`; }).join('')}</ul><p class="leise">Pfeile vergleichen mit letzter Woche. Ohne Einsatz sinkt jeder Wert ein Prozent am Tag.</p></section>
-    <section class="block"><header class="block-kopf"><h2>Investierte Zeit</h2></header><dl class="status">${[['Training', z.training], ['Lesen', z.lesen], ['Fokus', z.fokus], ['Ruhe', z.ruhe]].map(([n, m]) => `<div><dt>${n}</dt><dd class="klein">${std(m)}</dd></div>`).join('')}</dl></section>`;
+    <section class="block"><header class="block-kopf"><h2>Investierte Zeit</h2></header><dl class="status">${[['Training', z.training], ['Lesen', z.lesen], ['Fokus', z.fokus], ['Ruhe', z.ruhe]].map(([n, m]) => `<div><dt>${n}</dt><dd class="klein">${std(m)}</dd></div>`).join('')}${schlaf.length ? `<div><dt>Schlaf im Schnitt</dt><dd class="klein">${fmtZahl(schlaf.reduce((a, b) => a + b, 0) / schlaf.length, 1)} h</dd></div>` : ''}</dl></section>`;
 }
 function wertSheet(id) { const w = WERTE.find(x => x.id === id), x = SP.werte[id], k = KATALOG.filter(q => q.werte[id]).sort((a, b) => b.werte[id] - a.werte[id]); return `<h2 class="titel">${w.name} ${x.wert}</h2><p>${id === 'staerke' ? 'Am meisten bringt Krafttraining, dann dein Kalorienziel.' : `Diese Gewohnheiten machen dich hier besser:`}</p><ul class="gw-liste">${k.slice(0, 5).map(q => { const an = Z.leben.routinen.some(r => r.kat === q.id); return `<li class="gw ${an ? 'ok' : ''}"><span class="gw-info">${kachelBild(q.bild)}<span><b>${esc(q.text)}</b><small>${an ? 'schon dabei' : SCHWER[q.schwer]}</small></span></span>${an ? '' : `<button class="gw-tun" data-a="katalog-rein" data-id="${q.id}" aria-label="${esc(q.text)} dazunehmen">${PLUS}</button>`}</li>`; }).join('')}</ul>`; }
 function einblickDran() {
@@ -5762,7 +6055,7 @@ Object.assign(HANDLER, {
     if (art === 'schritte') return HANDLER['health-auf']();
     if (art === 'zeit') { if (d < h) return toast('Zeit läuft nur heute.'); return HANDLER['uhr-auf']({ dataset: { id: r.kat } }); }
     if (art === 'tagebuch') return HANDLER['tagebuch-auf']();
-    if (art === 'vokabeln' && !x.ok) return HANDLER['vokabeln']();
+    if (art === 'vokabeln' && !x.ok) return HANDLER['jp-lektion']();
     if (art === 'zaehler') { if (x.ok) return oeffneSheet(gwSheet(x.id)); return zaehlDazu(r, d, 1, pos); }
     aktion(() => { const e = Z.leben.erledigt[d] = Z.leben.erledigt[d] || {}; if (e[r.id]) delete e[r.id]; else { merkeWochenziel(Z, d); e[r.id] = vermerk(r); vibriere(25); } if (!Object.keys(e).length) delete Z.leben.erledigt[d]; }, { xpPos: pos });
   },
@@ -6251,15 +6544,279 @@ function registriereSW() {
   });
 }
 
+</script>
+
+<script data-teil="ui">
+'use strict';
+/* =====================================================================
+   AB 2.2.0 – TÖNE: Trommel und Klinge, direkt im Browser erzeugt
+   ===================================================================== */
+const TON = { ctx: null };
+function tonAn() {
+  if (Z.einstellungen.ton === 'aus') return null;
+  try { const A = self.AudioContext || self.webkitAudioContext; if (!A) return null; if (!TON.ctx) { TON.ctx = new A(); TON.aus = TON.ctx.createDynamicsCompressor(); const m = TON.ctx.createGain(); m.gain.value = .8; TON.aus.connect(m).connect(TON.ctx.destination); } if (TON.ctx.state === 'suspended') TON.ctx.resume(); return TON.ctx; } catch (e) { return null; }
+}
+function rauschen(c, dauer) { const n = Math.floor(c.sampleRate * dauer), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; const q = c.createBufferSource(); q.buffer = b; return q; }
+function trommel(nach, kraft) {
+  const c = tonAn(); if (!c) return; const t = c.currentTime + (nach || 0) / 1000, o = c.createOscillator(), g = c.createGain();
+  o.frequency.setValueAtTime(135, t); o.frequency.exponentialRampToValueAtTime(44, t + .22); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.85 * kraft, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + .55 + kraft * .4);
+  o.connect(g).connect(TON.aus); o.start(t); o.stop(t + 1.1);
+  const r = rauschen(c, .09), f = c.createBiquadFilter(), h = c.createGain(); f.type = 'lowpass'; f.frequency.value = 1400; h.gain.setValueAtTime(.35 * kraft, t); h.gain.exponentialRampToValueAtTime(.0001, t + .09); r.connect(f).connect(h).connect(TON.aus); r.start(t);
+}
+function klinge(nach) {
+  const c = tonAn(); if (!c) return; const t = c.currentTime + (nach || 0) / 1000, r = rauschen(c, .7), f = c.createBiquadFilter(), g = c.createGain();
+  f.type = 'bandpass'; f.Q.value = 1.4; f.frequency.setValueAtTime(2600, t); f.frequency.exponentialRampToValueAtTime(8200, t + .25); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .05); g.gain.exponentialRampToValueAtTime(.0001, t + .6); r.connect(f).connect(g).connect(TON.aus); r.start(t);
+  for (const [hz, v] of [[1864, .05], [2793, .035], [4435, .02]]) { const o = c.createOscillator(), h = c.createGain(); o.type = 'triangle'; o.frequency.value = hz; h.gain.setValueAtTime(.0001, t + .04); h.gain.exponentialRampToValueAtTime(v, t + .07); h.gain.exponentialRampToValueAtTime(.0001, t + 1.5); o.connect(h).connect(TON.aus); o.start(t); o.stop(t + 1.6); }
+}
+
+/* =====================================================================
+   RANGAUFSTIEG: Die alte Maske zerspringt, die neue schlägt ein.
+   Beim einfachen Level-Up wird die alte Zahl durchgeschnitten.
+   ===================================================================== */
+const RANG_KANJI = ['無名', '弟子', '放浪', '鬼', '鉄人', '伝説'];
+function aufstiegSzene(level, neu, vorschau) {
+  const r = rangInfo(level), alt = Math.max(0, r.i - 1), el = document.createElement('div');
+  el.className = 'overlay aufstieg ' + (neu ? 'levelup auf-rang' : 'levelup auf-level'); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', neu ? `Neuer Rang: ${r.rang.name}` : `Level ${level}`);
+  const von = xpFuerLevel(level), bis = xpFuerLevel(level + 1);
+  el.innerHTML = `<canvas aria-hidden="true"></canvas><div class="auf-text"><p class="auf-klein">${neu ? 'Neuer Rang' : 'Stärker als gestern'}</p><p class="auf-gross">${neu ? zieh(r.rang.name) : zieh('Level ' + level)}</p>${neu ? `<span class="auf-stempel sfx-kana" aria-hidden="true">${RANG_KANJI[r.i]}</span>` : ''}<p class="auf-satz">${neu ? r.rang.text : `Rang ${r.voll}. Noch ${fmtZahl(bis - Math.max(von, vorschau ? von : SP.xp))} XP bis Level ${level + 1}.`}</p><button class="btn btn-gross" data-a="overlay-zu">Weiter</button></div>`;
+  $('#overlay-root').appendChild(el);
+  const leinwand = $('canvas', el), g = leinwand.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight; leinwand.width = W * dpr; leinwand.height = H * dpr;
+  const lade = i => new Promise(gut => { const m = new Image(); m.onload = () => gut(m); m.onerror = () => gut(null); m.src = `assets/bilder/${RAENGE[i].bild}.webp`; });
+  const cx = W / 2, cy = H * (neu ? .36 : .34), zz = (a, b) => a + Math.random() * (b - a);
+  Promise.all([lade(alt), lade(r.i), document.fonts ? document.fonts.load('400 200px Anton', '0123456789').catch(() => 0) : 0]).then(([mAlt, mNeu]) => {
+    if (!el.isConnected) return;
+    const hoehe = Math.min(H * .36, 300), masse = m => { const h = hoehe, w = m ? m.width / m.height * h : h; return [w, h]; };
+    const knall = neu ? 1000 : 520, einschlag = neu ? 1900 : 900, funken = [], spritzer = [], scherben = [];
+    // Risse auf der alten Maske
+    let riss = null, rissLinien = [];
+    if (neu && mAlt) { const [w, h] = masse(mAlt); riss = document.createElement('canvas'); riss.width = w * dpr; riss.height = h * dpr; for (let i = 0; i < 9; i++) { let a = i / 9 * 6.283 + zz(-.3, .3), x = w * .52, y = h * .46; const l = [[x, y]]; for (let k = 0; k < 7; k++) { a += zz(-.6, .6); x += Math.cos(a) * w * .1; y += Math.sin(a) * h * .1; l.push([x, y]); } rissLinien.push(l); }
+      const nx = 6, ny = 7, p = []; for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) p.push([(i + (i && i < nx ? zz(-.35, .35) : 0)) / nx * w, (j + (j && j < ny ? zz(-.35, .35) : 0)) / ny * h]);
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = p[j * (nx + 1) + i], b = p[j * (nx + 1) + i + 1], c = p[(j + 1) * (nx + 1) + i], d = p[(j + 1) * (nx + 1) + i + 1]; for (const t of [[a, b, c], [b, d, c]]) { const mx = (t[0][0] + t[1][0] + t[2][0]) / 3, my = (t[0][1] + t[1][1] + t[2][1]) / 3, dx = mx - w / 2, dy = my - h / 2, f = zz(2.2, 5.4); scherben.push({ t, mx, my, x: mx - w / 2, y: my - h / 2, vx: dx * f + zz(-60, 60), vy: dy * f - zz(60, 320), dr: zz(-9, 9) }); } } }
+    let glanz = null; if (neu && mNeu) { const [w, h] = masse(mNeu), rand = 60; glanz = document.createElement('canvas'); glanz.width = (w + 2 * rand) * dpr; glanz.height = (h + 2 * rand) * dpr; const c = glanz.getContext('2d'); c.scale(dpr, dpr); c.shadowColor = 'rgba(255,60,66,.75)'; c.shadowBlur = 36 * dpr; c.drawImage(mNeu, rand, rand, w, h); glanz.w = w + 2 * rand; glanz.h = h + 2 * rand; }
+    const funke = (n, wucht) => { for (let i = 0; i < n; i++) { const a = zz(0, 6.283), v = zz(.2, 1) * wucht; funken.push({ x: cx + Math.cos(a) * 60, y: cy + Math.sin(a) * 60, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, r: zz(1, 3.6), l: zz(.7, 2.2), t: 0, rot: Math.random() < .75 }); } };
+    const borsten = Array.from({ length: 30 }, () => ({ r: zz(-22, 22), b: zz(1, 6), a0: zz(-.12, .12), lang: zz(.86, 1), o: zz(.35, 1) }));
+    if (neu) { trommel(0, .5); trommel(430, .6); trommel(720, .75); trommel(900, .8); trommel(knall, 1); klinge(knall - 40); trommel(einschlag, 1.1); klinge(einschlag + 40); } else { klinge(knall - 120); trommel(einschlag, 1); }
+    let start = 0, vorher = 0, geknallt = false, geschlagen = false;
+    leinwand.addEventListener('click', () => { if (start && !geschlagen) start = Math.min(start, vorher - einschlag); }); // antippen = vorspulen
+    const bild = zeit => {
+      if (!el.isConnected) return; if (!start) start = vorher = zeit; const t = zeit - start, dt = Math.min(.05, (zeit - vorher) / 1000); vorher = zeit;
+      if (!geknallt && t >= knall) { geknallt = true; funke(neu ? 70 : 24, 520); vibriere([40, 30, 80]); }
+      if (!geschlagen && t >= einschlag) { geschlagen = true; funke(neu ? 130 : 70, 640); for (let i = 0; i < 46; i++) { const a = zz(0, 6.283), d = zz(.5, 1.25) * hoehe * .72; if (Math.sin(a) * d < hoehe * .74) spritzer.push({ x: Math.cos(a) * d, y: Math.sin(a) * d, r: zz(1, 9) ** 1.15, s: zz(.6, 1.7), a }); } el.classList.add('da'); vibriere([90, 50, 140]); }
+      if (geschlagen && Math.random() < .5) funken.push({ x: zz(0, W), y: H + 6, vx: zz(-14, 14), vy: -zz(50, 170), r: zz(.8, 2.6), l: zz(2, 4.5), t: 0, rot: true });
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1; g.fillStyle = '#0D0B0B'; g.fillRect(0, 0, W, H);
+      const glut = t < einschlag ? .25 + .35 * Math.min(1, t / knall) : .75 + .12 * Math.sin(t / 420), v = g.createRadialGradient(cx, cy, 10, cx, cy, H * .62); v.addColorStop(0, `rgba(181,18,27,${glut})`); v.addColorStop(1, 'rgba(59,5,8,0)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+      const seit = t - einschlag, bebt = t < knall ? (neu ? 1 + 7 * (t / knall) ** 2 : 0) : seit >= 0 ? 22 * Math.exp(-seit / 130) : 10 * Math.exp(-(t - knall) / 120); g.translate(cx + zz(-bebt, bebt), cy + zz(-bebt, bebt));
+      // Pinselkreis
+      const kreis = clamp((t - (einschlag - 520)) / 620, 0, 1), k = 1 - (1 - kreis) ** 3; if (kreis > 0) { const R = hoehe * (neu ? .74 : .66); g.lineCap = 'round'; for (const b of borsten) { g.globalAlpha = b.o; g.strokeStyle = '#E3222C'; g.lineWidth = b.b * (1.15 - k * .4); g.beginPath(); g.arc(0, 0, R + b.r, -2.1 + b.a0, -2.1 + b.a0 + k * 5.75 * b.lang); g.stroke(); } g.globalAlpha = 1; }
+      for (const s of spritzer) { const q = Math.min(1, seit / 180); g.fillStyle = '#E3222C'; g.beginPath(); g.ellipse(s.x * (.7 + q * .45), s.y * (.7 + q * .45), s.r * s.s, s.r, s.a, 0, 6.283); g.fill(); }
+      if (neu) {
+        if (mAlt) { const [w, h] = masse(mAlt);
+          if (t < knall) { const c = riss.getContext('2d'), q = clamp((t - 250) / (knall - 300), 0, 1); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, w, h); c.drawImage(mAlt, 0, 0, w, h); c.globalCompositeOperation = 'source-atop'; for (const [farbe, breit] of [['#0D0B0B', 6], ['#FF3A42', 2.4]]) { c.strokeStyle = farbe; c.lineWidth = breit; for (const l of rissLinien) { const n = q * (l.length - 1); c.beginPath(); c.moveTo(...l[0]); for (let i = 1; i <= Math.ceil(n); i++) { const f = Math.min(1, n - i + 1); c.lineTo(l[i - 1][0] + (l[i][0] - l[i - 1][0]) * f, l[i - 1][1] + (l[i][1] - l[i - 1][1]) * f); } c.stroke(); } } const a = 1 + .05 * q; g.drawImage(riss, -w / 2 * a, -h / 2 * a, w * a, h * a); }
+          else { const s = (t - knall) / 1000; g.globalAlpha = clamp(1.5 - s * 1.2, 0, 1); if (g.globalAlpha > 0) for (const x of scherben) { g.save(); g.translate(x.x + x.vx * s, x.y + x.vy * s + 620 * s * s); g.rotate(x.dr * s); g.beginPath(); g.moveTo(x.t[0][0] - x.mx, x.t[0][1] - x.my); g.lineTo(x.t[1][0] - x.mx, x.t[1][1] - x.my); g.lineTo(x.t[2][0] - x.mx, x.t[2][1] - x.my); g.closePath(); g.clip(); g.drawImage(riss, -x.mx, -x.my, w, h); g.restore(); } g.globalAlpha = 1; } }
+        if (mNeu && t > einschlag - 240) { const [w, h] = masse(mNeu), q = clamp((t - einschlag + 240) / 240, 0, 1), s = seit < 0 ? 3.2 - 2.2 * q ** 3 : 1 + .1 * Math.exp(-seit / 110) * Math.cos(seit / 40) + .012 * Math.sin(t / 700); g.globalAlpha = q; if (seit > 0) g.drawImage(glanz, -glanz.w / 2 * s, -glanz.h / 2 * s, glanz.w * s, glanz.h * s); else g.drawImage(mNeu, -w / 2 * s, -h / 2 * s, w * s, h * s); g.globalAlpha = 1; }
+      } else {
+        const px = Math.round(hoehe * .84), zahl = (n, dx, dy, s, a) => { g.save(); g.globalAlpha = a; g.translate(dx, dy); g.scale(s, s); g.font = `400 ${px}px Anton, Impact, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText(n, 0, px * .04); g.restore(); };
+        if (t < einschlag - 60) { const s = Math.max(0, t - knall) / 1000, a = s > 0 ? clamp(1 - s * 3, 0, 1) : 1; for (const o of [-1, 1]) { g.save(); g.translate(o * s * 420, -o * s * 160); g.rotate(o * s * .5); g.beginPath(); if (o < 0) { g.moveTo(-W, -H); g.lineTo(W, -H); g.lineTo(px * .9, -px * .45); g.lineTo(-px * .9, px * .45); } else { g.moveTo(W, H); g.lineTo(-W, H); g.lineTo(-px * .9, px * .45); g.lineTo(px * .9, -px * .45); } g.closePath(); g.clip(); zahl(level - 1, 0, 0, 1, a); g.restore(); }
+          const h = clamp((t - knall + 110) / 130, 0, 1); if (h > 0 && t < knall + 170) { g.strokeStyle = '#fff'; g.lineWidth = 7 * (1 - Math.max(0, t - knall) / 170); g.lineCap = 'round'; g.beginPath(); g.moveTo(-px * 1.1, px * .55); g.lineTo(-px * 1.1 + 2.2 * px * h, px * .55 - 1.1 * px * h); g.stroke(); } }
+        if (t > einschlag - 160) { const q = clamp((t - einschlag + 160) / 160, 0, 1), s = seit < 0 ? 3.4 - 2.3 * q ** 3 : 1.1 + .12 * Math.exp(-seit / 110) * Math.cos(seit / 40) + .012 * Math.sin(t / 700); zahl(level, 0, 0, s, q); }
+      }
+      if (seit > 0 && seit < 620) { const q = seit / 620; g.strokeStyle = `rgba(255,255,255,${(1 - q) * .8})`; g.lineWidth = 16 * (1 - q) + 1; g.beginPath(); g.arc(0, 0, hoehe * .5 + q * W, 0, 6.283); g.stroke(); }
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      for (let i = funken.length - 1; i >= 0; i--) { const f = funken[i]; f.t += dt; if (f.t > f.l) { funken.splice(i, 1); continue; } f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= .985; f.vy = f.vy * .985 - 8 * dt; g.globalAlpha = (1 - f.t / f.l) * .95; g.fillStyle = f.rot ? '#FF4B52' : '#fff'; g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.283); g.fill(); }
+      const blitz = Math.max(t >= knall ? 1 - (t - knall) / 190 : 0, seit >= 0 ? .85 - seit / 210 : 0); if (blitz > 0) { g.globalAlpha = blitz; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); } g.globalAlpha = 1;
+      requestAnimationFrame(bild);
+    };
+    requestAnimationFrame(bild);
+  });
+  return el;
+}
+
+/* =====================================================================
+   ERLEDIGT: Siegel schlägt auf die Karte, Level-Leiste läuft weiter
+   ===================================================================== */
+function sichtbareKarten() { const m = {}; if (UI.tab === 'heute' && !reduzierteBewegung()) document.querySelectorAll('.gw[data-id], .wichtig[data-id]').forEach(li => { const r = li.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) m[li.dataset.id] = { klon: li.cloneNode(true), r }; }); return m; }
+function siegelEffekt(k, xp, vers) {
+  const el = document.createElement('div'); el.className = 'siegel'; el.setAttribute('aria-hidden', 'true');
+  el.style.cssText = `left:${k.r.left}px;top:${k.r.top - (vers || 0)}px;width:${k.r.width}px;height:${k.r.height}px`; k.klon.removeAttribute('data-id'); k.klon.querySelectorAll('[data-a]').forEach(b => { b.removeAttribute('data-a'); b.removeAttribute('data-id'); b.tabIndex = -1; });
+  el.innerHTML = `<div class="siegel-text"><span class="siegel-stempel sfx-kana">済</span><b>Erledigt</b><em>+${xp} XP</em></div>`; el.prepend(k.klon); document.body.appendChild(el); trommel(120, .55); setTimeout(() => el.remove(), 1500);
+}
+function levelLeiste() { const i = $('.sp-text .leiste i'); if (!i) return; const jetzt = i.style.width, alt = UI.spAlt; UI.spAlt = { b: jetzt, l: SP.level }; if (!alt || alt.b === jetzt || reduzierteBewegung()) return; i.style.transition = 'none'; i.style.width = alt.l === SP.level ? alt.b : '0%'; requestAnimationFrame(() => requestAnimationFrame(() => { i.style.transition = ''; i.style.width = jetzt; })); }
+
+/* =====================================================================
+   JAPANISCH: Streifen auf jeder Seite, tägliche Lektion, Zeichentafel
+   ===================================================================== */
+const TON_BILD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5v5H7l5 4v-13l-5 4zM15.5 9.2a4 4 0 0 1 0 5.6M18 6.5a8 8 0 0 1 0 11"/></svg>';
+function sprich(text, tempo) {
+  const s = self.speechSynthesis; if (!s || !self.SpeechSynthesisUtterance) { toast('Hier gibt es keine Sprachausgabe.'); return; }
+  s.cancel(); const u = new SpeechSynthesisUtterance(text), v = s.getVoices().find(x => /^ja/i.test(x.lang)); u.lang = 'ja-JP'; u.rate = tempo || .8; if (v) u.voice = v; s.speak(u);
+}
+function stunde() { return UI.stundeTest != null ? UI.stundeTest : new Date().getHours(); }
+const jpEintrag = id => { const i = +id.slice(1); return id[0] === 'w' ? { j: KURS[i][0], u: KURS[i][1], d: KURS[i][3] } : { j: ZEICHEN[i].z, u: ZEICHEN[i].u, d: ZEICHEN[i].d || (ZEICHEN[i].art === 'hiragana' ? 'Hiragana' : 'Katakana') }; };
+/* Bei jedem Seitenwechsel ein anderer Eintrag; das Wort von heute kommt jedes zweite Mal */
+function jpStreif() {
+  const l = jpHeute(Z), neu = ['w' + l.wort, ...l.zeichen.map(x => 'z' + x)], alt = jpKannst(Z).filter(id => !neu.includes(id)); if (UI.jpSeite !== UI.tab) { UI.jpSeite = UI.tab; UI.jpN = (UI.jpN == null ? -1 : UI.jpN) + 1; }
+  const n = UI.jpN || 0, rest = neu.slice(1).concat(alt.length ? [alt[(n * 7 + tageZwischen('2026-12-29', heute()) * 3) % alt.length]] : []), e = jpEintrag(n % 2 === 0 ? neu[0] : rest[(n >> 1) % rest.length]);
+  return `<button class="jp-streif" data-a="jp-hoeren" data-text="${e.j}" aria-label="${e.j}, ${e.u}, ${e.d}. Anhören"><b lang="ja">${e.j}</b><span><i>${e.u}</i> ${esc(e.d)}</span>${TON_BILD}</button>`;
+}
+function titelMit(t) { const j = TITEL_JP[t]; return `<h1>${zieh(t)}</h1>${j ? `<p class="titel-jp" lang="ja" aria-hidden="true"><b>${j[0]}</b><span>${j[1]}</span></p>` : ''}`; }
+function jpPanel() {
+  const l = jpHeute(Z), fertig = jpFertig(Z), n = Object.keys(Z.leben.kursTage).length, w = KURS[l.wort], faellig = jpFaellig(Z).length;
+  return `<section class="block jp-block"><header class="block-kopf"><h2>Japanisch heute</h2><b class="zaehl">${Math.min(n, KURS.length)}<small>/${KURS.length}</small></b></header>
+    <div class="jp-neu">${l.zeichen.map(i => `<button data-a="jp-hoeren" data-text="${ZEICHEN[i].z}" aria-label="${ZEICHEN[i].z}, ${ZEICHEN[i].u}. Anhören"><b lang="ja">${ZEICHEN[i].z}</b><span>${ZEICHEN[i].u}</span></button>`).join('')}<button class="jp-wort" data-a="jp-hoeren" data-text="${w[0]}" aria-label="${w[0]}, ${w[1]}. Anhören"><b lang="ja">${w[0]}</b><span>${w[1]}</span><em>${esc(w[3])}</em></button></div>
+    ${fertig ? `<p class="jp-tipp">Heute gelernt. ${esc(w[4])}</p>${faellig ? `<button class="btn btn-ghost voll" data-a="jp-wdh">Kurz wiederholen</button>` : ''}` : `<button class="btn btn-gross btn-essen voll" data-a="jp-lektion">Lektion starten <small>zwei Minuten, +${LXP.lektion} XP</small></button>`}</section>`;
+}
+function voll(id, klasse, html) { let el = $('#' + id); if (!el) { el = document.createElement('div'); el.id = id; document.body.appendChild(el); document.body.classList.add('sheet-offen'); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); } el.className = 'vollbild ' + klasse; el.innerHTML = html; el.scrollTop = 0; return el; }
+function vollZu(id) { const el = $('#' + id); if (el) el.remove(); document.body.classList.toggle('sheet-offen', !!($('.vollbild') || $('#workout') || $('#zaehler') || $('#sheet-root .sheet'))); }
+function lektionAuf(wdh) {
+  const l = jpHeute(Z), rnd = Math.random; let fragen;
+  if (wdh) { const f = jpFaellig(Z), k = jpKannst(Z).sort(() => rnd() - .5); fragen = [...new Set(f.slice(0, 8).concat(k))].slice(0, 8).map(id => jpFrage(id, rnd)); if (!fragen.length) { toast('Mach zuerst deine erste Lektion.'); return; } }
+  else fragen = jpFragen(Z, l, rnd);
+  UI.lek = { l, wdh, karten: wdh ? [] : l.zeichen.map(x => 'z' + x).concat('w' + l.wort), fragen, gesamt: fragen.length, i: 0, wahl: null, richtig: 0, gesehen: {}, ende: false }; schliesseSheet(); zeigeLektion();
+}
+function zeigeLektion() {
+  const L = UI.lek, schritte = L.karten.length + L.fragen.length, q = L.ende ? 1 : L.i / schritte; let h;
+  if (L.ende) {
+    const m = lektion(L.l.nr + 1), was = m.zeichen.map(i => ZEICHEN[i].z).join(', ');
+    h = `<div class="lek-mitte"><span class="lek-siegel sfx-kana" aria-hidden="true">済</span><h2 class="titel">${L.wdh ? 'Wiederholt' : `Lektion ${L.l.nr + 1} geschafft`}</h2><p>${L.richtig} von ${L.gesamt} auf Anhieb richtig.</p>${L.wdh ? '' : `<p class="lek-tipp">${esc(KURS[L.l.wort][4])}</p><p class="leise">Morgen: ${was} und ein neues Wort.</p>`}</div><button class="btn btn-gross btn-essen voll" data-a="lek-zu">Fertig</button>`;
+  } else if (L.i < L.karten.length) {
+    const id = L.karten[L.i], n = +id.slice(1), wort = id[0] === 'w', w = KURS[n], x = ZEICHEN[n];
+    h = `<div class="lek-mitte"><p class="lek-art">${wort ? 'Dein Wort heute' : `Neues Zeichen (${{ hiragana: 'Hiragana', katakana: 'Katakana', kanji: 'Kanji' }[x.art]})`}</p><button class="lek-karte ${wort ? 'wort' : ''}" data-a="jp-hoeren" data-text="${wort ? w[0] : x.z}" aria-label="Anhören"><b lang="ja">${wort ? w[0] : x.z}</b>${TON_BILD}</button><p class="lek-laut">${wort ? w[1] : x.u}</p>${wort ? `<p class="lek-klang">klingt wie „${w[2]}“</p><p class="lek-de">${esc(w[3])}</p><p class="lek-tipp">${esc(w[4])}</p>` : `${x.d ? `<p class="lek-de">${esc(x.d)}</p>` : ''}<p class="lek-tipp">${esc(x.t)}</p>`}</div><button class="btn btn-gross btn-essen voll" data-a="lek-weiter">${L.i === L.karten.length - 1 ? 'Kurz testen' : 'Weiter'}</button>`;
+  } else {
+    const f = L.fragen[L.i - L.karten.length], beantwortet = L.wahl != null, lang = f.art === 'zeichen';
+    h = `<div class="lek-mitte"><p class="lek-art">${f.frage}</p><div class="lek-karte frage ${f.zeig.length > 2 && f.art === 'wort' ? 'wort' : ''}"><b ${lang ? '' : 'lang="ja"'}>${f.zeig}</b></div>${f.hilf ? `<p class="lek-laut klein">${f.hilf}</p>` : ''}<div class="lek-antworten ${lang ? 'zeichen' : ''}">${f.antworten.map((a, k) => `<button data-a="lek-antwort" data-i="${k}" ${lang ? 'lang="ja"' : ''} class="${beantwortet ? a === f.richtig ? 'richtig' : k === L.wahl ? 'falsch' : 'blass' : ''}" ${beantwortet ? 'disabled' : ''}>${esc(a)}</button>`).join('')}</div>${beantwortet ? `<p class="lek-tipp">${f.antworten[L.wahl] === f.richtig ? 'Richtig.' : `Richtig ist: <b>${esc(f.richtig)}</b>. Kommt gleich noch mal.`}</p>` : ''}</div><button class="btn btn-gross btn-essen voll" data-a="lek-weiter" ${beantwortet ? '' : 'hidden'}>Weiter</button>`;
+  }
+  voll('lektion', 'lektion', `<header class="voll-kopf">${leiste(q)}<button class="btn-x" data-a="lek-zu" aria-label="Schließen">✕</button></header><div class="voll-inhalt">${h}</div>`);
+}
+function lektionEnde() {
+  const L = UI.lek; L.ende = true; trommel(0, .7); klinge(60);
+  if (!L.wdh && !jpFertig(Z)) aktion(() => { const h = heute(); merkeWochenziel(Z, h); Z.leben.kursTage[h] = L.l.nr + 1; const r = Z.leben.routinen.find(x => x.art === 'vokabeln'); if (r && routineDran(r, h)) (Z.leben.erledigt[h] = Z.leben.erledigt[h] || {})[r.id] = vermerk(r); }, { xpPos: { x: innerWidth / 2, y: innerHeight * .3 } }); else { speichern(); render(); }
+  zeigeLektion();
+}
+function jpSheet() {
+  const n = Object.keys(Z.leben.kursTage).length, l = jpHeute(Z), f = jpFaellig(Z).length, sitzt = jpKannst(Z).filter(id => (Z.leben.kurs[id] || {}).b >= 2).length;
+  return `<h2 class="titel">Japanisch</h2><p>${jpFertig(Z) ? `Lektion ${l.nr + 1} ist geschafft. Morgen geht es weiter.` : `Heute: Lektion ${l.nr + 1} von ${KURS.length}, ${l.teil}.`}</p>${leiste(n / KURS.length)}<dl class="status drei"><div><dt>Lektionen</dt><dd class="klein">${n}</dd></div><div><dt>Sitzen</dt><dd class="klein">${sitzt}</dd></div><div><dt>Fällig</dt><dd class="klein">${f}</dd></div></dl>
+    <button class="btn btn-gross abstand ${jpFertig(Z) ? 'btn-ghost' : 'btn-essen'} voll" data-a="${jpFertig(Z) ? 'jp-wdh' : 'jp-lektion'}">${jpFertig(Z) ? 'Wiederholen' : 'Lektion starten'}</button><div class="knopf-reihe"><button class="btn btn-ghost" data-a="jp-tafel">Alle Zeichen</button><button class="btn btn-ghost" data-a="vokabeln">Mehr Wörter</button></div>
+    <p class="leise">Erst die zwei Lautschriften mit je 46 Zeichen, dann die ersten 20 Kanji. Dazu jeden Tag ein Wort.</p>`;
+}
+function jpTafelSheet() {
+  const a = UI.jpTafel || 'hiragana', ab = a === 'hiragana' ? 0 : a === 'katakana' ? 46 : 92, kann = new Set(jpKannst(Z)), x = UI.jpZeichen, reihen = a === 'kanji' ? Array.from({ length: 20 }, (_, i) => i) : [...Array.from({ length: 36 }, (_, i) => i), null, 36, null, 37, 38, 39, 40, 41, 42, 43, null, null, null, 44, 45];
+  return `<h2 class="titel">Alle Zeichen</h2>${WAEHLE([['hiragana', 'Hiragana'], ['katakana', 'Katakana'], ['kanji', 'Kanji']], a, 'jp-tafel-art', 'aria-label="Schrift"')}<p class="jp-tipp">${x != null ? `<b lang="ja">${ZEICHEN[x].z}</b> ${ZEICHEN[x].u}. ${esc(ZEICHEN[x].t)}` : 'Tipp auf ein Zeichen. Rot heißt: schon gelernt.'}</p>
+    <div class="jp-raster">${reihen.map(i => i == null ? '<i></i>' : `<button data-a="jp-zeichen" data-i="${ab + i}" class="${kann.has('z' + (ab + i)) ? 'kann' : ''} ${x === ab + i ? 'an' : ''}"><b lang="ja">${ZEICHEN[ab + i].z}</b><small>${ZEICHEN[ab + i].u}</small></button>`).join('')}</div>`;
+}
+
+/* =====================================================================
+   TAGESSTART (morgens einmal) und TAGESABSCHLUSS (abends)
+   ===================================================================== */
+function startFaellig() { return !!Z.profil && Z.einstellungen.start !== 'aus' && !HEUTE_OVERRIDE && Z.erstelltAm !== heute() && !Z.leben.morgen[heute()] && !$('.vollbild, #workout, #zaehler, #uhr, #atem, .overlay, .sheet'); }
+function zeigeStart() {
+  const s = UI.start || 0, h = heute(), std = stunde(), g = std < 11 ? ['おはよう', 'ohayō', 'Guten Morgen'] : std < 18 ? ['こんにちは', 'konnichiwa', 'Guten Tag'] : ['こんばんは', 'konbanwa', 'Guten Abend'], ru = runde(Z), l = jpHeute(Z), w = KURS[l.wort], q = spruchHeute(), wi = Z.leben.wichtig[h], schlaf = Z.leben.schlaf[h];
+  const kopf = `<header class="voll-kopf"><div class="start-punkte" aria-label="Schritt ${s + 1} von 3">${[0, 1, 2].map(i => `<i class="${i <= s ? 'an' : ''}"></i>`).join('')}</div><button class="btn-x" data-a="start-zu" aria-label="Überspringen">✕</button></header>`;
+  const seite = s === 0 ? `<div class="start-oben">${figur('hero', 'start-figur')}<p class="start-jp" lang="ja" aria-hidden="true">${g[0]}</p></div><div class="start-unten"><p class="start-gruss">${g[2]}${Z.profil.name ? ', ' + esc(Z.profil.name) : ''}</p><p class="start-tag">${zieh('Tag ' + ru.tag)}</p><p class="start-info">${ABSCHNITTE[ru.abschnitt]}, Tag ${ru.tag} von ${RUNDE}. Noch ${fmtZahl(SP.levelEnde - SP.xp)} XP bis Level ${SP.level + 1}.</p><p class="start-frage" id="f-schlaf">Wie viele Stunden hast du geschlafen?</p><div class="start-schlaf" role="group" aria-labelledby="f-schlaf">${[4, 5, 6, 7, 8, 9].map(n => `<button data-a="start-schlaf" data-wert="${n}" class="${schlaf === n ? 'an' : ''}" aria-pressed="${schlaf === n}">${n === 4 ? '≤4' : n === 9 ? '9+' : n}</button>`).join('')}</div><button class="btn btn-gross btn-essen voll" data-a="start-weiter">Weiter</button></div>`
+    : s === 1 ? `<div class="start-mitte"><p class="lek-art">Lies es laut</p><button class="lek-karte wort" data-a="jp-hoeren" data-text="${w[0]}" aria-label="${w[0]} anhören"><b lang="ja">${w[0]}</b>${TON_BILD}</button><p class="lek-laut">${w[1]}</p><p class="lek-klang">klingt wie „${w[2]}“</p><p class="lek-de">${esc(w[3])}</p><div class="start-zeichen">${l.zeichen.map(i => `<button data-a="jp-hoeren" data-text="${ZEICHEN[i].z}" aria-label="${ZEICHEN[i].z} anhören"><b lang="ja">${ZEICHEN[i].z}</b><span>${ZEICHEN[i].u}</span></button>`).join('')}</div></div><div class="start-unten">${jpFertig(Z) ? '' : '<button class="btn btn-ghost voll" data-a="start-lektion">Gleich lernen, zwei Minuten</button>'}<button class="btn btn-gross btn-essen voll" data-a="start-weiter">Weiter</button></div>`
+    : `<div class="start-mitte satz">${q.j ? `<p class="motiv-j" lang="ja">${q.j}</p><p class="motiv-l">${q.l}</p>` : ''}<p class="motiv-t ${q.t.length > 70 ? 'lang' : ''}">${q.t}</p><p class="start-von">${q.v}${q.w ? ', ' + q.w : ''}</p><p class="start-tun">${esc(WEISE_HEUTE[WEISE.indexOf(q)] || '')}</p></div><form class="start-unten" data-form="start"><label class="feld"><span>Was ist heute das Wichtigste?</span><input type="text" name="text" id="f-start" maxlength="80" value="${esc(wi ? wi.t : '')}" placeholder="Eine Sache, die heute fertig wird" autocomplete="off"></label><button class="btn btn-gross btn-essen voll" type="submit">Los geht’s</button></form>`;
+  voll('tagstart', 'start s' + s, kopf + `<div class="voll-inhalt">${seite}</div>`);
+}
+function startEnde() { Z.leben.morgen[heute()] = true; UI.start = 0; vollZu('tagstart'); speichern(); render(); scrollTo(0, 0); }
+function wichtigKarte() {
+  const h = heute(), w = Z.leben.wichtig[h]; if (w && w.ok) return '';
+  if (!w) return `<form class="wichtig frage-wichtig" data-form="wichtig"><label for="f-wichtig">Was ist heute das Wichtigste?</label><div><input type="text" name="text" id="f-wichtig" maxlength="80" placeholder="Eine Sache, die fertig wird" autocomplete="off" required><button class="btn" type="submit">Festlegen</button></div></form>`;
+  return `<section class="wichtig" data-id="wichtig"><p>Heute das Wichtigste</p><h2>${esc(w.t)}</h2><div class="knopf-reihe"><button class="btn wichtig-ok" data-a="wichtig-ok">Erledigt <small>+${LXP.wichtig} XP</small></button><button class="btn-text" data-a="wichtig-aendern">Ändern</button></div></section>`;
+}
+function abendKarte() { const h = heute(); if (stunde() < 19 || Z.leben.abend[h]) return ''; return `<section class="abend-karte"><div><h2>Tag abschließen</h2><p>Eine Minute: kurz zurückschauen, morgen festlegen.</p></div><button class="btn" data-a="abend-auf">Los <small>+${LXP.abend} XP</small></button></section>`; }
+function abendSheet() {
+  const h = heute(), l = tagesListe(Z, SP, h), ok = l.filter(x => x.ok), offen = l.filter(x => !x.ok && !x.aus), m = Z.leben.wichtig[addTage(h, 1)], w = Z.leben.wichtig[h];
+  return `<h2 class="titel">Tag ${runde(Z).tag}</h2><div class="quote-kopf abend-kopf"><b class="riesig">${ok.length}<small>/${l.length}</small></b><span>${ok.length === l.length ? 'alles geschafft' : `geschafft. Offen: ${offen.slice(0, 3).map(x => esc(x.text)).join(', ') || 'nichts'}`}</span></div>${leiste(ok.length / (l.length || 1))}
+    ${w && !w.ok ? `<p class="hinweis">Noch offen: <b>${esc(w.t)}</b> <button class="btn-text" data-a="wichtig-ok">Doch erledigt</button></p>` : ''}
+    <form data-form="abend"><label class="feld"><span>Worauf bist du heute stolz?</span><textarea name="stolz" id="f-stolz" rows="3" maxlength="2000" placeholder="Landet in deinem Tagebuch">${esc(Z.leben.tagebuch[h] || '')}</textarea></label><label class="feld"><span>Was ist morgen das Wichtigste?</span><input type="text" name="morgen" id="f-morgen" maxlength="80" value="${esc(m ? m.t : '')}" autocomplete="off"></label><button class="btn btn-gross btn-essen voll" type="submit">Tag besiegeln${Z.leben.abend[h] ? '' : ` <small>+${LXP.abend} XP</small>`}</button></form>`;
+}
+function siegelGross(kanji, titel, text) { const el = document.createElement('div'); el.className = 'overlay besiegelt'; el.innerHTML = `<div class="overlay-inhalt"><span class="gross-siegel sfx-kana" aria-hidden="true">${kanji}</span><p class="overlay-gross">${titel}</p><p class="overlay-text">${text}</p><button class="btn btn-gross" data-a="overlay-zu">Weiter</button></div>`; el.setAttribute('role', 'dialog'); $('#overlay-root').appendChild(el); trommel(150, 1); }
+
+/* =====================================================================
+   KALORIENLÜCKE, PRÜFUNGEN, ARBEIT, FOTOS, SÄTZE
+   ===================================================================== */
+function lueckeKarte(immer) {
+  const e = SP.tu[heute()] || { kcal: 0, ziel: { kcal: ziele(Z).kcal } }, rest = Math.round(e.ziel.kcal * XP.zielQuote - e.kcal); if (rest < 150 || (!immer && stunde() < 16)) return '';
+  return `<section class="block luecke"><header class="block-kopf"><h2>Noch ${fmtZahl(rest)} kcal</h2></header><p class="kb-info">Ohne Kochen. Was davon isst oder trinkst du?</p><ul>${lueckeVorschlaege(Z, rest).map(s => `<li><button data-a="luecke-rein" data-name="${esc(s.name)}"><span><b>${esc(s.name)}</b><small>${esc(s.wie)}</small></span><em>${fmtZahl(s.kcal)} kcal<small>${s.protein} g Protein</small></em></button></li>`).join('')}</ul></section>`;
+}
+function pruefPanel() {
+  const p = SP.pruefungen.woche, rest = 6 - tageZwischen(p.montag, heute()), ok = p.liste.filter(x => x.ok).length;
+  return `<section class="block"><header class="block-kopf"><h2>Drei Prüfungen</h2><b class="zaehl">${ok}<small>/3</small></b></header><ul class="pruefungen">${p.liste.map(x => `<li class="${x.ok ? 'ok' : ''}">${kachelBild(x.bild)}<span><b>${esc(x.text)}</b><small>${x.ok ? 'Bestanden' : `${fmtZahl(Math.min(x.ist, x.soll))} von ${fmtZahl(x.soll)} ${x.einheit}`}</small>${leiste(x.ist / x.soll)}</span><em>${x.ok ? '<span class="gw-ok sfx-kana">済</span>' : `+${PRUEFUNG_XP}<small>XP</small>`}</em></li>`).join('')}</ul><p class="leise">${ok === 3 ? `Alle drei bestanden: +${PRUEFUNG_ALLE} XP extra. Montag kommen neue.` : `${rest === 0 ? 'Letzter Tag.' : rest === 1 ? 'Noch ein Tag.' : `Noch ${rest} Tage.`} Alle drei bringen ${PRUEFUNG_ALLE} XP extra.`}</p></section>`;
+}
+function arbeitBlock(kurz) {
+  const h = heute(), t = Z.leben.arbeit[h] || {}, m = montagVon(h), w = arbeitSumme(Z, m, h), alles = arbeitSumme(Z, '2000-01-01', h), ziel = Z.leben.arbeitZiel || 0;
+  return `<section class="block arbeit"><header class="block-kopf"><h2>${kurz ? 'Arbeit heute' : 'Heute am Telefon'}</h2>${ziel ? `<b class="zaehl">${w.termine}<small>/${ziel} Termine</small></b>` : ''}</header><ul>${ARBEIT.map(a => `<li><b>${t[a.id] || 0}</b><span>${a.name}</span><div><button data-a="arbeit-pm" data-id="${a.id}" data-wert="-1" aria-label="${a.eins} abziehen" ${t[a.id] ? '' : 'disabled'}>−</button><button class="plus" data-a="arbeit-pm" data-id="${a.id}" data-wert="1" aria-label="${a.eins} dazu">+</button></div></li>`).join('')}</ul>
+    ${kurz ? '' : `<dl class="status drei"><div><dt>Anrufe</dt><dd class="klein">${fmtZahl(w.anrufe)}</dd></div><div><dt>Gespräche</dt><dd class="klein">${fmtZahl(w.gespraeche)}</dd></div><div><dt>Termine</dt><dd class="klein">${fmtZahl(w.termine)}</dd></div></dl><p class="leise">Summe dieser Woche. ${alles.termine && alles.anrufe ? `Im Schnitt brauchst du ${fmtZahl(alles.anrufe / alles.termine, 0)} Anrufe für einen Termin. Jedes Nein bringt dich näher ran.` : 'Nach dem ersten Termin siehst du hier, wie viele Anrufe du im Schnitt brauchst.'}</p><form class="arbeit-ziel" data-form="arbeitziel"><label for="f-arbeitziel">Termine pro Woche als Ziel</label><input type="number" name="ziel" id="f-arbeitziel" inputmode="numeric" min="0" max="99" value="${ziel || ''}" placeholder="z. B. 8"><button class="btn" type="submit">Speichern</button></form>`}</section>`;
+}
+function arbeitAufHeute() { const h = heute(), d = wochentag(h); return d >= 1 && d <= 5 && Object.keys(Z.leben.arbeit).some(x => x >= addTage(h, -14)); }
+function saetzeSheet() { const l = Z.leben.sprueche.map(t => WEISE.find(w => w.t === t)).filter(Boolean); return `<h2 class="titel">Meine Sätze</h2>${l.length ? `<ul class="saetze">${l.map(s => `<li>${s.j ? `<span class="motiv-j" lang="ja">${s.j}</span>` : ''}<p>${s.t}</p><small>${s.v}</small><button class="btn-x" data-a="satz-merken" data-t="${esc(s.t)}" aria-label="Entfernen">✕</button></li>`).join('')}</ul>` : '<p>Noch leer. Tipp unter einem Satz auf „Merken“.</p>'}`; }
+
+/* Fotos liegen nur auf diesem Gerät (IndexedDB), nie im Backup und nie im Netz */
+const FOTOS = { db: null, liste: null, urls: {} };
+function fotoDb() { return FOTOS.db || (FOTOS.db = new Promise((gut, schlecht) => { let r; try { r = indexedDB.open('dojoFotos', 1); } catch (e) { return schlecht(e); } r.onupgradeneeded = () => r.result.createObjectStore('fotos', { keyPath: 'id' }); r.onsuccess = () => gut(r.result); r.onerror = () => schlecht(r.error); })); }
+async function fotoTun(modus, fn) { const db = await fotoDb(); return new Promise((gut, schlecht) => { const t = db.transaction('fotos', modus), r = fn(t.objectStore('fotos')); t.oncomplete = () => gut(r && r.result); t.onerror = t.onabort = () => schlecht(t.error); }); }
+async function fotosLaden() { const l = await fotoTun('readonly', s => s.getAll()); FOTOS.liste = l.sort((a, b) => a.datum < b.datum ? -1 : a.datum > b.datum ? 1 : a.id < b.id ? -1 : 1); for (const f of FOTOS.liste) if (!FOTOS.urls[f.id]) FOTOS.urls[f.id] = URL.createObjectURL(new Blob([f.daten], { type: 'image/jpeg' })); }
+function fotoSheet() {
+  const a = UI.fotoAnsicht || 'vorn', l = (FOTOS.liste || []).filter(f => f.ansicht === a), neu = l[l.length - 1], alt = l.find(f => f.id === UI.fotoAlt && f !== neu) || l[0], paar = l.length > 1, zeile = f => `${fmtTag(f.datum)}${f.kg ? ', ' + kgKurz(f.kg) : ''}`;
+  return `<h2 class="titel">Fortschritt in Bildern</h2><p>Alle vier Wochen, gleiche Pose, gleiches Licht. Die Fotos bleiben auf diesem Handy und sind nicht im Backup.</p>${WAEHLE([['vorn', 'Vorn'], ['seite', 'Seite'], ['hinten', 'Hinten']], a, 'foto-ansicht', 'aria-label="Ansicht"')}
+    ${paar ? `<div class="foto-vergleich" style="--p:50%"><img src="${FOTOS.urls[neu.id]}" alt="Neuestes Foto"><img class="alt" src="${FOTOS.urls[alt.id]}" alt="Früheres Foto"><i></i><span>${zeile(alt)}</span><span>${zeile(neu)}</span></div><input type="range" id="foto-regler" min="0" max="100" value="50" aria-label="Vorher und nachher vergleichen">` : l.length ? `<div class="foto-vergleich"><img src="${FOTOS.urls[neu.id]}" alt="Dein erstes Foto"><span>${zeile(neu)}</span></div><p class="leise">Ab dem zweiten Foto kannst du hier vergleichen.</p>` : ''}
+    <label class="btn btn-gross btn-essen voll abstand" for="foto-datei">Foto aufnehmen oder auswählen</label><input type="file" id="foto-datei" accept="image/*" hidden>
+    ${l.length ? `<ul class="galerie fotos">${l.slice().reverse().map(f => `<li class="${paar && f === alt ? 'an' : ''}"><img src="${FOTOS.urls[f.id]}" alt="Foto vom ${fmtDatum(f.datum)}" data-a="foto-alt" data-id="${f.id}"><button data-a="foto-weg" data-id="${f.id}" aria-label="Foto vom ${fmtDatum(f.datum)} löschen">✕</button></li>`).join('')}</ul>${l.length > 2 ? '<p class="leise">Tipp auf ein älteres Foto, um damit zu vergleichen.</p>' : ''}` : ''}`;
+}
+async function fotosAuf() { try { await fotosLaden(); } catch (e) { console.warn('Fotos', e); toast('Fotos lassen sich hier nicht speichern.', 'fehler'); return; } oeffneSheet(fotoSheet()); }
+async function fotoRein(el) {
+  const d = el.files[0]; el.value = ''; if (!d) return;
+  try { const b = await bildKlein(d, 1400, .85), h = heute(), daten = await b.arrayBuffer(); await fotoTun('readwrite', s => s.put({ id: erstelleId('f'), datum: h, kg: aktuellesGewicht(Z), ansicht: UI.fotoAnsicht || 'vorn', daten })); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); Z.leben.fotoAm = h; speichern(); await fotosLaden(); render(); aktualisiereSheet(fotoSheet()); toast('Foto ist drin.', 'erfolg'); } catch (e) { console.warn('Foto', e); toast('Das Bild ging nicht.', 'fehler'); }
+}
+function fotoKarte() { const l = Z.leben.fotoAm, n = l ? 28 - tageZwischen(l, heute()) : 0; return `<section class="foto-karte"><div><h2>Fotos vergleichen</h2><p>${!l ? 'Mach heute dein Startfoto. In vier Wochen siehst du den Unterschied.' : n > 0 ? `Nächstes Foto in ${n} ${n === 1 ? 'Tag' : 'Tagen'}.` : 'Vier Wochen sind um. Zeit für ein neues Foto.'}</p></div><button class="btn" data-a="fotos-auf">Öffnen</button></section>`; }
+
+document.addEventListener('input', e => { if (e.target.id === 'foto-regler') $('.foto-vergleich').style.setProperty('--p', e.target.value + '%'); });
+document.addEventListener('change', e => { if (e.target.id === 'foto-datei') fotoRein(e.target); });
+Object.assign(HANDLER, {
+  'jp-hoeren': el => { sprich(el.dataset.text); el.classList.remove('klingt'); void el.offsetWidth; el.classList.add('klingt'); }, 'jp-auf': () => oeffneSheet(jpSheet()), 'jp-lektion': () => { if (jpFertig(Z)) return lektionAuf(true); lektionAuf(false); sprich(ZEICHEN[UI.lek.l.zeichen[0]].z); }, 'jp-wdh': () => lektionAuf(true),
+  'jp-tafel': () => { UI.jpZeichen = null; UI.jpTafel = UI.jpTafel || 'hiragana'; oeffneSheet(jpTafelSheet()); }, 'jp-tafel-art': el => { UI.jpTafel = el.dataset.wert; UI.jpZeichen = null; aktualisiereSheet(jpTafelSheet()); }, 'jp-zeichen': el => { UI.jpZeichen = +el.dataset.i; sprich(ZEICHEN[UI.jpZeichen].z); aktualisiereSheet(jpTafelSheet()); },
+  'lek-weiter': () => { const L = UI.lek; L.i++; L.wahl = null; if (L.i >= L.karten.length + L.fragen.length) return lektionEnde(); zeigeLektion(); if (L.i < L.karten.length) sprich($('.lek-karte').dataset.text); },
+  'lek-antwort': el => { const L = UI.lek, f = L.fragen[L.i - L.karten.length]; if (L.wahl != null) return; L.wahl = +el.dataset.i; const ok = f.antworten[L.wahl] === f.richtig; if (!L.gesehen[f.id]) { L.gesehen[f.id] = 1; if (ok) L.richtig++; jpAntwort(Z, f.id, ok); speichern(); } if (!ok) L.fragen.push(jpFrage(f.id, Math.random)); else trommel(0, .3); sprich(f.sprich); zeigeLektion(); },
+  'lek-zu': () => { vollZu('lektion'); UI.lek = null; if (UI.nachLektion) { UI.nachLektion = false; UI.start = 2; zeigeStart(); } },
+  'start-weiter': () => { UI.start = (UI.start || 0) + 1; zeigeStart(); if (UI.start === 1) sprich(KURS[jpHeute(Z).wort][0]); }, 'start-zu': () => startEnde(), 'start-lektion': () => { UI.nachLektion = true; vollZu('tagstart'); lektionAuf(false); },
+  'start-schlaf': el => { const h = heute(), n = +el.dataset.wert; if (Z.leben.schlaf[h] === n) delete Z.leben.schlaf[h]; else Z.leben.schlaf[h] = n; speichern(); document.querySelectorAll('.start-schlaf button').forEach(b => { const an = Z.leben.schlaf[h] === +b.dataset.wert; b.classList.toggle('an', an); b.setAttribute('aria-pressed', an); }); },
+  'wichtig-ok': () => { const h = heute(), sheet = !!$('.sheet'); aktion(() => { merkeWochenziel(Z, h); Z.leben.wichtig[h].ok = true; }); if (sheet) aktualisiereSheet(abendSheet()); }, 'wichtig-aendern': () => { delete Z.leben.wichtig[heute()]; speichern(); const y = scrollY; render(); scrollTo(0, y); $('#f-wichtig').focus(); },
+  'abend-auf': () => oeffneSheet(abendSheet()), 'luecke-rein': el => { const s = SCHNELL.find(x => x.name === el.dataset.name), w = s && schnellWerte(s); if (!w) return; aktion(() => { extraEintragen(w.kcal, w.protein, w.name); }, { xpPos: posVon(el) }); toast(`${esc(w.name)}: <b>+${fmtZahl(w.kcal)} kcal</b>`, 'erfolg'); },
+  'arbeit-pm': el => { const h = heute(), id = el.dataset.id, y = scrollY; aktion(() => { merkeWochenziel(Z, h); const t = Z.leben.arbeit[h] = Z.leben.arbeit[h] || {}; t[id] = Math.max(0, (t[id] || 0) + +el.dataset.wert); if (!t[id]) delete t[id]; if (!Object.keys(t).length) delete Z.leben.arbeit[h]; }, { xpPos: posVon(el) }); scrollTo(0, y); if (id === 'termine' && +el.dataset.wert > 0) { trommel(0, .9); klinge(60); } },
+  'satz-merken': el => { const t = el.dataset.t, i = Z.leben.sprueche.indexOf(t); if (i < 0) Z.leben.sprueche.unshift(t); else Z.leben.sprueche.splice(i, 1); speichern(); const y = scrollY; render(); scrollTo(0, y); if ($('.sheet')) aktualisiereSheet(saetzeSheet()); }, 'saetze-auf': () => oeffneSheet(saetzeSheet()),
+  'fotos-auf': () => { fotosAuf(); }, 'foto-ansicht': el => { UI.fotoAnsicht = el.dataset.wert; UI.fotoAlt = null; aktualisiereSheet(fotoSheet()); }, 'foto-alt': el => { UI.fotoAlt = el.dataset.id; aktualisiereSheet(fotoSheet()); },
+  'foto-weg': el => frage('Dieses Foto löschen? Es liegt nur hier.', 'Löschen', async () => { await fotoTun('readwrite', s => s.delete(el.dataset.id)); await fotosLaden(); Z.leben.fotoAm = FOTOS.liste.length ? FOTOS.liste[FOTOS.liste.length - 1].datum : null; speichern(); render(); oeffneSheet(fotoSheet()); }),
+  'rang-szene': el => { const i = +el.dataset.i, r = RAENGE[i]; if (i > rangInfo(SP.level).i) { toast(`<b>${r.name}</b> ab Level ${r.abLevel}. Noch ${fmtZahl(xpFuerLevel(r.abLevel) - SP.xp)} XP.`); return; } aufstiegSzene(r.abLevel, true, true); },
+  'gw-fertig': el => {
+    const d = anzeigeTag(), x = tagesListe(Z, SP, d).find(q => q.id === el.dataset.id); if (!x || x.ok || d < addTage(heute(), -1)) return; const r = x.routine, rest = Math.max(0, Math.round((x.soll - x.ist) * 100) / 100);
+    aktion(() => { merkeWochenziel(Z, d);
+      if (r.art === 'zaehler') (Z.leben.menge[d] = Z.leben.menge[d] || {})[r.id] = r.menge;
+      else if (r.art === 'reps') Z.training.reps.push({ id: erstelleId('r'), datum: d, uebung: 'liegestuetze', wdh: Math.ceil(rest) });
+      else if (r.art === 'laufen') Z.training.sport.push({ id: erstelleId('s'), datum: d, art: 'laufen', km: rest, min: Math.max(1, Math.round(rest * 6)) });
+      else if (r.art === 'lesen') { const b = Z.lesen.buecher.filter(q => !q.fertig), buch = b.find(q => q.id === UI.buch) || b[0]; Z.lesen.log.push({ id: erstelleId('l'), datum: d, buch: buch ? buch.id : null, seiten: Math.ceil(rest) }); }
+      else if (r.art === 'zeit') Z.leben.zeit.push({ id: erstelleId('m'), datum: d, art: r.kat, min: Math.ceil(rest) });
+      vibriere(25); }, { xpPos: posVon(el) });
+  },
+});
+Object.assign(FORMULARE, {
+  start: f => { const t = f.text.value.trim(), h = heute(); if (t) { const alt = Z.leben.wichtig[h]; Z.leben.wichtig[h] = { t, ok: !!(alt && alt.t === t && alt.ok) }; } startEnde(); },
+  wichtig: f => { const t = f.text.value.trim(); if (!t) return; Z.leben.wichtig[heute()] = { t, ok: false }; speichern(); const y = scrollY; render(); scrollTo(0, y); },
+  abend: f => { const h = heute(), m = addTage(h, 1), s = f.stolz.value.trim(), w = f.morgen.value.trim(), tag = runde(Z).tag; schliesseSheet(); const vor = document.querySelectorAll('.overlay').length; aktion(() => { merkeWochenziel(Z, h); if (s) Z.leben.tagebuch[h] = s; else delete Z.leben.tagebuch[h]; if (w) Z.leben.wichtig[m] = { t: w, ok: false }; else delete Z.leben.wichtig[m]; Z.leben.abend[h] = true; }); if (document.querySelectorAll('.overlay').length === vor) siegelGross('完', `Tag ${tag} besiegelt`, `${w ? `Morgen zuerst: ${esc(w)}. ` : ''}<span lang="ja">おやすみ</span>, oyasumi, gute Nacht.`); },
+  arbeitziel: f => { Z.leben.arbeitZiel = Math.max(0, Math.round(zahl(f.ziel.value) || 0)); speichern(); const y = scrollY; render(); scrollTo(0, y); toast('Ziel gespeichert.', 'erfolg'); },
+});
+</script>
+
+<script data-teil="ui">
+'use strict';
 /* =====================================================================
    START
    ===================================================================== */
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(() => { if (startFaellig()) { render(); zeigeStart(); } }, 400); });
 (async function start() {
   try {
     if (self.claude && self.claude.use && !Z.profil) { wendeThemeAn(); $('#nav').hidden = true; $('#main').innerHTML = `<section class="splash">${maske(2)}<p>Lade deinen Stand.</p></section>`; if (!await syncStart() && SYNC.db) { $('#main').innerHTML = `<section class="splash">${maske(2)}<h2 class="titel">Kein Kontakt</h2><p>Dein Stand konnte nicht geladen werden. Er ist noch da.</p><button class="btn btn-gross" data-a="neu-laden">Nochmal versuchen</button></section>`; return; } }
     else syncStart();
     if (Z.profil) { aktualisiereZiele(Z); pruefeUndKalibriere(); neuerTag(); speichereZustand(Z); }
-    render(); if (Z.leben.timer) zeigeUhr();
+    render(); if (Z.leben.timer) zeigeUhr(); if (startFaellig()) zeigeStart();
   } catch (e) {
     console.error(e);
     $('#main').innerHTML = `<section class="panel"><h2>Uff, da ging was schief 😵</h2><p>${esc(e.message)}</p><p>Tipp: Profil → Backup exportieren und mir den Fehler melden.</p></section>`;

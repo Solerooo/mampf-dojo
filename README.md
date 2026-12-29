@@ -6,8 +6,12 @@ Dein Leben als Training: Körper, Essen, Lesen, Ziele. Jeder Muskel hat ein Leve
 
 ## Was die App kann
 - **Heute:** Tag X von 66, Spielerkarte mit Level, Rang und fünf Werten, Gewohnheiten, Spruch des Tages, Ziele
+- **Tagesstart und Tagesabschluss:** morgens Wort, Satz und das Wichtigste, abends zurückschauen und den Tag besiegeln
+- **Japanisch ab null:** 66 kleine Lektionen mit allen Hiragana, Katakana, 20 Kanji und einem Wort pro Tag, zum Anhören
+- **Drei Prüfungen pro Woche**, Kalorienlücke mit schnellen Vorschlägen, Zähler für Anrufe, Gespräche und Termine
+- **Fortschrittsfotos** mit Vorher-nachher-Regler (bleiben auf dem Gerät)
 - **Körper:** gezeichnete Anatomie mit Level pro Muskel. Sie wächst mit dem Training und schrumpft nach sieben Tagen Pause
-- **Werkzeuge:** Training mit Workout-Modus, Essen (75 Rezepte, Wochenplan, Kochmodus), Einkauf mit Budget, Lesen, Fokus-Uhr,
+- **Mehr:** Training mit Workout-Modus, Essen (75 Rezepte, Wochenplan, Kochmodus), Einkauf mit Budget, Lesen, Fokus-Uhr,
   Meditieren, Atem, Tagebuch, Japanisch, Health
 - **Einblicke:** Klasse und Werte, Quote pro Gewohnheit, Tag 1 gegen jetzt
 - **Ziele:** Countdown und sechs Lebensbereiche

@@ -350,5 +350,26 @@ abschnitt('10) Körper, Gewohnheiten, Werte, 66 Tage');
   pruefe(JSON.stringify(A.verschmelze(zus, neu)) === JSON.stringify(A.verschmelze(A.verschmelze(zus, neu), neu)), 'doppelt laden ändert nichts');
   pruefe(A.quote(z, tag(-3), h).aktiv === 1 && A.gewohnheitsQuoten(z, tag(-3)).find(g => g.id === 'dusche').q === .25, 'Quote je Gewohnheit stimmt');
 }
+console.log('\n11) Japanisch-Kurs, Prüfungen, Arbeit, schnelle Kalorien');
+{
+  const h = A.heute(), tag = n => A.addTage(h, n), profil = () => { const z = A.leererZustand(); z.profil = Object.assign({}, A.PROFIL_STANDARD); return z; };
+  pruefe(A.HIRAGANA.length === 46 && A.KATAKANA.length === 46 && A.KANJI.length === 20 && A.KURS.length === 66, 'Kurs: 46 + 46 + 20 Zeichen, 66 Wörter');
+  const alle = [].concat(...Array.from({ length: 66 }, (_, n) => A.lektion(n).zeichen)); pruefe(alle.length === 112 && new Set(alle).size === 112 && Math.max(...alle) === 111, 'jedes Zeichen kommt genau einmal dran');
+  pruefe(A.KURS.every(w => w.length === 5 && w.every(x => x && x.length)) && new Set(A.KURS.map(w => w[0])).size === 66 && new Set(A.ZEICHEN.map(x => x.z)).size === 112, 'Wörter vollständig und eindeutig');
+  pruefe(A.KANJI.every((k, i) => A.KURS[46 + i][0].includes(k[0])), 'Kanji-Lektionen: das Wort enthält das neue Zeichen');
+  pruefe(A.WEISE_HEUTE.length === A.WEISE.length, 'zu jedem Satz gibt es einen Gedanken für heute');
+  let gut = true; for (let n = 0; n < 200; n++) for (const id of ['z' + n % 112, 'w' + n % 66]) { const f = A.jpFrage(id, Math.random); if (f.antworten.length !== 4 || new Set(f.antworten).size !== 4 || f.antworten.filter(a => a === f.richtig).length !== 1) gut = false; } pruefe(gut, 'jede Frage: vier verschiedene Antworten, genau eine richtig');
+  const z = profil(); z.koerper.ab = tag(-10); const x0 = A.berechneSpielstand(z).xp; z.leben.kursTage[tag(-1)] = 1; pruefe(A.jpHeute(z).nr === 1 && !A.jpFertig(z) && A.jpKannst(z).length === 3, 'nach einer Lektion ist morgen die nächste dran'); pruefe(A.berechneSpielstand(z).xp === x0 + 15, 'Lektion: 15 XP');
+  A.jpAntwort(z, 'z0', true); A.jpAntwort(z, 'z1', false); pruefe(z.leben.kurs.z0.t === tag(1) && z.leben.kurs.z1.t === h && A.jpFaellig(z).includes('z1') && !A.jpFaellig(z).includes('z0'), 'Gewusstes kommt später, Falsches bleibt fällig');
+  const a0 = A.berechneSpielstand(z).xp; z.leben.arbeit[h] = { anrufe: 10, gespraeche: 2, termine: 1 }; pruefe(A.berechneSpielstand(z).xp === a0 + 56, 'Arbeit: 10 Anrufe, 2 Gespräche, 1 Termin = 56 XP'); z.leben.arbeit[h].termine = 9; pruefe(A.berechneSpielstand(z).xp === a0 + 120, 'Arbeit: höchstens 120 XP am Tag');
+  const p = profil(), m = A.montagVon(h); p.koerper.ab = tag(-20); pruefe([0, 1, 2, 3, 4, 5].every(n => { const l = A.wochenPruefungen(A.addTage(m, 7 * n)); return l.length === 3 && new Set(l.map(q => q.id)).size === 3; }) && A.wochenPruefungen(m)[0].id !== A.wochenPruefungen(A.addTage(m, 7))[0].id, 'jede Woche drei andere Prüfungen');
+  const vor = A.addTage(m, -7), tage = [0, 1, 2, 3, 4, 5, 6].map(i => A.addTage(vor, i)), ids = A.wochenPruefungen(vor).map(q => q.id), b0 = A.berechneSpielstand(p).pruefungen.xp; pruefe(b0 === 0, 'ohne Einträge keine Prüfungs-XP');
+  for (const d of tage) { p.training.reps.push({ id: 'r' + d, datum: d, uebung: 'liegestuetze', wdh: 40 }); p.lesen.log.push({ id: 'l' + d, datum: d, seiten: 20, buch: null }); p.leben.kursTage[d] = 1; p.leben.zeit.push({ id: 't' + d, datum: d, art: 'fokus', min: 30 }); p.leben.wichtig[d] = { t: 'x', ok: true }; p.leben.schlaf[d] = 8; p.leben.abend[d] = true; }
+  const st = A.berechneSpielstand(p).pruefungen; pruefe(st.ok >= 2 && st.xp >= 150, `gefüllte Woche besteht mindestens zwei Prüfungen (${ids.join(', ')}: ${st.ok})`);
+  pruefe(A.SCHNELL.every(s => s.z.every(([id]) => A.ZUTAT[id])), 'schnelle Kalorien nur mit bekannten Zutaten'); const w = A.SCHNELL.map(s => A.schnellWerte(s)); pruefe(w.every(x => x.kcal >= 150 && x.kcal <= 1000 && x.protein >= 5), 'schnelle Kalorien mit plausiblen Werten (' + w.map(x => x.kcal).join(', ') + ')');
+  const u = profil(); u.profil.unvertraeglich = ['milch']; pruefe(A.lueckeVorschlaege(u, 700).every(s => !/Milch/.test(s.wie)) && A.lueckeVorschlaege(profil(), 700).length === 3, 'Vorschläge achten auf Unverträgliches');
+  const n = profil(); n.profil = null; n.leben.kursTage[tag(-2)] = 1; n.leben.sprueche = ['a']; z.leben.sprueche = ['b']; const v = A.verschmelze(z, n); pruefe(Object.keys(v.leben.kursTage).length === 2 && v.leben.sprueche.length === 2 && v.leben.arbeit[h].anrufe === 10, 'Backup dazuladen nimmt auch die neuen Einträge mit');
+  const altd = JSON.parse(JSON.stringify(profil())); delete altd.leben.kursTage; delete altd.leben.wichtig; delete altd.leben.arbeit; delete altd.leben.schlaf; pruefe(A.berechneSpielstand(A.migriere(altd)).xp >= 0, 'alter Stand ohne die neuen Felder läuft weiter');
+}
 console.log(`\n${fehler ? '❌' : '✅'} ${ok} Prüfungen ok, ${fehler} fehlgeschlagen.`);
 process.exit(fehler ? 1 : 0);

@@ -42,6 +42,12 @@ Live: https://solerooo.github.io/mampf-dojo/ (GitHub Pages, Branch `main`, Root)
 - Gewohnheiten: `Z.leben.routinen`, Katalog in `KATALOG`. Mengen steigen nach 5 geschafften Tagen (`pruefeStufen`) und sinken
   nach 7 verpassten. Jeder Tag wird in `Z.tage` festgehalten (`p` = geplant, `o` = geschafft).
 - Fünf Werte (1–99): `werteStand`, −1 % pro Tag. Runde = 66 Tage.
+- **Neu in 2.2.0** (Datenblock 1f, Logikblock 2f, eigener UI-Block vor dem Start): Japanisch-Kurs (`KURS`, `ZEICHEN`, `lektion(n)`,
+  eine Lektion pro Tag, `kursTage` + Wiederholung in `kurs`), Tagesstart (`zeigeStart`), Tagesabschluss (`abendSheet`),
+  das Wichtigste (`wichtig[tag]`), Kalorienlücke (`SCHNELL`), Wochenprüfungen (`PRUEFUNGEN`, aus Einträgen berechnet),
+  Arbeits-Zähler (`arbeit[tag]`), Fotos (IndexedDB `dojoFotos`, nie im Backup), Rangaufstieg (`aufstiegSzene`, Canvas), Töne (WebAudio).
+  Alle Felder liegen in `Z.leben`; neue Felder auch in `verschmelze()` ergänzen. XP-Werte: `LXP`, `PRUEFUNG_XP`.
+- Vollbild-Ebenen heißen `.vollbild` (Klasse `.voll` ist für breite Knöpfe vergeben). Uhrzeit immer über `stunde()` lesen (Tests setzen `UI.stundeTest`).
 - Apple Health: nur über einen Kurzbefehl und die Zwischenablage (`leseHealth`), Web-Apps haben keinen direkten Zugriff.
 - Backup-Import führt zusammen (`verschmelze`), es geht nichts verloren.
 - Läuft die Seite als Artefakt in Claude, speichert `SYNC` dort; auf GitHub Pages bleibt alles lokal.
