@@ -1,6 +1,6 @@
 // Kleiner lokaler Server zum Testen (kein Teil der App).
 // Aufruf: node tools/devserver.js [port]   → http://localhost:8777
-// Extra: POST /__speichern?datei=icons/name.png speichert ein PNG (für tools/icons.html).
+// Extra: POST /__speichern?datei=icons/name.png speichert ein PNG .
 'use strict';
 const http = require('http');
 const fs = require('fs');

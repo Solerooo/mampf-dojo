@@ -1,12 +1,12 @@
-# Mampf-Dojo – Hinweise für Claude
+# Dojo (früher Mampf-Dojo) – Hinweise für Claude
 
 > **Dieses Projekt liegt nur im Ordner mampf-dojo. Niemals andere Projekte auf diesem Computer verändern.**
 > Jeden Befehl nur in `~/mampf-dojo` ausführen, Pfade immer prüfen. Regelmäßig committen.
 
 ## Was ist das?
-Anime-Food-Quest-PWA zum Zunehmen (UI komplett Deutsch, lustiger Anime-Ton):
-5 Mahlzeiten/Tag mit kcal & Protein, Wochenplan-Generator, Einkaufsliste für **einen** Einkauf pro Woche,
-Monatsbudget, XP/Level/Streak/Wochen-Boss/Erfolge, Gewichtsprognose. Läuft komplett offline.
+Persönliche All-around-PWA (UI komplett Deutsch): Gewohnheiten mit „Tag X von 66“, Level, Rang (Masken) und fünf Werten,
+gezeichneter Körper mit Level pro Muskel, Krafttraining, Essensplan mit Einkauf und Budget, Lesen, Japanisch, Fokus-Uhr,
+Tagebuch, Ziele und Einblicke. Läuft komplett offline.
 Live: https://solerooo.github.io/mampf-dojo/ (GitHub Pages, Branch `main`, Root).
 
 ## Technik-Regeln (verbindlich)
@@ -22,16 +22,26 @@ Live: https://solerooo.github.io/mampf-dojo/ (GitHub Pages, Branch `main`, Root)
   ergänzen; Strukturänderungen → Migrationsschritt `if (v < N)` anhängen und `SCHEMA_VERSION` erhöhen.
 - Keine persönlichen Daten ins Repo (alles bleibt im Browser des Nutzers).
 
-## Design-System „Shōnen-Kochshow“ (seit 1.1.0)
-- Manga-Seite: Rasterpapier-Hintergrund, weiße Panels mit 3 px Tusche-Rand + harter Schatten. Farben nur als
-  CSS-Variablen in `:root` (hell) und Dark-Mode-Block – keine Hex-Werte verstreut einsetzen.
-- Mut-Element ist das **Kampf-HUD** auf „Heute“ (Mampfi vs. Wochen-Boss). Effekte nur als Reaktion auf Aktionen
-  (Impact beim Abhaken, Boss-Treffer, Level-Up-Verwandlung), immer mit `prefers-reduced-motion`-Fallback.
-- Schriften lokal: `Bangers` (Überschriften, Zahlen, Knöpfe), `DelaSFX` nur für Katakana-Soundeffekte.
-  Neue Katakana im Code → Schrift neu subsetten (siehe design/PROMPTS.md), sonst fehlen Zeichen.
-- Bilder: `assets/bilder/maskottchen/*.webp` (6 Ausdrücke), `assets/bilder/bosse/*.webp` (12, Feld `bild` in `BOSSE`).
-  Jede Datei in `assets/` muss in `sw.js` → `DATEIEN` stehen (Test prüft das). Herkunft: design/PROMPTS.md.
-- Vorher/Nachher-Screenshots: `node tools/screenshots.js design/<ordner>` (fester Demo-Zustand, 390 px).
+## Design-System „Tusche“ (seit 2.0.0)
+- Hellgrauer Grund, schwarze Tinte, tiefrote Tafeln mit abgeschnittenen Ecken (`clip-path`). **Rot ist der einzige Akzent.**
+  Der Block „DOJO 2 – TUSCHE“ im `<style>` überschreibt die älteren Regeln davor. Dunkel: `:root[data-nacht]`.
+- Schriften lokal: `Anton` (Überschriften, Zahlen, Knöpfe), `DMSerif` (Sprüche), `DelaSFX` nur für die japanischen Zeichen in
+  der Oberfläche. Neue Kanji/Katakana in Knöpfen oder Kacheln → Schrift neu subsetten, sonst fehlen Zeichen.
+- Überschriften mit `zieh()` (äußere Buchstaben gestreckt). Keine Emojis: `ohneBunt()` entfernt Bildzeichen aus den alten Texten.
+- Bilder in `assets/bilder/`: Figuren (`hero, essen, training, arbeit, kopf, projekt, leben, schatten`), Ränge `maske1–6`,
+  Gewohnheiten `k-*`, Körper `vorn/hinten` + `zonen-*.png` (Muskelnummer × 16). Herkunft: design/PROMPTS.md.
+  Jede Datei in `assets/` muss in `sw.js` → `DATEIEN` stehen, alle Bilder zusammen unter 900 KB (Test prüft beides).
+- Körper: WebGL verformt die Zeichnung nach den Muskel-Leveln (`koerper.js`-Block, `KB…`), gezeigt wird eine 2D-Kopie.
+
+## Spiel- und Lebenslogik
+- **XP werden nie addiert, sondern immer aus den Einträgen berechnet** (`berechneSpielstand`), damit Rückgängig exakt stimmt.
+- Muskel-Level: 1 + √(Reiz / 4,5); nach 7 Tagen Pause −1,2 % pro Tag. Startlevel in `Z.koerper.start`.
+- Gewohnheiten: `Z.leben.routinen`, Katalog in `KATALOG`. Mengen steigen nach 5 geschafften Tagen (`pruefeStufen`) und sinken
+  nach 7 verpassten. Jeder Tag wird in `Z.tage` festgehalten (`p` = geplant, `o` = geschafft).
+- Fünf Werte (1–99): `werteStand`, −1 % pro Tag. Runde = 66 Tage.
+- Apple Health: nur über einen Kurzbefehl und die Zwischenablage (`leseHealth`), Web-Apps haben keinen direkten Zugriff.
+- Backup-Import führt zusammen (`verschmelze`), es geht nichts verloren.
+- Läuft die Seite als Artefakt in Claude, speichert `SYNC` dort; auf GitHub Pages bleibt alles lokal.
 
 ## Daten-Konventionen
 - Rezeptwerte (kcal, Protein, Kosten) werden **aus der Zutatentabelle berechnet** – nie von Hand eintragen.
@@ -62,8 +72,7 @@ Parameter in `GEN` – nach Änderungen immer `node tests/run.js` laufen lassen 
   Playwright testen.
 - Lokaler Server: `node tools/devserver.js` → http://localhost:8777 (eigener Port!). Bei 390 px Breite durchklicken.
 - Test-Datum: `?datum=2026-10-20` an die URL hängen (simuliert einen anderen Tag).
-- Icons: `python3 tools/erzeuge-icons.py <maskottchen-referenz.png>` (Pillow). Die alten Dateien
-  `tools/erzeuge-icon-svgs.js`, `tools/icons.html`, `icons/icon-maskable.svg`, `icons/icon-apple.svg` sind veraltet.
+- Icons: `python3 tools/erzeuge-icons.py` (Pillow), Hörnermaske auf Rot.
 
 ## Veröffentlichen
 `git push` auf `main` → GitHub Pages aktualisiert sich automatisch. Vorher Version erhöhen, sonst kommt das

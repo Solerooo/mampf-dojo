@@ -62,13 +62,14 @@ const zustand = page => page.evaluate(() => {
     }
     await page.waitForSelector('#nav button');
     const n = await zustand(page);
-    const gleich = JSON.stringify(JSON.parse(n.roh)) === JSON.stringify(JSON.parse(vorher.roh));
+    // Neue Felder kommen dazu, die alten Einträge müssen unverändert sein
+    const a = JSON.parse(vorher.roh), b = JSON.parse(n.roh), gleich = ['wochen', 'gewichte', 'kassenbons', 'log', 'favoriten', 'preise', 'erfolge'].every(k => JSON.stringify(a[k]) === JSON.stringify(b[k])) && a.profil.alter === b.profil.alter;
     const ok = [
       [n.version === neueVersion, `Neue Version aktiv: ${n.version}`],
-      [gleich, 'Gespeicherte Daten exakt gleich (localStorage)'],
+      [gleich, 'Essen, Gewicht, Bons, Extras und Erfolge exakt gleich'],
       [n.xp === vorher.xp && n.level === vorher.level, `XP ${vorher.xp} → ${n.xp}, Level ${vorher.level} → ${n.level}`],
       [n.wochen === vorher.wochen && n.gewichte === vorher.gewichte, 'Plan und Gewichte vollständig'],
-      [(await page.locator('.hud').count()) === 1, 'Neues Design sichtbar (Kampf-HUD)'],
+      [(await page.locator('.spieler').count()) === 1, 'Neue Oberfläche sichtbar (Spielerkarte)'],
       [fehler.length === 0, 'Keine Konsolenfehler' + (fehler.length ? ': ' + fehler.join(' | ') : '')],
     ];
     ok.forEach(([b, t]) => console.log((b ? '✅ ' : '❌ ') + t));

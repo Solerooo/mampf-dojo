@@ -1,4 +1,14 @@
-# Bild-Assets (Higgsfield) – Nachvollziehbarkeit
+# Bilder seit 2.0.0 (Look „Tusche“)
+
+Eigene Entwürfe: ein Kämpfer mit zerbrochener roter Hörnermaske, schwarze Tusche mit rotem Akzent, keine bestehenden Figuren.
+Erzeugt mit Higgsfield: Figuren, Masken und Anatomie mit `seedream_5_5` (11 Bilder, je 1 Credit), die zwölf Gewohnheiten als ein
+Bogen (3 × 4) mit `nano_banana_3` (0,75 Credits, Stil-Referenz: Figur „Essen“). Danach freigestellt, entfärbt bis auf Rot, als WebP.
+Muskelzonen (`zonen-*.png`) von Hand als Flächen über die Zeichnung gelegt. Schriften: Anton, DM Serif Display, Bangers und
+Dela Gothic One, alle SIL OFL (Lizenzen in `assets/fonts/`).
+
+---
+
+# Bis 1.1.0 (nicht mehr in der App)
 
 Alle Figuren sind **eigene Entwürfe** (keine bestehenden Anime-Figuren, Serien, Studios oder Künstler).
 Modell: **GPT Image 2.5** (`gpt_image_2_5`), 1024 px, Qualität „medium“, transparenter Hintergrund.

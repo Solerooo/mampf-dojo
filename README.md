@@ -1,37 +1,30 @@
-# 🍙 Mampf-Dojo
+# Dojo
 
-Die Anime-Food-Quest-App zum Zunehmen. Sensei Mampfi plant dir jeden Tag **5 Mahlzeiten** mit Kalorien und
-Protein, macht eine Einkaufsliste für **einen Einkauf pro Woche**, achtet auf dein **Budget** – und für jede
-abgehakte Mahlzeit gibt’s **XP, Level und Wochen-Bosse**.
+Dein Leben als Training: Körper, Essen, Lesen, Ziele. Jeder Muskel hat ein Level. (Früher „Mampf-Dojo“.)
 
-**👉 App öffnen: https://solerooo.github.io/mampf-dojo/**
+**App öffnen: https://solerooo.github.io/mampf-dojo/**
 
 ## Was die App kann
-- **Heute:** 5 Mahlzeiten-Karten, „Gegessen!“ mit XP (rückgängig machbar), Tauschen, „Heute kein Bock 😴“,
-  „Magen-Tag 🫶“, Extra-Kalorien eintragen
-- **Woche:** 7-Tage-Plan, Wochen-Boss mit HP-Balken, Kosten vs. Budget, Chill-Tage, Angebots-Check vor dem Generieren
-- **Einkauf:** Liste nach Supermarkt-Abteilungen, Packungsgrößen, „bis Tag X verbrauchen“, Vorrat-Check,
-  Teilen/Kopieren, echte Kassenbeträge → Monatsbudget
-- **Rezepte:** 75 Rezepte (asiatisch, indisch, amerikanisch, mexikanisch, mediterran, bayrisch …), Filter,
-  Mild-Versionen, Varianten, Kochmodus mit großer Schrift (Bildschirm bleibt an)
-- **Profil:** Level & Rang, Gewicht + Diagramm mit Prognose, „Was wäre, wenn …“, Erfolge, Einstellungen, Backup
+- **Heute:** Tag X von 66, Spielerkarte mit Level, Rang und fünf Werten, Gewohnheiten, Spruch des Tages, Ziele
+- **Körper:** gezeichnete Anatomie mit Level pro Muskel. Sie wächst mit dem Training und schrumpft nach sieben Tagen Pause
+- **Werkzeuge:** Training mit Workout-Modus, Essen (75 Rezepte, Wochenplan, Kochmodus), Einkauf mit Budget, Lesen, Fokus-Uhr,
+  Meditieren, Atem, Tagebuch, Japanisch, Health
+- **Einblicke:** Klasse und Werte, Quote pro Gewohnheit, Tag 1 gegen jetzt
+- **Ziele:** Countdown und sechs Lebensbereiche
 
-Magenschonend als Standard (wenig Schärfe, Säure, Fett), keine Tiefkühlware, Empfindliches wird früh in der Woche
-verplant. Alle Rezepte klappen mit Herd und Heißluftfritteuse – ein Backofen ist nicht nötig. **Die App ersetzt keine ärztliche Beratung.**
+Alle Rezepte klappen mit Herd und Heißluftfritteuse. **Die App ersetzt keine ärztliche Beratung.**
 
 ## Aufs Handy wie eine echte App
-- **iPhone (Safari):** Link öffnen → Teilen-Knopf (Quadrat mit Pfeil) → „Zum Home-Bildschirm“ → „Hinzufügen“.
-- **Android (Chrome):** Link öffnen → Menü ⋮ → „App installieren“ bzw. „Zum Startbildschirm hinzufügen“.
-
-Danach startet Mampf-Dojo im Vollbild mit eigenem Icon und funktioniert auch ohne Internet.
+- **iPhone (Safari):** Link öffnen → Teilen-Knopf → „Zum Home-Bildschirm“ → „Hinzufügen“.
+- **Android (Chrome):** Link öffnen → Menü ⋮ → „App installieren“.
 
 ## Backup
-Profil → Einstellungen → „Daten & Backup“ → **Backup exportieren**. Auf dem iPhone im Teilen-Menü
-„In Dateien sichern“ wählen. Zum Wiederherstellen: „Backup importieren“ und die JSON-Datei auswählen.
-Alle Daten bleiben nur auf deinem Gerät – nichts wird hochgeladen.
+Maske oben rechts → Einstellungen → „Daten & Backup“ → **Backup exportieren** und „In Dateien sichern“ wählen.
+„Backup importieren“ lädt eine Datei dazu und führt beide Stände zusammen.
+Alle Daten bleiben nur auf deinem Gerät. **Auf dem iPhone löscht das Entfernen des Icons auch die Daten**, also vorher sichern.
 
 ## Updates
-Neue Versionen kommen automatisch: Beim nächsten Öffnen erscheint „✨ Neues Update – neu laden?“ → antippen.
+Beim nächsten Öffnen erscheint „Neues Update – neu laden?“ → antippen. Die Daten bleiben.
 
 ## Für Entwickler
 Kein Build-Schritt: `index.html` enthält die ganze App. Tests: `node tests/run.js`.

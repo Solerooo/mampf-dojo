@@ -1,5 +1,5 @@
 // Automatische Tests für Mampf-Dojo (ohne Zusatzpakete): node tests/run.js
-// Prüft Datenbank, Generator (50 Wochen), Prognose, XP, Speicher, Kalibrierung, Tauschen.
+// Prüft Datenbank, Generator (50 Wochen), Prognose, XP, Speicher, Kalibrierung, Tauschen, Training.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -51,15 +51,16 @@ pruefe(new Set(R.map(r => r.kueche)).size >= 10, `mind. 10 Länderküchen (${new
 pruefe(R.filter(r => r.basisId).length >= 10, 'Basis-Ketten vorhanden');
 pruefe(R.filter(r => r.premium).length >= 3, 'Premium-Gerichte vorhanden');
 const anzSprueche = Object.values(A.SPRUECHE).reduce((s, l) => s + l.length, 0);
-pruefe(anzSprueche >= 60, `mind. 60 Sprüche (${anzSprueche})`);
+pruefe(anzSprueche >= 25, `mind. 25 Sprüche (${anzSprueche})`);
 pruefe(A.ERFOLGE.length >= 25, `mind. 25 Erfolge (${A.ERFOLGE.length})`);
 pruefe(new Set(A.ERFOLGE.map(e => e.id)).size === A.ERFOLGE.length, 'Erfolg-IDs eindeutig');
-pruefe(A.RAENGE.map(r => r.name).join('|') === 'Reiskorn-Rekrut|Ramen-Lehrling|Wok-Krieger|Gyoza-Meister|Bulk-Shogun|Legendärer Küchen-Kaiser', 'Ränge vollständig');
+pruefe(A.RAENGE.map(r => r.name).join('|') === 'Namenlos|Schüler|Wanderer|Oni|Eiserner|Legende', 'Ränge vollständig');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const wurzel = path.join(__dirname, '..');
 const bilderImCode = [...new Set((html.match(/const MASKOTTCHEN_BILDER = \{([^}]*)\}/) || [, ''])[1].match(/'([a-z]+)'/g) || [])].map(x => x.replace(/'/g, ''));
-pruefe(bilderImCode.length >= 6 && bilderImCode.every(n => fs.existsSync(path.join(wurzel, 'assets/bilder/maskottchen', n + '.webp'))), `Maskottchen: mind. 6 Ausdrücke als Bild vorhanden (${bilderImCode.join(', ')})`);
-pruefe(A.BOSSE.length >= 10 && A.BOSSE.every(b => b.bild && fs.existsSync(path.join(wurzel, 'assets/bilder/bosse', b.bild + '.webp'))), `mind. 10 illustrierte Wochen-Bosse (${A.BOSSE.length})`);
+const bild = n => fs.existsSync(path.join(wurzel, 'assets/bilder', n + '.webp'));
+pruefe(A.BOSSE.every(b => bild(b.bild)) && A.WEGE.every(w => bild(w.bild)) && A.RAENGE.every(x => bild(x.bild)), 'Bilder für Boss, Bereiche und Ränge vorhanden');
+pruefe(A.KATALOG.every(k => bild('k-' + k.bild) && Object.keys(k.werte).every(w => A.WERTE.some(x => x.id === w))) && Object.values(A.WEG_BILD).every(b => bild('k-' + b)), 'jede Gewohnheit hat ein Bild und bekannte Werte');
 const swText = fs.readFileSync(path.join(wurzel, 'sw.js'), 'utf8');
 const assetDateien = [];
 (function sammle(d) { for (const f of fs.readdirSync(path.join(wurzel, d))) { const r = d + '/' + f; if (fs.statSync(path.join(wurzel, r)).isDirectory()) sammle(r); else if (!f.endsWith('.txt')) assetDateien.push(r); } })('assets');
@@ -168,7 +169,7 @@ abschnitt('5) XP, Streak, Level, Rückgängig');
   w.tage[1].slots[4].gegessen = true;
   pruefe(A.berechneSpielstand(z).xp === sp2.xp && sp3.xp < sp2.xp, 'Rückgängig zieht XP exakt ab (inkl. Boni)');
   pruefe(A.levelAusXP(0) === 1 && A.levelAusXP(499) === 1 && A.levelAusXP(500) === 2 && A.levelAusXP(1500) === 3, 'Level n braucht 500 × n XP');
-  pruefe(A.rangFuer(20).name === 'Bulk-Shogun' && A.rangFuer(30).name === 'Legendärer Küchen-Kaiser', 'Ränge nach Level');
+  pruefe(A.rangFuer(20).name === 'Eiserner' && A.rangFuer(30).name === 'Legende' && A.rangInfo(1).voll === 'Namenlos III' && A.rangInfo(4).voll === 'Namenlos I', 'Ränge nach Level');
   // Kappe bei 110 %
   const e = { kcalListe: [5000], kcal: 5000, protein: 0, ziel: { kcal: 2900, protein: 112 }, slotAnzahl: 5, gegessen: 1 };
   pruefe(Math.round(A.tagesXPRoh(e).mahlXP) === 319, 'XP zählen nur bis 110 % des Tagesziels');
@@ -238,5 +239,115 @@ abschnitt('8) Kalibrierung & Zu-schnell-Warnung');
   pruefe(A.pruefeKalibrierung(z) === null, 'Höchstens einmal pro Woche');
 }
 
+
+/* ------------------------------------------------------------------ */
+abschnitt('9) Training: XP, Rekorde, Schatten-Ich, Doppel-Combo, Migration');
+{
+  const h = A.heute(), tag = n => A.addTage(h, n), mo = A.montagVon(h);
+  const einheit = (id, datum, plan, kg, saetze, wdh) => ({ id, plan, datum, start: 1, ende: 2, uebungen: A.PLAENE[plan].uebungen.map(u => ({ id: u, saetze: Array.from({ length: saetze }, () => ({ kg, wdh: wdh || 8, ok: true })) })) });
+  pruefe(Object.values(A.PLAENE).every(p => p.uebungen.every(u => A.UEBUNGEN[u])), 'Pläne nutzen nur bekannte Übungen');
+  pruefe(A.FORMEN.length === A.RAENGE.length && A.FORMEN.every((f, i) => f.abLevel === A.RAENGE[i].abLevel), 'jeder Rang hat eine Form');
+  pruefe(A.FORMEN.every(f => fs.existsSync(path.join(__dirname, '..', 'assets/bilder', f.bild + '.webp'))) && Object.values(A.HYPE_BILDER).every(b => fs.existsSync(path.join(__dirname, '..', 'assets/bilder', b.datei + '.webp'))), 'alle Formen- und Szenenbilder vorhanden');
+  pruefe(A.HYPE_SZENEN.every(s => s.every(x => A.HYPE_BILDER[x[2]])), 'Hype-Szenen nutzen nur bekannte Bilder');
+  let z = profil();
+  const leer = A.berechneSpielstand(z).xp;
+  pruefe(leer === 0 && A.berechneSpielstand(z).training.xp === 0, 'ohne Training keine Trainings-XP');
+  z.training.einheiten.push(einheit('a', h, 'A', 40, 2));
+  pruefe(A.berechneSpielstand(z).xp === 10 * 10 + 100, 'Einheit mit 10 Sätzen = 200 XP', String(A.berechneSpielstand(z).xp));
+  z.training.einheiten.push(einheit('b', h, 'A', 60, 2));
+  const zwei = A.berechneSpielstand(z);
+  pruefe(zwei.xp === 150 + 100 + 100 && zwei.training.einheiten === 1, 'Tagesgrenzen: max. 15 Sätze, 1 Einheit, 2 Rekorde', String(zwei.xp));
+  z.training.einheiten.pop(); z.training.einheiten[0].uebungen = z.training.einheiten[0].uebungen.slice(0, 1);
+  pruefe(A.berechneSpielstand(z).xp === 20, 'unter 5 Sätzen kein Einheiten-Bonus');
+  z = profil(); z.training.reps.push({ id: 'r', datum: h, uebung: 'liegestuetze', wdh: 40 });
+  pruefe(A.berechneSpielstand(z).xp === 40, '40 Liegestütze = 40 XP');
+  z.training.reps.push({ id: 'r2', datum: h, uebung: 'liegestuetze', wdh: 400 });
+  pruefe(A.berechneSpielstand(z).xp === 100, 'Reps: höchstens 100 XP am Tag');
+  z.training.reps = [{ id: 'r', datum: tag(1), uebung: 'liegestuetze', wdh: 40 }];
+  pruefe(A.berechneSpielstand(z).xp === 0, 'Einträge in der Zukunft zählen nicht');
+  // Schatten-Ich: Wochengegner mit eingefrorenem Ziel
+  z = profil(); const alt = A.addTage(mo, -7); z.training.ziele[alt] = 1;
+  z.training.einheiten.push(einheit('a', alt, 'A', 40, 3));
+  let sp = A.berechneSpielstand(z);
+  pruefe(sp.training.schatten === 1 && sp.xp === 250 + 300, 'Schatten-Ich besiegt: +300 XP', String(sp.xp));
+  z.training.tage = [1, 2, 3, 4, 5];
+  pruefe(A.berechneSpielstand(z).training.schatten === 1, 'spätere Trainingstage ändern alte Siege nicht');
+  // Doppel-Combo und Boss-Schaden
+  z = profil(); const w = A.generiereWoche(z, { start: h, seed: 3 }); z.wochen.push(w); w.tage[0].slots.forEach(s => { s.gegessen = true; });
+  const nurEssen = A.berechneSpielstand(z), bossVor = A.bossStatus(w, nurEssen.tu).schaden;
+  z.training.reps.push({ id: 'r', datum: h, uebung: 'liegestuetze', wdh: 30 });
+  sp = A.berechneSpielstand(z);
+  pruefe(nurEssen.proTag[h].zielErreicht && sp.xp - nurEssen.xp === 30 + 100, 'Doppel-Combo: Tagesziel + 30 Reps = +100 XP', String(sp.xp - nurEssen.xp));
+  pruefe(A.bossStatus(w, sp.tu).schaden - bossVor === 60, 'Training macht Zusatzschaden am Wochen-Boss');
+  // Vorschläge: Comeback, Steigern, Wechsel A/B
+  z = profil();
+  pruefe(A.naechsterPlan(z) === 'A' && A.neueEinheit(z, 'A').uebungen.every(u => u.saetze.length === 2), 'Comeback: Start mit A und 2 Sätzen');
+  for (let i = 0; i < 4; i++) z.training.einheiten.push(einheit('e' + i, tag(-10 + i), 'A', 40, 3, i === 3 ? 10 : 8));
+  pruefe(A.naechsterPlan(z) === 'B' && A.neueEinheit(z, 'B').uebungen.every(u => u.saetze.length === 3), 'danach B und 3 Sätze');
+  pruefe(A.vorschlag(z, 'bankdruecken').kg === 42.5 && A.vorschlag(z, 'rudern').kg === 40 && A.vorschlag(z, 'rudern').wdh === 11, 'Vorschlag: oben angekommen → Gewicht rauf, sonst 1 Wdh. mehr');
+  // Migration 1 → 2
+  const v1 = JSON.parse(JSON.stringify(profil())); v1.schema = 1; delete v1.training; v1.einstellungen = { theme: 'auto' }; v1.gewichte = [{ id: 'g', datum: tag(-3), kg: 63 }];
+  const m = A.migriere(JSON.parse(JSON.stringify(v1)));
+  pruefe(m.schema === 3 && Array.isArray(m.leben.routinen) && m.koerper.start && m.training.einheiten.length === 0 && m.gewichte.length === 1 && m.einstellungen.theme === 'tusche', 'alter Speicherstand: Daten bleiben, Training kommt dazu');
+  m.einstellungen.theme = 'nacht';
+  pruefe(A.migriere(JSON.parse(JSON.stringify(m))).einstellungen.theme === 'nacht', 'selbst gewähltes Farbschema bleibt');
+}
+
+/* ------------------------------------------------------------------ */
+abschnitt('10) Körper, Gewohnheiten, Werte, 66 Tage');
+{
+  pruefe(A.WEISE.length >= 35 && A.WEISE.every(s => s.t && s.v && (!s.j || s.l)), 'Sprüche: Autor überall, Lautschrift bei jedem japanischen');
+  const h = A.heute(), tag = n => A.addTage(h, n);
+  const einheit = (d, kg) => ({ id: d, plan: 'A', datum: d, start: 1, ende: 2, uebungen: A.PLAENE.A.uebungen.map(u => ({ id: u, saetze: [1, 2, 3].map(() => ({ kg: kg || 40, wdh: 8, ok: true })) })) });
+  pruefe(Object.keys(A.UEBUNGEN).every(u => A.MUSKEL_ANTEIL[u]) && A.REPS_UEBUNGEN.every(u => A.REPS_ANTEIL[u.id]), 'jede Übung trifft bekannte Muskeln');
+  let z = profil(); z.koerper = { ab: tag(-40), start: { brust: 4 } };
+  const nix = A.berechneSpielstand(z).muskeln;
+  pruefe(nix.brust.wert < 4.35 - .4 && nix.brust.hochLevel === 4 && nix.brust.faellt, 'ohne Training schrumpft ein Muskel (Brust 4 → ' + nix.brust.wert.toFixed(2) + ')');
+  pruefe(nix.waden.level === 1 && !nix.waden.faellt, 'Level 1 ist die Untergrenze');
+  for (let i = 39; i >= 0; i -= 3) z.training.einheiten.push(einheit(tag(-i)));
+  const viel = A.berechneSpielstand(z).muskeln;
+  pruefe(viel.brust.wert > 4.5 && viel.quads.level >= 3 && viel.brust.wert > viel.waden.wert, 'mit Training wächst er (Brust ' + viel.brust.wert.toFixed(2) + ', Quadrizeps ' + viel.quads.wert.toFixed(2) + ')');
+  // Gewohnheiten
+  z = profil(); z.koerper.ab = tag(-20); z.leben.werte0 = { staerke: 58, fokus: 53, disziplin: 44, selbst: 47, weisheit: 51 };
+  const lesen = A.neueRoutine(A.kat('lesen'), { ab: tag(-20), seit: tag(-20) }), wasser = A.neueRoutine(A.kat('wasser'), { ab: tag(-20), seit: tag(-20) }), dusche = A.neueRoutine(A.kat('dusche'), { ab: tag(-20), seit: tag(-20) });
+  z.leben.routinen = [lesen, wasser, dusche];
+  const leer = A.berechneSpielstand(z).xp;
+  z.lesen.log.push({ id: 'l', datum: h, seiten: 9 }); A.vermerkeMengen(z, h);
+  pruefe(!A.routineOk(z, lesen, h) && A.berechneSpielstand(z).xp === leer + 9, 'neun Seiten: 9 XP, Ziel noch offen');
+  z.lesen.log.push({ id: 'l2', datum: h, seiten: 1 }); A.vermerkeMengen(z, h);
+  pruefe(A.routineOk(z, lesen, h) && A.berechneSpielstand(z).xp === leer + 10 + 20, 'zehn Seiten: Gewohnheit erledigt, +20 XP');
+  z.lesen.log.pop(); A.vermerkeMengen(z, h); pruefe(!A.routineOk(z, lesen, h), 'Rücknahme öffnet sie wieder');
+  z.leben.menge[h] = { wasser: 2.5 }; A.vermerkeMengen(z, h); pruefe(A.routineOk(z, wasser, h), 'Wasser: 2,5 L erreicht');
+  // Stufen
+  z = profil(); z.koerper.ab = tag(-20); const r = A.neueRoutine(A.kat('lesen'), { ab: tag(-20), seit: tag(-20) }); z.leben.routinen = [r];
+  const setze = (n, ok) => { z.tage[tag(-n)] = { soll: 2, ist: ok ? 1 : 0, p: ['essen', 'lesen'], o: ok ? ['lesen'] : [] }; };
+  for (const n of [9, 8, 7, 6]) setze(n, true); A.pruefeStufen(z); pruefe(r.menge === 10, 'vier gute Tage: Menge bleibt');
+  setze(5, true); A.pruefeStufen(z); pruefe(r.menge === 20 && r.seit === h, 'fünf gute Tage: nächste Stufe (20 Seiten)');
+  r.seit = tag(-8); z.tage = {}; for (let n = 8; n >= 1; n--) setze(n, false); A.pruefeStufen(z); pruefe(r.menge === 10, 'sieben verpasste Tage: eine Stufe zurück');
+  A.pruefeStufen(z); r.seit = tag(-8); A.pruefeStufen(z); pruefe(r.menge === 10, 'nie unter den Startwert');
+  // Werte
+  z = profil(); z.koerper.ab = h; z.leben.werte0 = { weisheit: 51 }; pruefe(A.berechneSpielstand(z).werte.weisheit.wert === 51, 'Werte starten mit den eigenen Zahlen');
+  z.koerper.ab = tag(-30); const w0 = A.berechneSpielstand(z).werte.weisheit.wert; pruefe(w0 < 45, 'ohne Einsatz sinken sie (51 → ' + w0 + ')');
+  for (let n = 30; n >= 0; n--) z.leben.erledigt[tag(-n)] = { lesen: 'kopf:2:lesen' }; const w1 = A.berechneSpielstand(z).werte.weisheit.wert; pruefe(w1 > 60 && w1 <= 99, 'mit täglichem Lesen steigen sie (51 → ' + w1 + ')');
+  // Runde, Lücken, voller Tag
+  z = profil(); z.koerper.ab = tag(-65); z.leben.start = tag(-65); pruefe(A.runde(z).tag === 66 && A.runde(z).nr === 1 && A.runde(z).abschnitt === 5, 'Tag 66 von 66'); z.leben.start = tag(-66); pruefe(A.runde(z).tag === 1 && A.runde(z).nr === 2, 'danach beginnt Runde 2');
+  z.koerper.ab = tag(-3); z.leben.routinen = ['dusche', 'aufstehen', 'handy'].map(k => A.neueRoutine(A.kat(k), { ab: tag(-3) })); A.fuelleLuecken(z, A.berechneSpielstand(z));
+  pruefe(Object.keys(z.tage).length === 3 && A.disziplin(z).wert === 0, 'Tage ohne App zählen als verpasst');
+  z.leben.erledigt[h] = { dusche: 'leben:1:dusche', aufstehen: 'leben:1:aufstehen', handy: 'leben:2:handy' }; A.merkeTag(z, A.berechneSpielstand(z)); pruefe(!z.leben.voll[h], 'ohne Essen kein voller Tag');
+  // Apple Health über den Kurzbefehl
+  const lies = x => A.leseHealth(x); pruefe(lies('Schritte: 8.432\nGewicht: 64,2 kg').schritte === 8432 && lies('Schritte: 8.432\nGewicht: 64,2 kg').kg === 64.2, 'Health: deutsche Zahlen');
+  pruefe(lies('Schritte: 8432,75').schritte === 8433 && lies('schritte: 12,345').schritte === 12345 && lies('Schritte: 1.234,5 Schritte').schritte === 1235 && lies('Gewicht: 64.25').kg === 64.3, 'Health: andere Schreibweisen');
+  pruefe(lies('hallo') === null && lies('') === null && lies('Gewicht: 5 kg') === null, 'Health: Unsinn wird abgelehnt');
+  const hz = profil(); hz.leben.routinen = [A.neueRoutine(A.kat('schritte'))]; hz.gewichte = [{ id: 'g', datum: tag(-2), kg: 64 }]; A.uebernimmHealth(hz, lies('Schritte: 6100\nGewicht: 64,6 kg')); A.uebernimmHealth(hz, lies('Schritte: 6100\nGewicht: 64,6 kg')); A.vermerkeMengen(hz, h);
+  pruefe(hz.leben.health[h].schritte === 6100 && hz.gewichte.length === 2 && A.routineOk(hz, hz.leben.routinen[0], h), 'Health: Werte des Tages, doppelt einfügen zählt nicht doppelt');
+  // Backup dazuladen
+  const alt = profil(); alt.wochen.push(A.generiereWoche(alt, { start: tag(-7), seed: 5 })); alt.gewichte = [{ id: 'a', datum: tag(-9), kg: 62 }, { id: 'b', datum: h, kg: 63 }]; alt.training.reps.push({ id: 'r1', datum: h, uebung: 'liegestuetze', wdh: 20 }); alt.log[h] = { extras: [{ id: 'x1', kcal: 250, protein: 4, text: 'a' }] };
+  const neu = profil(); neu.profil = null; neu.gewichte = [{ id: 'g2', datum: h, kg: 64 }]; neu.training.reps.push({ id: 'r2', datum: h, uebung: 'liegestuetze', wdh: 10 }); neu.leben.routinen = [A.neueRoutine(A.kat('lesen'))]; neu.log[h] = { extras: [{ id: 'x2', kcal: 400, protein: 4, text: 'b' }] };
+  const zus = A.verschmelze(alt, neu);
+  pruefe(zus.wochen.length === 1 && zus.training.reps.length === 2 && zus.leben.routinen.length === 1 && zus.log[h].extras.length === 2 && zus.profil && zus.profil.groesse === alt.profil.groesse, 'Backup dazuladen: alles aus beiden Ständen ist da');
+  pruefe(zus.gewichte.length === 2 && zus.gewichte.find(g => g.datum === h).kg === 64, 'gleicher Tag: Gewicht aus dem Backup gewinnt');
+  pruefe(JSON.stringify(A.verschmelze(zus, neu)) === JSON.stringify(A.verschmelze(A.verschmelze(zus, neu), neu)), 'doppelt laden ändert nichts');
+  pruefe(A.quote(z, tag(-3), h).aktiv === 1 && A.gewohnheitsQuoten(z, tag(-3)).find(g => g.id === 'dusche').q === .25, 'Quote je Gewohnheit stimmt');
+}
 console.log(`\n${fehler ? '❌' : '✅'} ${ok} Prüfungen ok, ${fehler} fehlgeschlagen.`);
 process.exit(fehler ? 1 : 0);

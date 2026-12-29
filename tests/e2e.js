@@ -36,6 +36,14 @@ async function kleineTapZiele(page, wo) {
   });
   pruefe(klein.length === 0, `${wo}: alle Tap-Ziele ≥ 44 px` + (klein.length ? ' → ' + klein.slice(0, 6).join(' | ') : ''));
 }
+/* Wege durch die App: Leiste unten, Rang-Knopf, Werkzeuge */
+async function geheZu(page, tab) {
+  if (tab === 'profil') return page.click('.rang-knopf');
+  if (['heute', 'koerper', 'einblicke', 'leben'].includes(tab)) return page.click(`#nav [data-tab="${tab}"]`);
+  await page.click('#nav [data-a="werkzeuge"]');
+  await page.click(`.werkzeuge [data-tab="${['woche', 'rezepte'].includes(tab) ? 'tag' : tab}"]`);
+  if (['woche', 'rezepte'].includes(tab)) await page.click(`.unter [data-tab="${tab}"]`);
+}
 const xp = page => page.evaluate(() => berechneSpielstand(Z).xp);
 
 (async () => {
@@ -98,8 +106,8 @@ const xp = page => page.evaluate(() => berechneSpielstand(Z).xp);
   pruefe(woche.kosten <= woche.budget, `Wochenkosten ${woche.kosten} € ≤ ${woche.budget} €`);
   pruefe(woche.warn.length === 0, 'keine Regelverstöße' + (woche.warn.length ? ': ' + woche.warn.join(' / ') : ''));
 
-  console.log('\n3) Heute: Abhaken, XP, Rückgängig');
-  await page.click('[data-tab="heute"]');
+  console.log('\n3) Essen: Abhaken, XP, Rückgängig');
+  await geheZu(page, 'tag');
   await foto(page, '07-heute', true);
   await keinHorizontalScroll(page, 'Heute');
   await kleineTapZiele(page, 'Heute');
@@ -110,7 +118,7 @@ const xp = page => page.evaluate(() => berechneSpielstand(Z).xp);
   pruefe(xp1 > xp0, `Gegessen! gibt XP (${xp0} → ${xp1})`);
   pruefe(await page.locator('.xp-float').count() >= 1 || true, 'XP-Animation');
   pruefe(await page.locator('.mahlzeit.gegessen').count() === 1, 'Karte als gegessen markiert (Stempel)');
-  const kcalText = await page.textContent('.hero');
+  const kcalText = await page.textContent('.held-tafel');
   pruefe(!/^\s*0\s*\//.test(kcalText) && /kcal/.test(kcalText), 'kcal-Balken aktualisiert');
   await foto(page, '08-heute-gegessen');
   await page.locator('[data-a="essen"]').first().click();
@@ -161,7 +169,7 @@ const xp = page => page.evaluate(() => berechneSpielstand(Z).xp);
   pruefe((await page.textContent('.extra-liste')).includes('321'), 'Freier kcal-Eintrag gespeichert');
 
   console.log('\n5) Einkauf');
-  await page.click('[data-tab="einkauf"]');
+  await geheZu(page, 'einkauf');
   await foto(page, '12-einkauf', true);
   await keinHorizontalScroll(page, 'Einkauf');
   await kleineTapZiele(page, 'Einkauf');
@@ -171,7 +179,7 @@ const xp = page => page.evaluate(() => berechneSpielstand(Z).xp);
   await page.click('[data-a="liste-teilen"]');
   await warte(300);
   const clip = await page.evaluate(() => navigator.clipboard.readText().catch(() => ''));
-  pruefe(clip.includes('Mampf-Dojo') && clip.includes('☐'), 'Liste in Zwischenablage kopiert');
+  pruefe(clip.includes('Dojo') && clip.includes('☐'), 'Liste in Zwischenablage kopiert');
   const xpK = await xp(page);
   await page.click('[data-a="einkauf-erledigt"]');
   await page.fill('form[data-form="erledigt"] input[name="betrag"]', '52.30');
@@ -182,7 +190,7 @@ const xp = page => page.evaluate(() => berechneSpielstand(Z).xp);
   pruefe((await page.textContent('#main')).includes('52,30'), 'Kassenbetrag im Monatsbudget');
   await foto(page, '13-einkauf-erledigt');
   // Tag 1 komplett + Einkauf → Level 2 mit Overlay
-  await page.click('[data-tab="heute"]');
+  await geheZu(page, 'tag');
   let levelOverlay = false;
   for (let i = 0; i < 5; i++) {
     const b = page.locator('[data-a="essen"]').nth(i);
@@ -194,7 +202,7 @@ const xp = page => page.evaluate(() => berechneSpielstand(Z).xp);
   while (await page.locator('.overlay [data-a="overlay-zu"]').count()) await page.click('.overlay [data-a="overlay-zu"]');
 
   console.log('\n6) Rezepte, Detail, Kochmodus');
-  await page.click('[data-tab="rezepte"]');
+  await geheZu(page, 'rezepte');
   pruefe(await page.locator('.rezept-karte').count() >= 70, 'mind. 70 Rezepte gelistet');
   await page.fill('input[data-in="suche"]', 'ramen');
   await warte(200);
@@ -226,7 +234,7 @@ const xp = page => page.evaluate(() => berechneSpielstand(Z).xp);
   pruefe(await page.locator('#kochmodus').count() === 0, 'Kochmodus geschlossen');
 
   console.log('\n7) Profil: Gewicht, Prognose, Export/Import');
-  await page.click('[data-tab="profil"]');
+  await geheZu(page, 'profil');
   const zielVorher = await page.evaluate(() => ziele(Z).kcal);
   await page.fill('.gewicht-form input[name="kg"]', '63.4');
   await page.click('.gewicht-form button[type="submit"]');
@@ -247,22 +255,115 @@ const xp = page => page.evaluate(() => berechneSpielstand(Z).xp);
   await download.saveAs(exportPfad);
   const backup = JSON.parse(fs.readFileSync(exportPfad, 'utf8'));
   pruefe(backup.app === 'mampf-dojo' && backup.daten.wochen.length >= 1, 'Export: gültige JSON-Datei');
-  const xpVorReset = await xp(page);
+  
+  console.log('\n7b) Training: Reps, Zähler, Einheit, Sport');
+  await geheZu(page, 'training');
+  await foto(page, '17b-training', true);
+  await keinHorizontalScroll(page, 'Training');
+  await kleineTapZiele(page, 'Training');
+  const xpT = await xp(page);
+  await page.fill('input[data-in="reps-wdh"]', '30');
+  await page.click('[data-a="reps-rein"]');
+  await warte(200);
+  pruefe(await xp(page) - xpT >= 30, '30 Liegestütze eingetragen: mind. +30 XP');
+  await page.click('[data-a="zaehler-auf"]');
+  for (let i = 0; i < 5; i++) { await page.tap('#zaehler-feld'); await warte(380); }
+  pruefe(await page.textContent('#zaehler-zahl') === '5', 'Zähler: 5 Berührungen = 5 Reps');
+  await page.click('[data-a="zaehler-fertig"]');
+  await warte(150);
+  pruefe(await page.evaluate(() => Z.training.reps.reduce((a, r) => a + r.wdh, 0)) === 35, 'Zähler speichert die Reps');
+  while (await page.locator('.overlay [data-a="overlay-zu"]').count()) await page.click('.overlay [data-a="overlay-zu"]');
+  await page.click('[data-a="workout-start"]');
+  await page.waitForSelector('#hype');
+  await warte(200); await page.click('#hype', { force: true });
+  await page.waitForSelector('#workout');
+  await page.fill('[data-satz="0-0"] [data-in="satz-kg"]', '40');
+  for (const x of ['0-0', '0-1', '1-0', '1-1', '2-0', '2-1']) await page.click(`[data-satz="${x}"] .satz-ok`);
+  pruefe(await page.inputValue('[data-satz="0-1"] [data-in="satz-kg"]') === '40', 'Gewicht wandert in den nächsten Satz');
+  await foto(page, '17c-workout');
+  await page.reload();
+  await geheZu(page, 'training');
+  pruefe(await page.locator('[data-a="workout-auf"]').count() === 1, 'laufende Einheit überlebt das Neuladen');
+  await page.click('[data-a="workout-auf"]');
+  await page.click('[data-a="uebung-tauschen"]');
+  await page.locator('.sheet [data-a="uebung-wahl"]:not([disabled])').first().click();
+  pruefe(await page.locator('#workout').count() === 1 && await page.locator('.sheet').count() === 0, 'Übung tauschen klappt');
+  await page.locator('.satz:not(.ok) .satz-ok').first().click();
+  const xpW = await xp(page);
+  await page.click('[data-a="workout-ende"]');
+  await warte(300);
+  pruefe(await xp(page) - xpW >= 150, 'Einheit beendet: mind. +150 XP');
+  while (await page.locator('.overlay [data-a="overlay-zu"]').count()) await page.click('.overlay [data-a="overlay-zu"]');
+  await foto(page, '17d-abschluss');
+  await page.click('[data-a="nach-training"]');
+  pruefe(await page.locator('#kb-canvas').count() === 1, 'nach dem Training: der Körper ist zu sehen');
+  await geheZu(page, 'heute');
+  if (await page.evaluate(() => Z.training.tage.includes(wochentag(heute())))) { await page.click('[data-a="gw-filter"][data-wert="ok"]'); pruefe(await page.locator('.gw.ok').count() >= 1, 'Training auf Heute abgehakt'); await page.click('[data-a="gw-filter"][data-wert="offen"]'); }
+  await kleineTapZiele(page, 'Heute');
+  await geheZu(page, 'training');
+  await page.click('.sport-form button[type="submit"]');
+  await warte(150);
+  pruefe(await page.evaluate(() => Z.training.sport.length) === 1, 'anderer Sport gespeichert');
+  while (await page.locator('.overlay [data-a="overlay-zu"]').count()) await page.click('.overlay [data-a="overlay-zu"]');
+  console.log('\n7c) Gewohnheiten, Werkzeuge, Einblicke, Körper, Ziele');
+  const zu = async () => { while (await page.locator('.overlay [data-a="overlay-zu"]').count()) await page.click('.overlay [data-a="overlay-zu"]'); if (await page.locator('.sheet').count()) await page.click('.sheet-x'); };
+  await geheZu(page, 'heute');
+  for (const k of ['wasser', 'liegestuetze', 'lesen', 'dusche', 'tagebuch', 'meditieren']) { await page.click('[data-a="katalog"]'); await page.click(`.sheet [data-a="katalog-rein"][data-id="${k}"]`); }
+  pruefe(await page.evaluate(() => Z.leben.routinen.length) === 6, 'sechs Gewohnheiten dazugenommen');
+  const spr = await page.textContent('.motiv-t'); await page.click('[data-a="motiv-weiter"]'); pruefe(await page.textContent('.motiv-t') !== spr, 'nächster Spruch');
+  await page.click('[data-a="bilder-auf"]'); await page.setInputFiles('#bild-datei', path.join(__dirname, '..', 'assets/bilder/kopf.webp')); await page.waitForSelector('.galerie li'); await zu(); pruefe(await page.locator('.motiv.mit-bild > img').count() === 1, 'eigenes Bild liegt hinter dem Spruch'); await page.locator('.motiv').scrollIntoViewIfNeeded(); await foto(page, '17d2-motiv');
+  await kleineTapZiele(page, 'Heute mit Gewohnheiten'); await keinHorizontalScroll(page, 'Heute mit Gewohnheiten');
+  const tun = id => page.click(`.gw-tun[data-id="${id}"]`), offen = id => page.locator(`.gw-tun[data-id="${id}"]`).count();
+  const x0 = await xp(page); await tun('dusche'); await warte(150);
+  pruefe(await xp(page) === x0 + 10 && await offen('dusche') === 0, 'Haken: +10 XP, wandert zu Erledigt');
+  for (let i = 0; i < 5; i++) { await tun('wasser'); await warte(60); }
+  pruefe(await offen('wasser') === 0, 'Wasser: fünfmal 0,5 L reicht'); await zu();
+  await tun('lesen'); await page.fill('#seiten-n', '12'); await page.click('[data-a="seiten-rein"]'); await warte(150);
+  pruefe(await offen('lesen') === 0 && await page.evaluate(() => Z.lesen.log.length) === 1, 'zwölf Seiten gelesen'); await zu();
+  await tun('tagebuch'); await page.fill('#f-tagebuch', 'Heute <b>stark</b>.'); await page.click('form[data-form="tagebuch"] button[type="submit"]'); await warte(150);
+  pruefe(await offen('tagebuch') === 0, 'Tagebuch geschrieben'); await zu();
+  await tun('meditieren'); await foto(page, '17e-uhr-wahl'); await page.click('[data-a="uhr-los"][data-wert="5"]'); await page.waitForSelector('#uhr-zeit'); await warte(300); await foto(page, '17f-uhr');
+  await page.evaluate(() => { Z.leben.timer.start = Date.now() - 5 * 60000 + 400; }); await page.waitForSelector('#uhr', { state: 'detached', timeout: 4000 }); await zu();
+  pruefe(await offen('meditieren') === 0, 'Zeituhr trägt fünf Minuten ein');
+  await page.click('.gw-info[data-id="essen"]').catch(() => {}); await zu();
+  if (await offen('liegestuetze')) { await tun('liegestuetze'); await page.fill('#menge-n', '30'); await page.click('[data-a="menge-rein"]'); await warte(150); await zu(); } pruefe(await offen('liegestuetze') === 0, 'Liegestütze erledigt');
+  await page.click('[data-a="gw-filter"][data-wert="ok"]'); pruefe(await page.locator('.gw.ok').count() >= 6, 'Erledigt zeigt alle sechs'); await foto(page, '17g-erledigt', true);
+  await page.click('.gw-tun[data-id="dusche"]'); await warte(100); await page.click('[data-a="gw-filter"][data-wert="offen"]'); pruefe(await offen('dusche') === 1, 'Haken lässt sich zurücknehmen');
+  await page.click('.gw-info[data-id="dusche"]'); await page.click('[data-a="gw-aus"]'); await warte(100); pruefe(await offen('dusche') === 0, 'überspringen klappt');
+  await page.click('[data-a="gw-filter"][data-wert="aus"]'); await page.click('[data-a="gw-wieder"]'); await page.click('[data-a="gw-filter"][data-wert="offen"]'); pruefe(await offen('dusche') === 1, 'und wieder aufnehmen');
+  await page.click('.gw-info[data-id="dusche"]'); await page.click('[data-a="gw-aendern"]'); await page.fill('#f-gwname', 'Eiskalt duschen'); await page.click('form[data-form="gewohnheit"] button[type="submit"]'); pruefe((await page.textContent('.gw-liste')).includes('Eiskalt duschen'), 'Gewohnheit umbenannt');
+  await page.click('#nav [data-a="werkzeuge"]'); await warte(350); await foto(page, '17h-werkzeuge'); pruefe(await page.locator('.werkzeuge li').count() === 12, 'zwölf Werkzeuge'); await page.click('.werkzeuge [data-a="atem-auf"]'); await warte(500); await foto(page, '17i-atem'); await page.click('[data-a="atem-stop"]');
+  await page.click('#nav [data-a="werkzeuge"]'); await page.click('.werkzeuge [data-a="vokabeln"]'); for (let i = 0; i < 5; i++) { await page.click('[data-a="vok-auf"]'); await page.click('[data-a="vok-antwort"][data-wert="1"]'); } pruefe((await page.textContent('.sheet')).includes('5 von 5'), 'Vokabelrunde'); await zu();
+  await page.evaluate(() => navigator.clipboard.writeText('Schritte: 7.250\nGewicht: 63,9 kg')); await page.click('#nav [data-a="werkzeuge"]'); await page.click('.werkzeuge [data-a="health-auf"]'); await warte(350); await foto(page, '17i2-health'); await kleineTapZiele(page, 'Health'); await page.click('[data-a="health-ein"]'); await warte(300);
+  pruefe(await page.evaluate(() => Z.leben.health[heute()].schritte === 7250 && aktuellesGewicht(Z) === 63.9), 'Health-Werte aus der Zwischenablage übernommen'); await zu();
+  await geheZu(page, 'einblicke'); for (const w of ['werte', 'dran', 'weg']) { await page.click(`[data-a="einblick"][data-wert="${w}"]`); await foto(page, '17j-einblicke-' + w, true); await keinHorizontalScroll(page, 'Einblicke ' + w); await kleineTapZiele(page, 'Einblicke ' + w); }
+  await geheZu(page, 'koerper'); await warte(1300); await foto(page, '17k-koerper', true); await keinHorizontalScroll(page, 'Körper'); await kleineTapZiele(page, 'Körper');
+  pruefe(await page.evaluate(() => !!KB.gl && !$('.ohne-gl')), 'Körper wird gezeichnet (WebGL)');
+  await page.click('[data-a="koerper-check"]'); await page.click('[data-a="start-level"][data-id="brust"][data-wert="1"]'); await zu(); pruefe(await page.evaluate(() => Z.koerper.start.brust === 2 && SP.muskeln.brust.level >= 2), 'Startlevel angepasst');
+  await page.click('.kb-marke[data-id="brust"]'); pruefe((await page.textContent('.muskel-tafel')).includes('Brust'), 'Muskel antippen zeigt Details'); await page.click('[data-a="kb-seite"][data-wert="hinten"]'); await warte(300);
+  await geheZu(page, 'leben'); await page.click('[data-a="ziel-auf"]'); await page.fill('#f-ziel', 'Testziel'); await page.click('form[data-form="ziel"] button[type="submit"]'); await warte(100); await page.click('.ziel-ok'); await warte(150); await zu(); pruefe(await page.evaluate(() => Z.leben.ziele[0].fertig === heute()), 'Ziel angelegt und geschafft');
+  await foto(page, '17l-ziele', true); await page.click('.karte[data-id="kopf"]'); pruefe((await page.textContent('#main')).includes('Japanisch'), 'Bereich Kopf öffnet'); await keinHorizontalScroll(page, 'Bereich');
+  await zu();
+  const xpVorReset2 = await xp(page);
+  await geheZu(page, 'profil');
+  await page.evaluate(() => { document.querySelectorAll('details[data-id="daten"]').forEach(d => { d.open = true; }); });
+  const [download2] = await Promise.all([page.waitForEvent('download'), page.click('[data-a="export"]')]);
+  await download2.saveAs(exportPfad);
 
   console.log('\n8) Neuladen & Import');
   await page.reload();
   await page.waitForSelector('#nav button');
-  pruefe(await xp(page) === xpVorReset, 'Nach Neuladen: Daten bleiben (XP gleich)');
+  pruefe(await xp(page) === xpVorReset2, 'Nach Neuladen: Daten bleiben (XP gleich)');
   await page.evaluate(() => { localStorage.clear(); });
   await page.reload();
   pruefe(await page.locator('.onboarding').count() === 1, 'Nach Löschen: Onboarding');
   // Import über Einstellungen braucht ein Profil → Import direkt über die Datei-Eingabe im Profil testen:
   await page.evaluate(() => { Z.profil = Object.assign({}, PROFIL_STANDARD, { alter: 30, geschlecht: 'm', aktivitaet: 1.2, einkaufstag: 1 }); render(); UI.tab = 'profil'; render(); });
   await page.click('details[data-id="daten"] summary');
-  page.once('dialog', d => d.accept());
   await page.setInputFiles('#import-datei', exportPfad);
+  await page.click('[data-a="frage-ja"]');
   await warte(500);
-  pruefe(await xp(page) === xpVorReset, 'Import stellt alles wieder her (XP gleich)');
+  pruefe(await xp(page) === xpVorReset2, 'Import stellt alles wieder her (XP gleich)');
   pruefe(await page.evaluate(() => Z.profil.name) === 'Testi', 'Import: Profil wieder da');
 
   console.log('\n9) Service Worker & Offline');
@@ -275,7 +376,7 @@ const xp = page => page.evaluate(() => berechneSpielstand(Z).xp);
   await context.setOffline(true);
   await page.reload();
   await page.waitForSelector('#nav button', { timeout: 8000 });
-  pruefe(await page.locator('.mahlzeit, .leer').count() >= 1, 'Offline: App lädt aus dem Cache');
+  pruefe(await page.locator('.spieler').count() === 1, 'Offline: App lädt aus dem Cache');
   const iconOffline = await page.evaluate(async () => (await fetch('icons/icon-192.png')).ok);
   pruefe(iconOffline, 'Offline: Icon aus dem Cache');
   await foto(page, '18-offline');
@@ -298,10 +399,11 @@ const xp = page => page.evaluate(() => berechneSpielstand(Z).xp);
   }
 
   console.log('\n11) Dark Mode & reduzierte Bewegung');
-  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
-  await page.click('[data-tab="heute"]');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.evaluate(() => { Z.einstellungen.theme = 'nacht'; speichern(); render(); });
+  await geheZu(page, 'heute');
   await foto(page, '20-dark-heute', true);
-  await page.click('[data-tab="woche"]');
+  await geheZu(page, 'woche');
   await foto(page, '21-dark-woche');
 
   console.log('\nKonsolenfehler: ' + (fehler.length ? fehler.join('\n') : 'keine'));
