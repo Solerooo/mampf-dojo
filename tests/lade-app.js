@@ -10,7 +10,7 @@ function ladeApp(optionen = {}) {
   const teile = optionen.teile || ['daten', 'logik'];
   const re = /<script data-teil="([a-z]+)">([\s\S]*?)<\/script>/g;
   const kontext = vm.createContext({ console, Math, Date, JSON, Object, Array, Number, String, Set, Map,
-    Int8Array, Int16Array, Uint8Array, Float64Array, Infinity, NaN, isNaN, parseFloat, parseInt, Error });
+    Int8Array, Int16Array, Uint8Array, Float32Array, Float64Array, btoa, atob, Infinity, NaN, isNaN, parseFloat, parseInt, Error });
   kontext.globalThis = kontext;
   let m;
   while ((m = re.exec(html))) {

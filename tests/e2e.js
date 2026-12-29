@@ -346,7 +346,7 @@ const xp = page => page.evaluate(() => berechneSpielstand(Z).xp);
   await page.click('.gw-info[data-id="dusche"]'); await page.click('[data-a="gw-aus"]'); await warte(100); pruefe(await offen('dusche') === 0, 'überspringen klappt');
   await page.click('[data-a="gw-filter"][data-wert="aus"]'); await page.click('[data-a="gw-wieder"]'); await page.click('[data-a="gw-filter"][data-wert="offen"]'); pruefe(await offen('dusche') === 1, 'und wieder aufnehmen');
   await page.click('.gw-info[data-id="dusche"]'); await page.click('[data-a="gw-aendern"]'); await page.fill('#f-gwname', 'Eiskalt duschen'); await page.click('form[data-form="gewohnheit"] button[type="submit"]'); pruefe((await page.textContent('.gw-liste')).includes('Eiskalt duschen'), 'Gewohnheit umbenannt');
-  await page.click('#nav [data-a="mehr"]'); await warte(350); await foto(page, '17h-mehr'); pruefe(await page.locator('.mehr li').count() === 16 && await page.locator('.mehr small').count() === 16, 'Mehr: 16 Einträge, jeder mit Erklärung'); await lesbar(page, 'Mehr'); await kleineTapZiele(page, 'Mehr'); await page.click('.mehr [data-a="atem-auf"]'); await warte(500); await foto(page, '17i-atem'); await page.click('[data-a="atem-stop"]');
+  await page.click('#nav [data-a="mehr"]'); await warte(350); await foto(page, '17h-mehr'); pruefe(await page.locator('.mehr li').count() === 17 && await page.locator('.mehr small').count() === 17, 'Mehr: 17 Einträge, jeder mit Erklärung'); await lesbar(page, 'Mehr'); await kleineTapZiele(page, 'Mehr'); await page.click('.mehr [data-a="atem-auf"]'); await warte(500); await foto(page, '17i-atem'); await page.click('[data-a="atem-stop"]');
   await page.click('#nav [data-a="mehr"]'); await page.click('.mehr [data-a="jp-auf"]'); await page.click('.sheet [data-a="vokabeln"]'); for (let i = 0; i < 5; i++) { await page.click('[data-a="vok-auf"]'); await page.click('[data-a="vok-antwort"][data-wert="1"]'); } pruefe((await page.textContent('.sheet')).includes('5 von 5'), 'Vokabelrunde'); await zu();
   await page.evaluate(() => navigator.clipboard.writeText('Schritte: 7.250\nGewicht: 63,9 kg')); await page.click('#nav [data-a="mehr"]'); await page.click('.mehr [data-a="health-auf"]'); await warte(350); await foto(page, '17i2-health'); await kleineTapZiele(page, 'Health'); await page.click('[data-a="health-ein"]'); await warte(300);
   pruefe(await page.evaluate(() => Z.leben.health[heute()].schritte === 7250 && aktuellesGewicht(Z) === 63.9), 'Health-Werte aus der Zwischenablage übernommen'); await zu();
@@ -433,7 +433,7 @@ const xp = page => page.evaluate(() => berechneSpielstand(Z).xp);
   await page.reload();
   await page.waitForSelector('#nav button', { timeout: 8000 });
   pruefe(await page.locator('.spieler').count() === 1, 'Offline: App lädt aus dem Cache');
-  const iconOffline = await page.evaluate(async () => (await fetch('icons/icon-192.png')).ok);
+  const iconOffline = await page.evaluate(async () => (await fetch('icons/dojo-192.png')).ok);
   pruefe(iconOffline, 'Offline: Icon aus dem Cache');
   await foto(page, '18-offline');
   await context.setOffline(false);
@@ -469,6 +469,27 @@ const xp = page => page.evaluate(() => berechneSpielstand(Z).xp);
     await p2.goto(BASIS); await p2.waitForSelector('[data-a="ob-weiter"]'); await foto(p2, '22-erster-start'); await lesbar(p2, 'Erster Start'); await p2.setInputFiles('#import-datei', { name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(soll.datei) });
     await p2.waitForSelector('#nav [data-tab="heute"]'); const ist = await p2.evaluate(() => ({ xp: SP.xp, r: Z.leben.routinen.length, w: Z.wochen.length }));
     pruefe(ist.xp === soll.xp && ist.r === soll.r && ist.w === soll.w, `Backup ohne Fragen übernommen (${ist.xp} XP, ${ist.r} Gewohnheiten)`); await p2.reload(); await p2.waitForSelector('#nav [data-tab="heute"]'); pruefe(await p2.evaluate(() => SP.xp) === soll.xp, 'bleibt nach Neustart erhalten'); await k2.close();
+  }
+
+  console.log('\n13) Essen scannen');
+  {
+    const k3 = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme: 'dark', locale: 'de-DE', timezoneId: 'Europe/Berlin', serviceWorkers: 'block' }), p3 = await k3.newPage(); p3.on('pageerror', e => fehler.push('Scan: ' + e.message)); await k3.grantPermissions(['clipboard-read', 'clipboard-write']);
+    const bild = n => path.join(__dirname, 'fotos', n + '.jpg'), fertig = n => p3.waitForFunction(n => UI.mahl && !UI.mahl.laden && UI.mahl.fotos.length === n && UI.sheet === 'essen', n, { timeout: 120000 }), namen = () => p3.evaluate(() => UI.mahl.liste.map(x => x.name).join());
+    const start = () => p3.evaluate(() => { const z = leererZustand(); z.profil = Object.assign({}, PROFIL_STANDARD, { name: 'Scan', alter: 23, geschlecht: 'm', aktivitaet: 1.55, einkaufstag: 1 }); z.einstellungen.start = 'aus'; z.leben.start = heute(); Z = z; speichern(); render(); });
+    await p3.goto(BASIS); await start(); await p3.reload(); await p3.waitForSelector('#nav button'); await geheZu(p3, 'tag');
+    await p3.setInputFiles('#es-foto', [bild('sushi'), bild('gurkensalat')]); await fertig(2); pruefe(await namen() === 'Sushi gemischt,Gurkensalat', 'Zwei Fotos: Sushi und Gurkensalat erkannt (' + await namen() + ')');
+    await warte(300); await foto(p3, '23-scan'); await lesbar(p3, 'Scan'); await kleineTapZiele(p3, 'Scan'); await keinHorizontalScroll(p3, 'Scan');
+    await p3.click('[data-a="es-pm"][data-i="0"][data-wert="1"]'); await p3.fill('[data-es="1"]', '1,5'); await p3.locator('[data-es="1"]').blur(); await p3.click('[data-a="es-fertig"]');
+    const x = await p3.evaluate(() => Z.log[heute()].extras.map(e => e.text + '|' + e.kcal).join()); pruefe(x === 'Sushi gemischt, 11 Stück|495,Gurkensalat, 1,5 Schalen|90', 'Mengen angepasst und eingetragen (' + x + ')'); pruefe(await p3.evaluate(() => SP.tu[heute()].kcal) === 585, 'Kalorien zählen für heute');
+    await p3.setInputFiles('#es-foto', bild('fruehstueck')); await fertig(1); const f3 = await namen(); pruefe(['Cappuccino', 'Croissant', 'Obstsalat'].every(n => f3.includes(n)), 'Drei Dinge auf einem Foto (' + f3 + ')'); await p3.click('.sheet-x');
+    await p3.setInputFiles('#es-foto', bild('unklar')); await fertig(1); while (await p3.evaluate(() => UI.mahl.liste.length)) { await p3.click('.es-name >> nth=0'); await p3.click('[data-a="es-weg"]'); }
+    await p3.fill('#es-suche', 'Omas Auflauf'); await p3.click('[data-a="es-neu"]'); await warte(350); await lesbar(p3, 'Eigenes Essen'); await kleineTapZiele(p3, 'Eigenes Essen'); await foto(p3, '24-eigenes'); await p3.fill('.es-neu [name=kcal]', '620'); await p3.fill('.es-neu [name=p]', '31'); await p3.click('.es-neu [type=submit]'); await p3.click('[data-a="es-fertig"]');
+    pruefe(await p3.evaluate(() => Z.leben.essen.eigene.length === 1 && Z.leben.essen.gelernt.length === 1), 'Eigenes Essen angelegt, Foto gemerkt'); await p3.setInputFiles('#es-foto', bild('unklar')); await fertig(1); pruefe(await namen() === 'Omas Auflauf', 'Beim nächsten Mal erkennt der Scanner es wieder (' + await namen() + ')'); await p3.click('.sheet-x');
+    // Umzug auf ein neues Icon: alles über die Zwischenablage, samt eigenem Bild und Foto
+    await p3.evaluate(async () => { const b = await alsUrl(await bildKlein(await (await fetch('tests/fotos/sushi.jpg')).blob(), 60, .5)); BILDER.lokal.bild1 = b; Z.leben.bilder = ['bild1']; await fotoTun('readwrite', s => s.put({ id: 'f1', datum: heute(), ansicht: 'vorn', kg: 64, daten: new Uint8Array([255, 216, 255, 217]).buffer })); speichern(); UI.umzugTest = true; render(); }); await geheZu(p3, 'heute');
+    await p3.click('[data-a="umzug-auf"]'); await p3.waitForSelector('[data-a="umzug-kopie"]:not([disabled])'); await warte(3500); await lesbar(p3, 'Umzug'); await foto(p3, '25-umzug'); await p3.click('[data-a="umzug-kopie"]'); await warte(300); const xp3 = await p3.evaluate(() => SP.xp);
+    await p3.evaluate(() => { localStorage.clear(); indexedDB.deleteDatabase('dojoFotos'); }); await p3.goto('about:blank'); await p3.goto(BASIS); await p3.click('[data-a="stand-ein"]'); await p3.waitForSelector('#nav [data-tab="heute"]'); await warte(300);
+    const neu = await p3.evaluate(async () => ({ xp: SP.xp, e: Z.leben.essen.eigene.length, b: Z.leben.bilder.map(bildSrc).filter(Boolean).length, f: (await fotoTun('readonly', s => s.getAll())).length })); pruefe(neu.xp === xp3 && neu.e === 1 && neu.b === 1 && neu.f === 1, `Neues Icon: Stand, Bild und Foto sind mitgekommen (${JSON.stringify(neu)}, vorher ${xp3} XP)`);
   }
 
   console.log('\nKonsolenfehler: ' + (fehler.length ? fehler.join('\n') : 'keine'));

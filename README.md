@@ -1,12 +1,14 @@
 # Dojo
 
-Dein Leben als Training: Körper, Essen, Lesen, Ziele. Jeder Muskel hat ein Level. (Früher „Mampf-Dojo“.)
+Dein Leben als Training: Körper, Essen, Lesen, Ziele. Jeder Muskel hat ein Level.
 
 **App öffnen: https://solerooo.github.io/mampf-dojo/**
 
 ## Was die App kann
 - **Heute:** Tag X von 66, Spielerkarte mit Level, Rang und fünf Werten, Gewohnheiten, Spruch des Tages, Ziele
 - **Tagesstart und Tagesabschluss:** morgens Wort, Satz und das Wichtigste, abends zurückschauen und den Tag besiegeln
+- **Essen scannen:** Foto machen, die App erkennt das Gericht und schätzt Kalorien und Protein. Menge anpassen, eintragen. Dazu Suche und
+  eigene Lebensmittel. Die Erkennung läuft auf dem Handy (einmal 60 MB laden), Fotos verlassen es nicht
 - **Japanisch ab null:** 66 kleine Lektionen mit allen Hiragana, Katakana, 20 Kanji und einem Wort pro Tag, zum Anhören
 - **Drei Prüfungen pro Woche**, Kalorienlücke mit schnellen Vorschlägen, Zähler für Anrufe, Gespräche und Termine
 - **Fortschrittsfotos** mit Vorher-nachher-Regler (bleiben auf dem Gerät)
@@ -21,6 +23,10 @@ Alle Rezepte klappen mit Herd und Heißluftfritteuse. **Die App ersetzt keine ä
 ## Aufs Handy wie eine echte App
 - **iPhone (Safari):** Link öffnen → Teilen-Knopf → „Zum Home-Bildschirm“ → „Hinzufügen“.
 - **Android (Chrome):** Link öffnen → Menü ⋮ → „App installieren“.
+
+## Neues Icon oder neuer Name
+Das iPhone behält beides so, wie es beim Ablegen war. In der App: Maske oben rechts → Einstellungen → „Daten & Backup“ → **Neues Icon und neuer
+Name**. Dort Stand kopieren, die App in Safari neu ablegen und beim ersten Start „Stand einfügen“ tippen. Erst danach das alte Icon löschen.
 
 ## Backup
 Maske oben rechts → Einstellungen → „Daten & Backup“ → **Backup exportieren** und „In Dateien sichern“ wählen.

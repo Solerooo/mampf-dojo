@@ -1,0 +1,215 @@
+# Deutsch | Erkennung (englisch, mehrere mit ;) | kcal/100 g | Eiweiß/100 g | Einheit | g je Einheit | Einheiten je üblicher Portion | Suchwörter
+Sushi gemischt|a sushi platter;assorted sushi with nigiri and maki rolls|150|6.5|Stück|30|10|maki nigiri rolle japanisch
+Maki-Sushi|maki sushi rolls;small seaweed rice rolls|140|4.5|Stück|18|8|hosomaki rolle
+Nigiri-Sushi|nigiri sushi, slices of raw fish on rice|155|8|Stück|35|6|lachs thunfisch reis
+California Roll|california rolls;inside-out sushi rolls with sesame|165|5.5|Stück|32|8|uramaki inside out roll
+Sashimi|sashimi, slices of raw fish|150|21|Scheibe|15|8|roher fisch lachs thunfisch
+Onigiri|onigiri rice balls with seaweed|165|3.5|Stück|110|1|reisbällchen
+Gurkensalat|cucumber salad;sliced cucumber salad in a bowl|40|0.9|Schale|150|1|gurke salat essig dill
+Gurkensalat mit Sahne|creamy cucumber salad with dill|75|1.4|Schale|150|1|gurke schmand joghurt
+Asiatischer Gurkensalat|asian smashed cucumber salad with sesame and chili|65|1.6|Schale|150|1|gurke sesam sunomono
+Algensalat|seaweed salad, green wakame|95|2|Schale|100|1|wakame goma
+Edamame|edamame, green soybeans in pods|120|11|Schale|120|1|sojabohnen
+Miso-Suppe|miso soup with tofu|35|2.5|Schale|250|1|suppe japanisch
+Ramen|ramen noodle soup with egg|95|5.5|Schüssel|550|1|nudelsuppe japanisch
+Udon|udon noodles|125|4|Portion|350|1|nudeln japanisch
+Pho|pho, vietnamese noodle soup|60|4.5|Schüssel|600|1|suppe vietnamesisch
+Gyoza|gyoza, pan fried dumplings|200|8|Stück|25|6|dumplings teigtaschen
+Dim Sum|steamed dim sum dumplings in a bamboo basket|190|8|Stück|30|6|dumplings gedämpft
+Frühlingsrollen frittiert|fried spring rolls|240|5.5|Stück|60|2|frühlingsrolle
+Sommerrollen|fresh rice paper summer rolls|110|5|Stück|90|2|reispapier vietnamesisch
+Gebratene Nudeln|stir fried noodles, chow mein|165|6|Teller|350|1|asia mie chinesisch
+Pad Thai|pad thai noodles|165|7.5|Teller|350|1|nudeln thai
+Gebratener Reis|fried rice with egg and vegetables|165|5|Teller|300|1|reis asia nasi
+Curry mit Reis|curry with rice|130|6.5|Teller|450|1|thai indisch hähnchen
+Butter Chicken mit Reis|butter chicken with rice and naan|150|8.5|Teller|450|1|indisch curry
+Linsen-Dal|lentil dal|105|6|Schale|300|1|linsen indisch curry
+Bibimbap|bibimbap, korean rice bowl with egg|135|6.5|Schüssel|450|1|koreanisch reis
+Korean Fried Chicken|korean fried chicken|270|18|Portion|250|1|hähnchen frittiert
+Poke Bowl|poke bowl with rice, raw salmon and vegetables|130|8|Schüssel|450|1|bowl lachs reis
+Buddha Bowl|a buddha bowl with vegetables, chickpeas and grains|120|4.5|Schüssel|400|1|bowl gemüse
+Reis|a bowl of plain white rice|130|2.7|Portion|200|1|basmati jasmin
+Pizza Margherita|a margherita pizza|240|10|Pizza|380|1|käse tomate
+Pizza Salami|a pepperoni pizza|270|11.5|Pizza|420|1|salami peperoni
+Pizzastück|a slice of pizza|260|11|Stück|120|2|pizza slice
+Spaghetti Bolognese|spaghetti bolognese|135|7|Teller|400|1|nudeln pasta hackfleisch
+Spaghetti Carbonara|spaghetti carbonara|205|8.5|Teller|350|1|nudeln pasta speck
+Nudeln mit Tomatensoße|pasta with tomato sauce|120|4|Teller|400|1|pasta spaghetti
+Nudeln mit Pesto|pasta with green pesto|210|6|Teller|320|1|pasta basilikum
+Nudeln mit Sahnesoße|pasta in cream sauce|185|6|Teller|350|1|pasta alfredo
+Lasagne|lasagna|150|8.5|Stück|350|1|auflauf hackfleisch
+Gnocchi|gnocchi|155|4|Teller|350|1|kartoffel italienisch
+Ravioli|ravioli;tortellini|185|7.5|Teller|300|1|tortellini maultaschen
+Risotto|risotto|140|3.5|Teller|350|1|reis italienisch
+Mac and Cheese|macaroni and cheese|190|8|Teller|300|1|käse nudeln
+Käsespätzle|cheese spaetzle with fried onions|210|9|Teller|350|1|spätzle allgäu käse
+Schnitzel|schnitzel, breaded fried cutlet with lemon|230|18|Stück|180|1|wiener paniert
+Schnitzel mit Pommes|schnitzel with french fries|225|12|Teller|400|1|wiener pommes
+Schweinebraten mit Knödel|roast pork with dumplings and gravy|155|10.5|Teller|500|1|braten bayerisch knödel
+Knödel|potato dumplings|115|2.8|Stück|110|2|klöße semmelknödel
+Currywurst|currywurst with ketchup sauce|225|10|Portion|220|1|wurst imbiss
+Bratwurst|bratwurst, grilled sausage|285|13|Stück|110|1|wurst grill
+Weißwurst|bavarian white sausages with pretzel|265|11.5|Stück|70|2|wurst bayerisch
+Leberkäse|slice of bavarian meatloaf leberkaese in a bun|290|11.5|Scheibe|130|1|leberkas fleischkäse
+Wiener Würstchen|hot dog sausages, frankfurters|270|12|Stück|70|2|wurst
+Frikadelle|meatball patty;german meatballs|230|16|Stück|110|2|bulette fleischpflanzerl
+Köttbullar|swedish meatballs with gravy|200|12|Stück|16|10|hackbällchen
+Gulasch|goulash stew|120|11|Teller|350|1|eintopf rind
+Rouladen|beef roulade with gravy|140|16|Stück|180|1|rind
+Steak|grilled beef steak|210|27|Stück|220|1|rind rumpsteak
+Hähnchenbrust|grilled chicken breast|155|30|Stück|160|1|hühnchen pute filet
+Hähnchenschenkel|roasted chicken leg|210|23|Stück|180|1|hühnchen
+Halbes Hähnchen|half roast chicken|215|24|Stück|400|1|hendl brathähnchen
+Chicken Nuggets|chicken nuggets|260|15|Stück|17|9|mcdonalds hähnchen
+Chicken Wings|chicken wings|260|22|Stück|40|8|hähnchen flügel
+Putengeschnetzeltes|sliced turkey in cream sauce|130|14|Teller|300|1|pute hähnchen soße
+Hackfleischpfanne|ground beef skillet with vegetables|150|11|Teller|350|1|hack
+Chili con Carne|chili con carne|110|8|Teller|400|1|bohnen hack
+Lachsfilet|grilled salmon fillet|200|21|Stück|150|1|fisch
+Fischstäbchen|fish sticks|210|13|Stück|30|6|fisch paniert
+Fish and Chips|fish and chips|220|9.5|Teller|450|1|fisch pommes
+Garnelen|cooked shrimp|100|21|Portion|150|1|shrimps scampi
+Calamari|fried calamari rings|220|13|Portion|180|1|tintenfisch
+Thunfischsalat|tuna salad|130|11|Schale|250|1|thunfisch
+Burger|a cheeseburger;hamburger|255|13|Stück|230|1|hamburger cheeseburger
+Doppel-Burger|a double cheeseburger|265|15|Stück|330|1|big burger
+Veggie-Burger|a veggie burger|195|9|Stück|230|1|vegetarisch burger
+Hot Dog|a hot dog in a bun|260|10.5|Stück|150|1|würstchen
+Pommes|french fries|295|3.5|Portion|150|1|fritten
+Süßkartoffel-Pommes|sweet potato fries|240|2.5|Portion|150|1|süßkartoffel
+Döner|doner kebab sandwich|215|12|Stück|380|1|kebab imbiss türkisch
+Dürüm|durum doner wrap|215|11.5|Stück|400|1|wrap döner yufka
+Döner-Teller|doner kebab plate with rice and salad|170|11|Teller|500|1|döner reis pommes
+Lahmacun|lahmacun, turkish pizza|225|9.5|Stück|220|1|türkische pizza
+Falafel|falafel|300|12|Stück|20|6|kichererbsen
+Falafel-Sandwich|falafel sandwich in pita|220|7.5|Stück|320|1|falafel pita
+Hummus|hummus|240|7.5|Portion|80|1|kichererbsen dip
+Gyros-Teller|gyros plate with fries and tzatziki|205|13|Teller|500|1|griechisch
+Wrap mit Hähnchen|chicken wrap|205|12|Stück|250|1|tortilla
+Burrito|burrito|190|8.5|Stück|350|1|mexikanisch
+Tacos|tacos|210|11|Stück|90|3|mexikanisch
+Quesadilla|quesadilla|270|12.5|Portion|200|1|käse tortilla
+Nachos mit Käse|nachos with melted cheese|330|8|Portion|200|1|tortilla chips
+Enchiladas|enchiladas|165|8.5|Portion|350|1|mexikanisch
+Schakschuka|shakshuka, eggs in tomato sauce|95|5.5|Portion|350|1|eier tomate
+Kartoffelpüree|mashed potatoes|110|2.2|Portion|250|1|kartoffelbrei
+Bratkartoffeln|fried potatoes with onions|170|2.8|Portion|250|1|kartoffeln
+Salzkartoffeln|boiled potatoes|75|2|Portion|250|1|kartoffeln pellkartoffeln
+Ofenkartoffel|baked potato with sour cream|115|2.8|Stück|300|1|kartoffel quark
+Kartoffelgratin|potato gratin|150|4.5|Portion|250|1|auflauf
+Kartoffelsalat|potato salad|125|2.2|Portion|200|1|kartoffel
+Nudelsalat|pasta salad|190|5|Portion|200|1|salat
+Kartoffelpuffer|potato pancakes|225|3.5|Stück|60|3|reiberdatschi
+Tomatensuppe|tomato soup|50|1.3|Teller|350|1|suppe
+Kürbissuppe|pumpkin soup|60|1.2|Teller|350|1|suppe hokkaido
+Hühnersuppe|chicken noodle soup|50|4.5|Teller|350|1|suppe
+Linseneintopf|lentil stew|90|6|Teller|400|1|linsen eintopf suppe
+Gemüsesuppe|vegetable soup|40|1.6|Teller|350|1|suppe
+Gemischter Salat|a green mixed salad|45|1.8|Schale|250|1|salat beilage
+Caesar Salad mit Hähnchen|caesar salad with chicken|140|10.5|Schale|320|1|salat
+Griechischer Salat|greek salad with feta and olives|100|3.8|Schale|300|1|feta bauernsalat
+Tomate-Mozzarella|caprese salad, tomato and mozzarella|150|9|Portion|250|1|caprese
+Krautsalat|coleslaw|110|1.2|Portion|150|1|coleslaw kohl
+Avocadobrot|avocado toast|195|5|Scheibe|110|2|avocado toast
+Belegtes Brot mit Käse|open sandwich with cheese|280|12|Scheibe|80|2|käsebrot stulle
+Belegtes Brot mit Wurst|open sandwich with ham or salami|250|11.5|Scheibe|80|2|wurstbrot schinken salami
+Belegtes Brötchen|a filled bread roll with cheese, ham and lettuce|250|11|Stück|130|1|semmel sandwich
+Sandwich|a sandwich|240|11|Stück|200|1|toast
+Club Sandwich|a club sandwich with fries|240|11|Portion|350|1|sandwich
+Toast Hawaii|grilled cheese toast|290|12.5|Stück|100|2|käsetoast
+Brötchen|bread rolls|270|9|Stück|60|1|semmel
+Vollkornbrot|slices of dark whole grain bread|220|7|Scheibe|50|2|brot roggen
+Toastbrot|slices of white toast bread|265|8|Scheibe|28|2|toast
+Breze|a soft pretzel|290|9|Stück|85|1|brezel laugen
+Baguette|a baguette|270|9|Stück|125|1|weißbrot
+Croissant|a croissant|410|8|Stück|60|1|hörnchen
+Schokocroissant|a chocolate croissant|430|7.5|Stück|75|1|pain au chocolat
+Bagel mit Lachs|bagel with salmon and cream cheese|235|11.5|Stück|200|1|frischkäse
+Spiegeleier|fried eggs|195|13.5|Stück|50|2|ei
+Rührei|scrambled eggs|165|11.5|Portion|150|1|ei eier
+Gekochtes Ei|boiled eggs|145|12.8|Stück|58|2|ei eier
+Omelett|omelette|160|11.5|Stück|180|1|ei eier
+Englisches Frühstück|full english breakfast with eggs, bacon and beans|190|11|Teller|450|1|bacon bohnen
+Speck gebraten|crispy bacon strips|500|35|Scheibe|8|4|bacon
+Haferbrei|bowl of oatmeal porridge with fruit|115|4|Schale|300|1|porridge haferflocken
+Overnight Oats|overnight oats in a jar|140|5.5|Glas|300|1|haferflocken müsli
+Müsli mit Milch|muesli with milk|165|5.5|Schale|250|1|cerealien
+Cornflakes mit Milch|cornflakes with milk|125|4|Schale|250|1|cerealien
+Granola mit Joghurt|yogurt with granola and berries|145|5.5|Schale|250|1|müsli
+Skyr mit Beeren|a bowl of white yogurt with berries|75|8.5|Schale|250|1|quark joghurt
+Açaí-Bowl|acai bowl with fruit|130|2.2|Schüssel|350|1|smoothie bowl
+Pfannkuchen|crepes;thin pancakes|215|6.5|Stück|90|2|crêpe eierkuchen
+Pancakes|stack of american pancakes with syrup|255|6|Stück|60|3|pfannkuchen ahornsirup
+Waffeln|waffles|310|6.5|Stück|75|2|waffel
+Kaiserschmarrn|kaiserschmarrn, shredded pancake with powdered sugar|225|7|Portion|300|1|mehlspeise
+French Toast|french toast|235|8|Scheibe|70|2|arme ritter
+Apfelstrudel|apple strudel|220|3|Stück|180|1|kuchen vanillesoße
+Käsekuchen|cheesecake|300|7|Stück|130|1|kuchen
+Schokokuchen|chocolate cake|390|5.5|Stück|100|1|kuchen brownie
+Apfelkuchen|apple pie;apple cake|235|2.8|Stück|130|1|kuchen
+Sahnetorte|a slice of cream cake|310|4.5|Stück|130|1|torte kuchen
+Tiramisu|tiramisu|290|5.5|Portion|150|1|dessert
+Muffin|a muffin|375|5.5|Stück|85|1|kuchen
+Donut|a donut|420|5.5|Stück|60|1|berliner krapfen
+Krapfen|a berliner jelly doughnut|325|6.5|Stück|65|1|berliner pfannkuchen
+Brownie|brownies|430|5.5|Stück|60|1|schokolade
+Cookies|chocolate chip cookies|490|5.5|Stück|30|2|kekse
+Butterkekse|butter biscuits|460|7.5|Stück|6|6|kekse
+Eis Kugel|scoops of ice cream|205|3.5|Kugel|60|2|eiscreme gelato
+Eis am Stiel|an ice cream bar on a stick|300|4|Stück|85|1|magnum
+Mochi|mochi, japanese rice cakes|235|2.5|Stück|40|2|japanisch dessert
+Schokolade|a chocolate bar|540|7|Riegel|20|3|tafel milka
+Schokoriegel|a candy bar|485|6.5|Stück|50|1|snickers mars twix
+Gummibärchen|gummy bears|340|6.5|Handvoll|40|1|haribo
+Proteinriegel|a protein bar|365|33|Stück|55|1|riegel eiweiß
+Chips|potato chips|535|6.5|Handvoll|30|1|kartoffelchips
+Popcorn|popcorn|430|9|Schale|40|1|snack
+Nüsse gemischt|mixed nuts|610|19|Handvoll|30|1|mandeln cashews
+Erdnüsse|peanuts|595|25|Handvoll|30|1|nüsse
+Erdnussbutter|peanut butter|610|25|EL|16|1|aufstrich
+Nutella|chocolate hazelnut spread on bread|540|6|EL|15|1|aufstrich
+Käseplatte|cheese board|360|23|Portion|100|1|käse
+Käse|slices of cheese|360|25|Scheibe|25|2|gouda emmentaler
+Mozzarella|mozzarella ball|250|18|Kugel|125|1|käse
+Antipasti|antipasti platter|190|7|Portion|200|1|oliven italienisch
+Oliven|olives|150|1|Stück|5|10|snack
+Obstsalat|fruit salad|60|0.7|Schale|200|1|obst
+Banane|a banana|90|1.1|Stück|120|1|obst
+Apfel|an apple|52|0.3|Stück|170|1|obst
+Orange|an orange;tangerines|47|0.9|Stück|150|1|obst mandarine
+Birne|a pear|57|0.4|Stück|170|1|obst
+Weintrauben|grapes|70|0.6|Handvoll|100|1|obst trauben
+Erdbeeren|strawberries|33|0.8|Schale|150|1|obst beeren
+Blaubeeren|blueberries|55|0.7|Schale|100|1|obst heidelbeeren beeren
+Wassermelone|slices of watermelon|32|0.6|Stück|250|1|obst melone
+Mango|mango|62|0.7|Stück|250|1|obst
+Ananas|pineapple|52|0.5|Portion|150|1|obst
+Avocado|an avocado cut in half|165|1.9|Stück|150|1|
+Brokkoli|steamed broccoli|35|2.8|Portion|200|1|gemüse
+Ofengemüse|roasted vegetables|85|2|Portion|250|1|gemüse
+Karotten|carrots|40|0.9|Stück|80|1|möhren gemüse
+Gurke|sliced cucumber|14|0.7|Stück|350|1|gemüse
+Tomaten|tomatoes|19|0.9|Stück|80|2|gemüse
+Paprika|bell peppers|32|1|Stück|150|1|gemüse
+Mais|corn on the cob|95|3.3|Stück|150|1|maiskolben
+Tofu gebraten|fried tofu|190|16|Portion|150|1|vegan
+Bohnen|baked beans|85|5|Portion|200|1|kidneybohnen
+Protein-Shake|a protein shake in a shaker bottle|75|8.5|Glas|350|1|eiweißshake whey
+Smoothie|a fruit smoothie|58|0.7|Glas|300|1|saft
+Milchshake|a milkshake|120|3.5|Glas|350|1|shake
+Bubble Tea|bubble tea with tapioca pearls|75|0.6|Becher|450|1|tee boba
+Kakao|hot chocolate with whipped cream|85|3.2|Tasse|250|1|trinkschokolade
+Latte Macchiato|latte macchiato coffee|50|2.8|Glas|300|1|kaffee milchkaffee
+Cappuccino|a cappuccino|38|2.2|Tasse|180|1|kaffee
+Kaffee schwarz|a cup of black coffee|2|0.1|Tasse|200|1|espresso
+Matcha Latte|matcha latte|52|2.6|Glas|300|1|tee
+Milch|a glass of milk|64|3.4|Glas|250|1|vollmilch
+Orangensaft|a glass of orange juice|45|0.7|Glas|250|1|saft
+Cola|a glass of cola|42|0|Glas|330|1|limo softdrink
+Energydrink|a can of energy drink|46|0.3|Dose|250|1|red bull monster
+Bier|a glass of beer|43|0.4|Glas|500|1|helles pils weißbier
+Wein|a glass of wine|80|0.1|Glas|200|1|rotwein weißwein
+Aperol Spritz|aperol spritz cocktail|85|0|Glas|250|1|cocktail
+Tzatziki|tzatziki dip|90|4|Portion|80|1|dip griechisch
+Ketchup|ketchup|105|1.2|EL|17|1|soße
+Mayonnaise|mayonnaise|690|1.2|EL|14|1|soße mayo

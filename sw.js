@@ -1,19 +1,19 @@
-/* Mampf-Dojo Service Worker
+/* Dojo Service Worker
    - index.html: network-first (neue Version sofort, offline aus dem Cache)
    - alles andere: cache-first
    - VERSION bei JEDER Änderung erhöhen (gleich wie APP_VERSION in index.html)! */
-const VERSION = '2.2.1';
+const VERSION = '2.3.0';
 const CACHE = 'mampf-dojo-' + VERSION;
 const DATEIEN = [
   './',
   './index.html',
-  './manifest.webmanifest',
-  './icons/icon.svg',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-192.png',
-  './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png',
+  './dojo.webmanifest',
+  './icons/dojo.svg',
+  './icons/dojo-192.png',
+  './icons/dojo-512.png',
+  './icons/dojo-maskable-192.png',
+  './icons/dojo-maskable-512.png',
+  './icons/dojo-180.png',
   './assets/bilder/arbeit.webp',
   './assets/bilder/essen.webp',
   './assets/bilder/g-fokus.webp',
@@ -56,6 +56,8 @@ const DATEIEN = [
   './assets/fonts/bangers.woff2',
   './assets/fonts/dela-gothic-sfx.woff2',
   './assets/fonts/dmserif.woff2',
+  './scan/ort.mjs',
+  './scan/woerter.bin',
 ];
 
 self.addEventListener('install', event => {
@@ -85,6 +87,7 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // externe Links (Prospekte) nicht anfassen
+  if (/\/scan\/.+\.(onnx|wasm)$/.test(url.pathname)) return; // große Scan-Dateien: Die Seite legt sie selbst in „dojo-scan-1“ ab, unabhängig von der Version
 
   if (istSeite(req, url)) {
     // network-first mit Zeitlimit, Fallback Cache

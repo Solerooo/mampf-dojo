@@ -1,4 +1,4 @@
-// Automatische Tests für Mampf-Dojo (ohne Zusatzpakete): node tests/run.js
+// Automatische Tests für Dojo (ohne Zusatzpakete): node tests/run.js
 // Prüft Datenbank, Generator (50 Wochen), Prognose, XP, Speicher, Kalibrierung, Tauschen, Training.
 'use strict';
 const fs = require('fs');
@@ -77,7 +77,7 @@ abschnitt('2) Version');
 const swVersion = (fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8').match(/const VERSION = '([^']+)'/) || [])[1];
 pruefe(!/prefers-color-scheme/.test(fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')), 'Farben hängen nicht am Dunkelmodus des Handys');
 pruefe(swVersion === A.APP_VERSION, `APP_VERSION (${A.APP_VERSION}) = sw.js VERSION (${swVersion})`);
-const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'manifest.webmanifest'), 'utf8'));
+const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'dojo.webmanifest'), 'utf8'));
 pruefe(manifest.icons.some(i => i.purpose === 'maskable') && manifest.icons.some(i => i.sizes === '512x512') && manifest.icons.some(i => i.sizes === '192x192'), 'Manifest: Icons 192/512 + maskable');
 pruefe(manifest.icons.every(i => fs.existsSync(path.join(__dirname, '..', i.src))), 'Manifest: alle Icon-Dateien existieren');
 
@@ -370,6 +370,28 @@ console.log('\n11) Japanisch-Kurs, Prüfungen, Arbeit, schnelle Kalorien');
   const u = profil(); u.profil.unvertraeglich = ['milch']; pruefe(A.lueckeVorschlaege(u, 700).every(s => !/Milch/.test(s.wie)) && A.lueckeVorschlaege(profil(), 700).length === 3, 'Vorschläge achten auf Unverträgliches');
   const n = profil(); n.profil = null; n.leben.kursTage[tag(-2)] = 1; n.leben.sprueche = ['a']; z.leben.sprueche = ['b']; const v = A.verschmelze(z, n); pruefe(Object.keys(v.leben.kursTage).length === 2 && v.leben.sprueche.length === 2 && v.leben.arbeit[h].anrufe === 10, 'Backup dazuladen nimmt auch die neuen Einträge mit');
   const altd = JSON.parse(JSON.stringify(profil())); delete altd.leben.kursTage; delete altd.leben.wichtig; delete altd.leben.arbeit; delete altd.leben.schlaf; pruefe(A.berechneSpielstand(A.migriere(altd)).xp >= 0, 'alter Stand ohne die neuen Felder läuft weiter');
+}
+console.log('\n12) Essen scannen, suchen, eigene Lebensmittel');
+{
+  const D = A.ESSEN_DB, namen = D.map(x => x.name), woerter = new Int8Array(fs.readFileSync(path.join(__dirname, '..', 'scan/woerter.bin'))), z = A.leererZustand();
+  pruefe(D.length >= 200 && new Set(namen).size === D.length, `Lebensmittel eindeutig (${D.length})`);
+  pruefe(woerter.length === D.length * A.SCAN_DIM, 'zu jedem Lebensmittel gibt es einen Wortvektor');
+  pruefe(D.every(x => x.kcal >= 0 && x.kcal <= 900 && x.p >= 0 && x.p <= 90 && x.p * 4 <= x.kcal * 1.15 + 5 && x.g > 0 && x.n > 0 && x.einheit), 'Nährwerte plausibel', D.filter(x => x.p * 4 > x.kcal * 1.15 + 5).map(x => x.name).join(', '));
+  pruefe(D.every(x => A.essenWert(x).kcal <= 1500), 'übliche Portionen unter 1500 kcal'); const g = [].concat(...A.ESSEN_GRUPPEN); pruefe(g.every(n => namen.includes(n)) && new Set(g).size === g.length, 'Gruppen ohne Tippfehler und Doppelte');
+  const su = A.essenSuche(z, 'sushi')[0], w = A.essenWert(D.find(x => x.name === 'Sushi gemischt')); pruefe(/Sushi/.test(su.name) && w.kcal === 450 && w.protein === 20, '10 Stück gemischtes Sushi: 450 kcal, 20 g Protein');
+  pruefe(A.essenSuche(z, 'gurken')[0].name.startsWith('Gurken') && A.essenSuche(z, 'DÖNER')[0].name === 'Döner' && A.essenSuche(z, 'doner')[0].name === 'Döner' && !A.essenSuche(z, 'xyzq').length && !A.essenSuche(z, ' ').length, 'Suche: Umlaute, Groß und Klein, nichts gefunden');
+  pruefe(A.REZEPTE.some(r => A.essenSuche(z, r.name, 7).some(x => x.rezept)), 'Suche findet auch die eigenen Rezepte');
+  const e1 = A.eigenesEssen({ name: 'Omas Auflauf', kcal: 620, p: 31, je: 'portion' }), e2 = A.eigenesEssen({ name: 'Riegel', kcal: 400, p: 30, je: '100', g: 55 }); pruefe(A.essenWert(e1).kcal === 620 && A.essenWert(e1).protein === 31 && A.essenWert(e2).kcal === 220 && A.essenMenge(e2) === '55 g', 'Eigenes Essen: pro Portion und pro 100 g');
+  z.leben.essen.eigene.push(e1); pruefe(A.essenSuche(z, 'auflauf')[0].name === 'Omas Auflauf', 'Eigenes steht in der Suche oben');
+  const vek = i => { const v = new Float32Array(A.SCAN_DIM); let l = 0; for (let j = 0; j < A.SCAN_DIM; j++) { v[j] = woerter[i * A.SCAN_DIM + j]; l += v[j] * v[j]; } return v.map(x => x / Math.sqrt(l)); }, viele = i => A.scanFelder(1000, 1000).map(() => vek(i));
+  const r = A.scanAuswerten(viele(namen.indexOf('Gurkensalat')), woerter, []); pruefe(r.sicher.length <= 1 && (r.sicher[0] || r.rest[0]) === 'Gurkensalat', 'Auswertung findet das passende Wort');
+  const merk = A.vekText(vek(namen.indexOf('Pommes'))), l = A.scanAuswerten(viele(namen.indexOf('Pommes')), woerter, [{ l: [['Omas Auflauf', 1.5]], v: merk }]); pruefe(merk.length === 684 && l.sicher.join() === 'Omas Auflauf' && l.mengen['Omas Auflauf'] === 1.5, 'Gemerkte Mahlzeit schlägt die Liste, samt Menge');
+  pruefe(A.scanFelder(1000, 1000).length === 15 && A.scanFelder(1600, 900).length === 17 && A.scanFelder(1600, 900).every(([x, y, k]) => x >= 0 && y >= 0 && x + k <= 1600 && y + k <= 900), 'Bildausschnitte bleiben im Bild');
+  const y = A.leererZustand(); y.leben.essen.eigene.push(A.eigenesEssen({ name: 'Bowl', kcal: 500, p: 20, je: 'portion' })); y.leben.essen.gelernt.push({ l: [['Bowl', 1]], v: merk }); const v = A.verschmelze(z, y); pruefe(v.leben.essen.eigene.length === 2 && v.leben.essen.gelernt.length === 1, 'Zusammenführen behält eigene Lebensmittel');
+  const alt = JSON.parse(JSON.stringify(A.leererZustand())); delete alt.leben.essen; pruefe(A.migriere(alt).leben.essen.eigene.length === 0, 'alter Stand ohne Essensliste läuft weiter');
+  const boese = A.pruefeEssen({ eigene: [{ name: 'x', kcal: 'viel' }, null, { name: 'ok', kcal: 1, p: 1, g: 100, n: 1, einheit: '<b>' }], gelernt: [{ l: [['x', 1]], v: '<img>' }], zuletzt: 5 }); pruefe(boese.eigene.length === 1 && boese.eigene[0].einheit === 'Portion' && !boese.gelernt.length && !boese.zuletzt.length, 'kaputte Einträge aus einem Backup fallen weg');
+  pruefe(!/mampf/i.test(html.replace(/mampfDojo\.(v1|bilder)|'mampf-dojo'|solerooo\.github\.io\/mampf-dojo/g, '')), 'der alte Name steht nirgends mehr in der App');
+  for (const f of ['modell.onnx', 'ort-wasm-simd-threaded.wasm', 'ort.mjs', 'LIZENZEN.md']) pruefe(fs.existsSync(path.join(__dirname, '..', 'scan', f)), 'scan/' + f + ' ist da');
 }
 console.log(`\n${fehler ? '❌' : '✅'} ${ok} Prüfungen ok, ${fehler} fehlgeschlagen.`);
 process.exit(fehler ? 1 : 0);

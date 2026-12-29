@@ -8,7 +8,7 @@ const path = require('path');
 const WURZEL = path.join(__dirname, '..');
 const PORT = +process.argv[2] || 8777;
 let swVersion = null;
-const TYPEN = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.css': 'text/css' };
+const TYPEN = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.css': 'text/css', '.mjs': 'text/javascript; charset=utf-8', '.wasm': 'application/wasm', '.webp': 'image/webp' };
 
 http.createServer((req, res) => {
   const url = new URL(req.url, 'http://localhost');
@@ -32,4 +32,4 @@ http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': TYPEN[path.extname(voll)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
     res.end(daten);
   });
-}).listen(PORT, () => console.log('Mampf-Dojo Dev-Server: http://localhost:' + PORT));
+}).listen(PORT, () => console.log('Dojo Dev-Server: http://localhost:' + PORT));

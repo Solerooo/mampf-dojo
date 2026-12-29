@@ -11,15 +11,15 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Dojo">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="dojo.webmanifest">
+<link rel="icon" href="icons/dojo.svg" type="image/svg+xml">
+<link rel="icon" href="icons/dojo-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/dojo-180.png" sizes="180x180">
 <style>
 /* =====================================================================
    STIL – „Shōnen-Kochshow“: Manga-Seite mit Rasterpapier, Tusche-Panels,
    Kampf-HUD wie in einem Fighting-Game, Soundeffekt-Stempel.
-   Mut-Element: das HUD (Mampfi vs. Wochen-Boss). Rest bleibt ruhig.
+   Mut-Element: das HUD (Schatten vs. Wochen-Boss). Rest bleibt ruhig.
    Mobile first (360–430 px). Schriften lokal (OFL, siehe assets/fonts).
    ===================================================================== */
 @font-face { font-family: 'Bangers'; src: url('assets/fonts/bangers.woff2') format('woff2'); font-display: swap; }
@@ -27,7 +27,7 @@
 
 :root {
   /* Kernpalette */
-  --tusche: #1B1033;        /* Outlines & Text: tiefes Indigo wie Mampfis Haare (überschrieben, siehe Block „DOJO 2 – TUSCHE“) */
+  --tusche: #1B1033;        /* Outlines & Text: tiefes Indigo (überschrieben, siehe Block „DOJO 2 – TUSCHE“) */
   --papier: #FFFFFF;        /* Panels */
   --raster: #ECE6F6;        /* Seitenhintergrund (Rasterfolie) */
   --raster-punkt: #D3C8E6;
@@ -143,7 +143,7 @@ h4 { margin: 12px 0 2px; font-size: 15px; }
 .ziel-zeile b { font-family: var(--font-display); font-weight: 400; font-size: 22px; letter-spacing: .03em; white-space: nowrap; }
 .ziel-zeile small { font-size: 13px; color: var(--leise); font-family: var(--font); font-weight: 700; letter-spacing: 0; }
 
-/* ---------- HUD: Mampfi vs. Wochen-Boss ---------- */
+/* ---------- HUD: Schatten vs. Wochen-Boss ---------- */
 .hud {
   position: relative; color: #fff; background: var(--hud); border: 3px solid #000; border-radius: 6px; padding: 12px 12px 18px;
   box-shadow: 5px 5px 0 var(--pink); overflow: hidden; isolation: isolate;
@@ -873,6 +873,19 @@ textarea { width: 100%; border: 0; border-bottom: 2px solid var(--tinte-a); bord
 .start-unten::before { content: ''; } .start.s0 .start-unten::before { position: absolute; left: -18px; right: -18px; bottom: 100%; height: 150px; margin-bottom: -46px; background: linear-gradient(rgba(13, 11, 11, 0), #0D0B0B 68%); } .start.s0 .start-unten > * { position: relative; }
 .auf-level .auf-gross .zieh { font-size: clamp(46px, 15vw, 72px); }
 .overlay-text [lang=ja] { white-space: nowrap; } .wichtig.frage-wichtig label { display: block; text-align: left; }
+
+/* =====================================================================
+   AB 2.3.0: Essen scannen
+   ===================================================================== */
+.es-karte { background: var(--blatt); padding: 18px; clip-path: var(--ecke); } .es-karte h2 { font: 400 24px/1.1 var(--font-display); margin: 0 0 12px; } .es-start { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .es-start .btn { min-height: 56px; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; margin: 0; } .es-start svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; flex: none; }
+.es-sheet .es-start { margin-top: 14px; } .es-fotos { display: flex; gap: 8px; overflow-x: auto; margin: 12px 0 0; } .es-fotos img { height: 170px; width: auto; max-width: 100%; object-fit: cover; flex: none; } .es-fotos img:only-child { width: 100%; height: 210px; } .es-laden { margin: 14px 0 0; padding: 14px 16px; background: var(--blatt-2); } .es-laden b { display: block; margin-bottom: 8px; font-variant-numeric: tabular-nums; } .es-zwischen { margin: 20px 0 8px; }
+.es-liste, .es-treffer { list-style: none; margin: 0; padding: 0; } .es-liste li { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--strich); } .es-name { border: 0; background: none; color: var(--text); text-align: left; padding: 6px 0; min-height: 52px; font: inherit; cursor: pointer; min-width: 0; } .es-name b { display: block; font-size: 17px; line-height: 1.2; overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: var(--rot-a); text-decoration-thickness: 2px; text-underline-offset: 4px; } .es-name small, .es-treffer small { display: block; font-size: 14px; line-height: 1.35; color: var(--grau); margin-top: 3px; }
+.es-menge { display: grid; grid-template-columns: 46px 62px 46px; align-items: center; } .es-menge > button { height: 52px; border: 0; background: var(--blatt-2); color: var(--text); font: 700 23px/1 var(--font); cursor: pointer; touch-action: manipulation; } .es-menge > button:last-child { background: linear-gradient(100deg, #7A0D13, #B5121B 70%); color: #fff; } .es-menge span { position: relative; display: block; height: 52px; } .es-menge input { width: 100%; height: 52px; min-height: 0; padding: 0 0 16px; border: 0; background: none; color: var(--text); text-align: center; font: 400 22px/1 var(--font-display); } .es-menge small { position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; font-size: 13px; color: var(--grau); line-height: 1.1; pointer-events: none; }
+.es-tausch { grid-column: 1 / -1; background: var(--blatt-2); padding: 12px; } .es-tausch p { margin: 0 0 8px; font-weight: 600; } .es-tausch .wahl { background: var(--blatt); } .es-suchfeld { margin-top: 20px; scroll-margin-top: 12px; } .es-suchfeld label { display: block; font: 400 21px/1.2 var(--font-display); margin-bottom: 8px; }
+.es-treffer button { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; min-height: 60px; border: 0; border-top: 1px solid var(--strich); background: none; color: var(--text); text-align: left; font: inherit; padding: 8px 0; cursor: pointer; } .es-treffer b { font-size: 17px; line-height: 1.2; overflow-wrap: anywhere; } .es-treffer em { font: 400 19px/1 var(--font-display); white-space: nowrap; } .es-treffer .neu em { font-size: 28px; color: var(--rot-t); }
+.es-neu { background: var(--blatt-2); padding: 16px; margin-top: 12px; } .es-neu .wahl-reihe .wahl:not(.an) { background: var(--blatt); } .es-zahlen { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px; margin-top: 12px; } .sheet.es-sheet { padding-bottom: 0; } .es-sheet .sheet-inhalt { padding-bottom: calc(24px + env(safe-area-inset-bottom)); } .es-sheet .sheet-inhalt:has(.es-summe) { padding-bottom: 0; } .es-summe { position: sticky; bottom: 0; z-index: 2; background: var(--blatt); display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin: 20px -20px 0; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--strich); } .es-summe p { margin: 0; font-size: 14px; color: var(--grau); } .es-summe b { display: block; font: 400 27px/1.05 var(--font-display); color: var(--text); }
+.umzug { list-style: none; counter-reset: u; margin: 16px 0 0; padding: 0; } .umzug li { counter-increment: u; position: relative; padding: 12px 0 14px 44px; border-top: 1px solid var(--strich); } .umzug li::before { content: counter(u); position: absolute; left: 0; top: 9px; font: 400 30px/1 var(--font-display); color: var(--rot-t); } .umzug b { display: block; font-size: 17px; } .umzug span { display: block; margin-top: 3px; } .umzug .btn { margin-top: 10px; } .umzug-karte p { margin: 0 0 12px; }
+.ob-stand { margin-top: 18px; text-align: center; } .ob-stand p { margin: 0 0 8px; } .ob-stand .btn-text { display: inline-flex; align-items: center; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -880,6 +893,7 @@ textarea { width: 100%; border: 0; border-bottom: 2px solid var(--tinte-a); bord
   <main id="main" class="main" tabindex="-1"></main>
   <nav id="nav" class="nav" aria-label="Hauptnavigation"></nav>
 </div>
+<input type="file" id="es-foto" accept="image/*" multiple hidden>
 <div id="sheet-root"></div>
 <div id="overlay-root"></div>
 <div id="toast-root" aria-live="polite"></div>
@@ -893,7 +907,7 @@ textarea { width: 100%; border: 0; border-bottom: 2px solid var(--tinte-a); bord
 /* ---------------------------------------------------------------------
    App-Version: Bei JEDER Änderung hier UND in sw.js (VERSION) erhöhen!
    --------------------------------------------------------------------- */
-const APP_VERSION = '2.2.1';
+const APP_VERSION = '2.3.0';
 
 /* Supermarkt-Abteilungen in Lauf-Reihenfolge (Einkaufsliste wird so sortiert) */
 const ABTEILUNGEN = [
@@ -2021,7 +2035,7 @@ const SPRUECHE = {
     'OISHII! Dein Bizeps hat gerade leise „Danke“ gesagt.',
     'Kombo! Noch ein Treffer und der Boss weint.',
     'Yatta! Das war ein kritischer Kalorien-Treffer!',
-    'Mampf-Technik: perfekte Ausführung!',
+    'Saubere Technik. Perfekte Ausführung!',
     'Teller leer, Herz voll. So muss das!',
     'Du isst wie ein Held vor dem großen Finale!',
     'Krrrrrritisch! Der Boss hat das gespürt.',
@@ -2606,6 +2620,100 @@ const SCHNELL = [
 ];
 </script>
 
+<script data-teil="daten">
+'use strict';
+/* =====================================================================
+   1g. AB 2.3.0: Lebensmittel für Scanner und Suche
+   [Name, kcal je 100 g, Eiweiß je 100 g, Einheit, Gramm je Einheit, übliche Anzahl, Suchwörter]
+   Übliche Durchschnittswerte, keine Laborwerte. Die Reihenfolge muss zu scan/woerter.bin passen (siehe tools/scan-modell.md).
+   ===================================================================== */
+const ESSEN_DB = [
+  ["Sushi gemischt", 150, 6.5, "Stück", 30, 10, "maki nigiri rolle japanisch"], ["Maki-Sushi", 140, 4.5, "Stück", 18, 8, "hosomaki rolle"], ["Nigiri-Sushi", 155, 8, "Stück", 35, 6, "lachs thunfisch reis"],
+  ["California Roll", 165, 5.5, "Stück", 32, 8, "uramaki inside out roll"], ["Sashimi", 150, 21, "Scheibe", 15, 8, "roher fisch lachs thunfisch"], ["Onigiri", 165, 3.5, "Stück", 110, 1, "reisbällchen"],
+  ["Gurkensalat", 40, 0.9, "Schale", 150, 1, "gurke salat essig dill"], ["Gurkensalat mit Sahne", 75, 1.4, "Schale", 150, 1, "gurke schmand joghurt"], ["Asiatischer Gurkensalat", 65, 1.6, "Schale", 150, 1, "gurke sesam sunomono"],
+  ["Algensalat", 95, 2, "Schale", 100, 1, "wakame goma"], ["Edamame", 120, 11, "Schale", 120, 1, "sojabohnen"], ["Miso-Suppe", 35, 2.5, "Schale", 250, 1, "suppe japanisch"],
+  ["Ramen", 95, 5.5, "Schüssel", 550, 1, "nudelsuppe japanisch"], ["Udon", 125, 4, "Portion", 350, 1, "nudeln japanisch"], ["Pho", 60, 4.5, "Schüssel", 600, 1, "suppe vietnamesisch"],
+  ["Gyoza", 200, 8, "Stück", 25, 6, "dumplings teigtaschen"], ["Dim Sum", 190, 8, "Stück", 30, 6, "dumplings gedämpft"], ["Frühlingsrollen frittiert", 240, 5.5, "Stück", 60, 2, "frühlingsrolle"],
+  ["Sommerrollen", 110, 5, "Stück", 90, 2, "reispapier vietnamesisch"], ["Gebratene Nudeln", 165, 6, "Teller", 350, 1, "asia mie chinesisch"], ["Pad Thai", 165, 7.5, "Teller", 350, 1, "nudeln thai"],
+  ["Gebratener Reis", 165, 5, "Teller", 300, 1, "reis asia nasi"], ["Curry mit Reis", 130, 6.5, "Teller", 450, 1, "thai indisch hähnchen"], ["Butter Chicken mit Reis", 150, 8.5, "Teller", 450, 1, "indisch curry"],
+  ["Linsen-Dal", 105, 6, "Schale", 300, 1, "linsen indisch curry"], ["Bibimbap", 135, 6.5, "Schüssel", 450, 1, "koreanisch reis"], ["Korean Fried Chicken", 270, 18, "Portion", 250, 1, "hähnchen frittiert"],
+  ["Poke Bowl", 130, 8, "Schüssel", 450, 1, "bowl lachs reis"], ["Buddha Bowl", 120, 4.5, "Schüssel", 400, 1, "bowl gemüse"], ["Reis", 130, 2.7, "Portion", 200, 1, "basmati jasmin"],
+  ["Pizza Margherita", 240, 10, "Pizza", 380, 1, "käse tomate"], ["Pizza Salami", 270, 11.5, "Pizza", 420, 1, "salami peperoni"], ["Pizzastück", 260, 11, "Stück", 120, 2, "pizza slice"],
+  ["Spaghetti Bolognese", 135, 7, "Teller", 400, 1, "nudeln pasta hackfleisch"], ["Spaghetti Carbonara", 205, 8.5, "Teller", 350, 1, "nudeln pasta speck"], ["Nudeln mit Tomatensoße", 120, 4, "Teller", 400, 1, "pasta spaghetti"],
+  ["Nudeln mit Pesto", 210, 6, "Teller", 320, 1, "pasta basilikum"], ["Nudeln mit Sahnesoße", 185, 6, "Teller", 350, 1, "pasta alfredo"], ["Lasagne", 150, 8.5, "Stück", 350, 1, "auflauf hackfleisch"],
+  ["Gnocchi", 155, 4, "Teller", 350, 1, "kartoffel italienisch"], ["Ravioli", 185, 7.5, "Teller", 300, 1, "tortellini maultaschen"], ["Risotto", 140, 3.5, "Teller", 350, 1, "reis italienisch"],
+  ["Mac and Cheese", 190, 8, "Teller", 300, 1, "käse nudeln"], ["Käsespätzle", 210, 9, "Teller", 350, 1, "spätzle allgäu käse"], ["Schnitzel", 230, 18, "Stück", 180, 1, "wiener paniert"],
+  ["Schnitzel mit Pommes", 225, 12, "Teller", 400, 1, "wiener pommes"], ["Schweinebraten mit Knödel", 155, 10.5, "Teller", 500, 1, "braten bayerisch knödel"], ["Knödel", 115, 2.8, "Stück", 110, 2, "klöße semmelknödel"],
+  ["Currywurst", 225, 10, "Portion", 220, 1, "wurst imbiss"], ["Bratwurst", 285, 13, "Stück", 110, 1, "wurst grill"], ["Weißwurst", 265, 11.5, "Stück", 70, 2, "wurst bayerisch"],
+  ["Leberkäse", 290, 11.5, "Scheibe", 130, 1, "leberkas fleischkäse"], ["Wiener Würstchen", 270, 12, "Stück", 70, 2, "wurst"], ["Frikadelle", 230, 16, "Stück", 110, 2, "bulette fleischpflanzerl"],
+  ["Köttbullar", 200, 12, "Stück", 16, 10, "hackbällchen"], ["Gulasch", 120, 11, "Teller", 350, 1, "eintopf rind"], ["Rouladen", 140, 16, "Stück", 180, 1, "rind"],
+  ["Steak", 210, 27, "Stück", 220, 1, "rind rumpsteak"], ["Hähnchenbrust", 155, 30, "Stück", 160, 1, "hühnchen pute filet"], ["Hähnchenschenkel", 210, 23, "Stück", 180, 1, "hühnchen"],
+  ["Halbes Hähnchen", 215, 24, "Stück", 400, 1, "hendl brathähnchen"], ["Chicken Nuggets", 260, 15, "Stück", 17, 9, "mcdonalds hähnchen"], ["Chicken Wings", 260, 22, "Stück", 40, 8, "hähnchen flügel"],
+  ["Putengeschnetzeltes", 130, 14, "Teller", 300, 1, "pute hähnchen soße"], ["Hackfleischpfanne", 150, 11, "Teller", 350, 1, "hack"], ["Chili con Carne", 110, 8, "Teller", 400, 1, "bohnen hack"],
+  ["Lachsfilet", 200, 21, "Stück", 150, 1, "fisch"], ["Fischstäbchen", 210, 13, "Stück", 30, 6, "fisch paniert"], ["Fish and Chips", 220, 9.5, "Teller", 450, 1, "fisch pommes"],
+  ["Garnelen", 100, 21, "Portion", 150, 1, "shrimps scampi"], ["Calamari", 220, 13, "Portion", 180, 1, "tintenfisch"], ["Thunfischsalat", 130, 11, "Schale", 250, 1, "thunfisch"],
+  ["Burger", 255, 13, "Stück", 230, 1, "hamburger cheeseburger"], ["Doppel-Burger", 265, 15, "Stück", 330, 1, "big burger"], ["Veggie-Burger", 195, 9, "Stück", 230, 1, "vegetarisch burger"],
+  ["Hot Dog", 260, 10.5, "Stück", 150, 1, "würstchen"], ["Pommes", 295, 3.5, "Portion", 150, 1, "fritten"], ["Süßkartoffel-Pommes", 240, 2.5, "Portion", 150, 1, "süßkartoffel"],
+  ["Döner", 215, 12, "Stück", 380, 1, "kebab imbiss türkisch"], ["Dürüm", 215, 11.5, "Stück", 400, 1, "wrap döner yufka"], ["Döner-Teller", 170, 11, "Teller", 500, 1, "döner reis pommes"],
+  ["Lahmacun", 225, 9.5, "Stück", 220, 1, "türkische pizza"], ["Falafel", 300, 12, "Stück", 20, 6, "kichererbsen"], ["Falafel-Sandwich", 220, 7.5, "Stück", 320, 1, "falafel pita"],
+  ["Hummus", 240, 7.5, "Portion", 80, 1, "kichererbsen dip"], ["Gyros-Teller", 205, 13, "Teller", 500, 1, "griechisch"], ["Wrap mit Hähnchen", 205, 12, "Stück", 250, 1, "tortilla"],
+  ["Burrito", 190, 8.5, "Stück", 350, 1, "mexikanisch"], ["Tacos", 210, 11, "Stück", 90, 3, "mexikanisch"], ["Quesadilla", 270, 12.5, "Portion", 200, 1, "käse tortilla"],
+  ["Nachos mit Käse", 330, 8, "Portion", 200, 1, "tortilla chips"], ["Enchiladas", 165, 8.5, "Portion", 350, 1, "mexikanisch"], ["Schakschuka", 95, 5.5, "Portion", 350, 1, "eier tomate"],
+  ["Kartoffelpüree", 110, 2.2, "Portion", 250, 1, "kartoffelbrei"], ["Bratkartoffeln", 170, 2.8, "Portion", 250, 1, "kartoffeln"], ["Salzkartoffeln", 75, 2, "Portion", 250, 1, "kartoffeln pellkartoffeln"],
+  ["Ofenkartoffel", 115, 2.8, "Stück", 300, 1, "kartoffel quark"], ["Kartoffelgratin", 150, 4.5, "Portion", 250, 1, "auflauf"], ["Kartoffelsalat", 125, 2.2, "Portion", 200, 1, "kartoffel"],
+  ["Nudelsalat", 190, 5, "Portion", 200, 1, "salat"], ["Kartoffelpuffer", 225, 3.5, "Stück", 60, 3, "reiberdatschi"], ["Tomatensuppe", 50, 1.3, "Teller", 350, 1, "suppe"],
+  ["Kürbissuppe", 60, 1.2, "Teller", 350, 1, "suppe hokkaido"], ["Hühnersuppe", 50, 4.5, "Teller", 350, 1, "suppe"], ["Linseneintopf", 90, 6, "Teller", 400, 1, "linsen eintopf suppe"],
+  ["Gemüsesuppe", 40, 1.6, "Teller", 350, 1, "suppe"], ["Gemischter Salat", 45, 1.8, "Schale", 250, 1, "salat beilage"], ["Caesar Salad mit Hähnchen", 140, 10.5, "Schale", 320, 1, "salat"],
+  ["Griechischer Salat", 100, 3.8, "Schale", 300, 1, "feta bauernsalat"], ["Tomate-Mozzarella", 150, 9, "Portion", 250, 1, "caprese"], ["Krautsalat", 110, 1.2, "Portion", 150, 1, "coleslaw kohl"],
+  ["Avocadobrot", 195, 5, "Scheibe", 110, 2, "avocado toast"], ["Belegtes Brot mit Käse", 280, 12, "Scheibe", 80, 2, "käsebrot stulle"], ["Belegtes Brot mit Wurst", 250, 11.5, "Scheibe", 80, 2, "wurstbrot schinken salami"],
+  ["Belegtes Brötchen", 250, 11, "Stück", 130, 1, "semmel sandwich"], ["Sandwich", 240, 11, "Stück", 200, 1, "toast"], ["Club Sandwich", 240, 11, "Portion", 350, 1, "sandwich"],
+  ["Toast Hawaii", 290, 12.5, "Stück", 100, 2, "käsetoast"], ["Brötchen", 270, 9, "Stück", 60, 1, "semmel"], ["Vollkornbrot", 220, 7, "Scheibe", 50, 2, "brot roggen"],
+  ["Toastbrot", 265, 8, "Scheibe", 28, 2, "toast"], ["Breze", 290, 9, "Stück", 85, 1, "brezel laugen"], ["Baguette", 270, 9, "Stück", 125, 1, "weißbrot"],
+  ["Croissant", 410, 8, "Stück", 60, 1, "hörnchen"], ["Schokocroissant", 430, 7.5, "Stück", 75, 1, "pain au chocolat"], ["Bagel mit Lachs", 235, 11.5, "Stück", 200, 1, "frischkäse"],
+  ["Spiegeleier", 195, 13.5, "Stück", 50, 2, "ei"], ["Rührei", 165, 11.5, "Portion", 150, 1, "ei eier"], ["Gekochtes Ei", 145, 12.8, "Stück", 58, 2, "ei eier"],
+  ["Omelett", 160, 11.5, "Stück", 180, 1, "ei eier"], ["Englisches Frühstück", 190, 11, "Teller", 450, 1, "bacon bohnen"], ["Speck gebraten", 500, 35, "Scheibe", 8, 4, "bacon"],
+  ["Haferbrei", 115, 4, "Schale", 300, 1, "porridge haferflocken"], ["Overnight Oats", 140, 5.5, "Glas", 300, 1, "haferflocken müsli"], ["Müsli mit Milch", 165, 5.5, "Schale", 250, 1, "cerealien"],
+  ["Cornflakes mit Milch", 125, 4, "Schale", 250, 1, "cerealien"], ["Granola mit Joghurt", 145, 5.5, "Schale", 250, 1, "müsli"], ["Skyr mit Beeren", 75, 8.5, "Schale", 250, 1, "quark joghurt"],
+  ["Açaí-Bowl", 130, 2.2, "Schüssel", 350, 1, "smoothie bowl"], ["Pfannkuchen", 215, 6.5, "Stück", 90, 2, "crêpe eierkuchen"], ["Pancakes", 255, 6, "Stück", 60, 3, "pfannkuchen ahornsirup"],
+  ["Waffeln", 310, 6.5, "Stück", 75, 2, "waffel"], ["Kaiserschmarrn", 225, 7, "Portion", 300, 1, "mehlspeise"], ["French Toast", 235, 8, "Scheibe", 70, 2, "arme ritter"],
+  ["Apfelstrudel", 220, 3, "Stück", 180, 1, "kuchen vanillesoße"], ["Käsekuchen", 300, 7, "Stück", 130, 1, "kuchen"], ["Schokokuchen", 390, 5.5, "Stück", 100, 1, "kuchen brownie"],
+  ["Apfelkuchen", 235, 2.8, "Stück", 130, 1, "kuchen"], ["Sahnetorte", 310, 4.5, "Stück", 130, 1, "torte kuchen"], ["Tiramisu", 290, 5.5, "Portion", 150, 1, "dessert"],
+  ["Muffin", 375, 5.5, "Stück", 85, 1, "kuchen"], ["Donut", 420, 5.5, "Stück", 60, 1, "berliner krapfen"], ["Krapfen", 325, 6.5, "Stück", 65, 1, "berliner pfannkuchen"],
+  ["Brownie", 430, 5.5, "Stück", 60, 1, "schokolade"], ["Cookies", 490, 5.5, "Stück", 30, 2, "kekse"], ["Butterkekse", 460, 7.5, "Stück", 6, 6, "kekse"],
+  ["Eis Kugel", 205, 3.5, "Kugel", 60, 2, "eiscreme gelato"], ["Eis am Stiel", 300, 4, "Stück", 85, 1, "magnum"], ["Mochi", 235, 2.5, "Stück", 40, 2, "japanisch dessert"],
+  ["Schokolade", 540, 7, "Riegel", 20, 3, "tafel milka"], ["Schokoriegel", 485, 6.5, "Stück", 50, 1, "snickers mars twix"], ["Gummibärchen", 340, 6.5, "Handvoll", 40, 1, "haribo"],
+  ["Proteinriegel", 365, 33, "Stück", 55, 1, "riegel eiweiß"], ["Chips", 535, 6.5, "Handvoll", 30, 1, "kartoffelchips"], ["Popcorn", 430, 9, "Schale", 40, 1, "snack"],
+  ["Nüsse gemischt", 610, 19, "Handvoll", 30, 1, "mandeln cashews"], ["Erdnüsse", 595, 25, "Handvoll", 30, 1, "nüsse"], ["Erdnussbutter", 610, 25, "EL", 16, 1, "aufstrich"],
+  ["Nutella", 540, 6, "EL", 15, 1, "aufstrich"], ["Käseplatte", 360, 23, "Portion", 100, 1, "käse"], ["Käse", 360, 25, "Scheibe", 25, 2, "gouda emmentaler"],
+  ["Mozzarella", 250, 18, "Kugel", 125, 1, "käse"], ["Antipasti", 190, 7, "Portion", 200, 1, "oliven italienisch"], ["Oliven", 150, 1, "Stück", 5, 10, "snack"],
+  ["Obstsalat", 60, 0.7, "Schale", 200, 1, "obst"], ["Banane", 90, 1.1, "Stück", 120, 1, "obst"], ["Apfel", 52, 0.3, "Stück", 170, 1, "obst"],
+  ["Orange", 47, 0.9, "Stück", 150, 1, "obst mandarine"], ["Birne", 57, 0.4, "Stück", 170, 1, "obst"], ["Weintrauben", 70, 0.6, "Handvoll", 100, 1, "obst trauben"],
+  ["Erdbeeren", 33, 0.8, "Schale", 150, 1, "obst beeren"], ["Blaubeeren", 55, 0.7, "Schale", 100, 1, "obst heidelbeeren beeren"], ["Wassermelone", 32, 0.6, "Stück", 250, 1, "obst melone"],
+  ["Mango", 62, 0.7, "Stück", 250, 1, "obst"], ["Ananas", 52, 0.5, "Portion", 150, 1, "obst"], ["Avocado", 165, 1.9, "Stück", 150, 1, ""],
+  ["Brokkoli", 35, 2.8, "Portion", 200, 1, "gemüse"], ["Ofengemüse", 85, 2, "Portion", 250, 1, "gemüse"], ["Karotten", 40, 0.9, "Stück", 80, 1, "möhren gemüse"],
+  ["Gurke", 14, 0.7, "Stück", 350, 1, "gemüse"], ["Tomaten", 19, 0.9, "Stück", 80, 2, "gemüse"], ["Paprika", 32, 1, "Stück", 150, 1, "gemüse"],
+  ["Mais", 95, 3.3, "Stück", 150, 1, "maiskolben"], ["Tofu gebraten", 190, 16, "Portion", 150, 1, "vegan"], ["Bohnen", 85, 5, "Portion", 200, 1, "kidneybohnen"],
+  ["Protein-Shake", 75, 8.5, "Glas", 350, 1, "eiweißshake whey"], ["Smoothie", 58, 0.7, "Glas", 300, 1, "saft"], ["Milchshake", 120, 3.5, "Glas", 350, 1, "shake"],
+  ["Bubble Tea", 75, 0.6, "Becher", 450, 1, "tee boba"], ["Kakao", 85, 3.2, "Tasse", 250, 1, "trinkschokolade"], ["Latte Macchiato", 50, 2.8, "Glas", 300, 1, "kaffee milchkaffee"],
+  ["Cappuccino", 38, 2.2, "Tasse", 180, 1, "kaffee"], ["Kaffee schwarz", 2, 0.1, "Tasse", 200, 1, "espresso"], ["Matcha Latte", 52, 2.6, "Glas", 300, 1, "tee"],
+  ["Milch", 64, 3.4, "Glas", 250, 1, "vollmilch"], ["Orangensaft", 45, 0.7, "Glas", 250, 1, "saft"], ["Cola", 42, 0, "Glas", 330, 1, "limo softdrink"],
+  ["Energydrink", 46, 0.3, "Dose", 250, 1, "red bull monster"], ["Bier", 43, 0.4, "Glas", 500, 1, "helles pils weißbier"], ["Wein", 80, 0.1, "Glas", 200, 1, "rotwein weißwein"],
+  ["Aperol Spritz", 85, 0, "Glas", 250, 1, "cocktail"], ["Tzatziki", 90, 4, "Portion", 80, 1, "dip griechisch"], ["Ketchup", 105, 1.2, "EL", 17, 1, "soße"],
+  ["Mayonnaise", 690, 1.2, "EL", 14, 1, "soße mayo"],
+].map(([name, kcal, p, einheit, g, n, such]) => ({ name, kcal, p, einheit, g, n, such }));
+/* Gleiches Essen, verschiedene Namen: Der Scanner wählt aus einer Gruppe nur eines vor */
+const ESSEN_GRUPPEN = [
+  ['Sushi gemischt', 'Maki-Sushi', 'Nigiri-Sushi', 'California Roll', 'Sashimi'], ['Gurkensalat', 'Gurkensalat mit Sahne', 'Asiatischer Gurkensalat', 'Gurke'], ['Burger', 'Doppel-Burger', 'Veggie-Burger'],
+  ['Schnitzel mit Pommes', 'Schnitzel', 'Fish and Chips', 'Fischstäbchen', 'Chicken Nuggets'], ['Pizza Margherita', 'Pizza Salami', 'Pizzastück', 'Lahmacun'], ['Döner', 'Dürüm', 'Falafel-Sandwich', 'Wrap mit Hähnchen', 'Burrito', 'Döner-Teller'],
+  ['Spaghetti Bolognese', 'Spaghetti Carbonara', 'Nudeln mit Tomatensoße', 'Nudeln mit Pesto', 'Nudeln mit Sahnesoße'], ['Ramen', 'Udon', 'Pho', 'Hühnersuppe', 'Miso-Suppe'], ['Hähnchenbrust', 'Hähnchenschenkel', 'Halbes Hähnchen', 'Putengeschnetzeltes', 'Chicken Wings'],
+  ['Cappuccino', 'Latte Macchiato', 'Kaffee schwarz', 'Kakao', 'Matcha Latte'], ['Croissant', 'Schokocroissant'], ['Haferbrei', 'Overnight Oats', 'Müsli mit Milch', 'Granola mit Joghurt', 'Cornflakes mit Milch', 'Skyr mit Beeren', 'Açaí-Bowl'],
+  ['Käsekuchen', 'Sahnetorte', 'Tiramisu', 'Apfelkuchen', 'Schokokuchen', 'Brownie'], ['Pancakes', 'Pfannkuchen', 'Waffeln', 'French Toast', 'Kaiserschmarrn'], ['Bratwurst', 'Weißwurst', 'Wiener Würstchen', 'Currywurst', 'Hot Dog'],
+  ['Reis', 'Gebratener Reis', 'Curry mit Reis', 'Risotto'], ['Salzkartoffeln', 'Bratkartoffeln', 'Kartoffelpüree', 'Ofenkartoffel'], ['Gemischter Salat', 'Caesar Salad mit Hähnchen', 'Griechischer Salat', 'Nudelsalat'], ['Protein-Shake', 'Milchshake', 'Smoothie'],
+  ['Gyoza', 'Dim Sum', 'Ravioli'], ['Pad Thai', 'Gebratene Nudeln'], ['Linsen-Dal', 'Linseneintopf', 'Butter Chicken mit Reis'], ['Spiegeleier', 'Rührei', 'Omelett', 'Schakschuka'], ['Poke Bowl', 'Buddha Bowl', 'Bibimbap'], ['Cola', 'Bier', 'Wein', 'Orangensaft'],
+  ['Pommes', 'Süßkartoffel-Pommes'], ['Belegtes Brot mit Käse', 'Belegtes Brot mit Wurst', 'Belegtes Brötchen', 'Sandwich', 'Avocadobrot', 'Vollkornbrot', 'Toastbrot'], ['Frikadelle', 'Köttbullar', 'Falafel'],
+];
+</script>
+
 <!-- =====================================================================
      2. LOGIK – Ernährung, Prognose, Generator, XP, Speicher (kein DOM!)
      ===================================================================== -->
@@ -2864,7 +2972,7 @@ function migriere(d) {
   d.training = Object.assign(leeresTraining(), d.training);
   for (const k of ['tage', 'einheiten', 'reps', 'sport']) if (!Array.isArray(d.training[k])) d.training[k] = leeresTraining()[k];
   for (const e of d.training.einheiten.concat(d.training.laufend || [])) { e.uebungen = (e.uebungen || []).filter(u => UEBUNGEN[u.id]); if (!PLAENE[e.plan]) e.plan = 'A'; }
-  d.koerper = Object.assign(leererKoerper(), d.koerper); d.lesen = Object.assign(leeresLesen(), d.lesen); d.leben = Object.assign(leeresLeben(), d.leben);
+  d.koerper = Object.assign(leererKoerper(), d.koerper); d.lesen = Object.assign(leeresLesen(), d.lesen); d.leben = Object.assign(leeresLeben(), d.leben); d.leben.essen = pruefeEssen(d.leben.essen);
   for (const r of d.leben.routinen) if (r.kat === 'vokabeln' && r.text === 'Fünf Wörter Japanisch') r.text = 'Japanisch-Lektion';
   // Veraltete Standard-Prospektlinks automatisch erneuern (selbst geänderte Links bleiben)
   const ALTE_LINKS = { 'https://www.aldi-sued.de/de/angebote.html': 'aldi', 'https://www.edeka.de/eh/angebote.jsp': 'edeka' };
@@ -4021,7 +4129,7 @@ Object.assign(AUSDRUCK, { training: 'kampf', trainiert: 'stolz', reps: 'kampf' }
    ===================================================================== */
 const MK = { puffer: .35, /* Startlevel sitzt nicht genau auf der Kante */ stufe: 4.5, ruhe: 7, verlust: .012, gutGegessen: 1.2, seitenProSatz: 10 };
 const LXP = { routine: 20, routineMax: 12, seite: 1, seitenMax: 60, vollerTag: 100, ziel: 150, zielGross: 400, plananteil: .7 };
-function leeresLeben() { return { start: null, werte0: {}, namen: {}, routinen: [], ziele: [], erledigt: {}, voll: {}, hp: {}, vok: {}, menge: {}, zeit: [], tagebuch: {}, aus: {}, timer: null, bilder: [], bildSw: true, health: {}, kurs: {}, kursTage: {}, schlaf: {}, wichtig: {}, morgen: {}, abend: {}, arbeit: {}, arbeitZiel: 0, sprueche: [], fotoAm: null }; }
+function leeresLeben() { return { start: null, werte0: {}, namen: {}, routinen: [], ziele: [], erledigt: {}, voll: {}, hp: {}, vok: {}, menge: {}, zeit: [], tagebuch: {}, aus: {}, timer: null, bilder: [], bildSw: true, health: {}, kurs: {}, kursTage: {}, schlaf: {}, wichtig: {}, morgen: {}, abend: {}, arbeit: {}, arbeitZiel: 0, sprueche: [], fotoAm: null, essen: { eigene: [], gelernt: [], zuletzt: [] } }; }
 /* Erledigt-Vermerk: "bereich:schwierigkeit:gewohnheit" (ältere Einträge: nur der Bereich) */
 function vermerk(r) { return `${r.weg}:${r.schwer || 2}:${r.kat || ''}`; }
 function liesVermerk(s) { const [w, x, k] = String(s).split(':'); return { weg: w, schwer: +x || 2, kat: k || null }; }
@@ -4270,7 +4378,7 @@ function verschmelze(alt, neu) {
   for (const k of ['buecher', 'log']) r.lesen[k] = liste(a.lesen[k], r.lesen[k]);
   for (const k of ['routinen', 'ziele', 'zeit']) r.leben[k] = liste(a.leben[k], r.leben[k]);
   for (const k of ['erledigt', 'menge', 'aus', 'tagebuch', 'voll', 'hp', 'vok', 'namen', 'werte0', 'health', 'kurs', 'kursTage', 'schlaf', 'wichtig', 'morgen', 'abend', 'arbeit']) r.leben[k] = tage(a.leben[k], r.leben[k]);
-  r.leben.start = neu.leben.start || a.leben.start; r.leben.bilder = [...new Set((a.leben.bilder || []).concat(r.leben.bilder || []))]; r.leben.timer = null; r.leben.sprueche = [...new Set((r.leben.sprueche || []).concat(a.leben.sprueche || []))]; r.leben.arbeitZiel = r.leben.arbeitZiel || a.leben.arbeitZiel || 0; r.leben.fotoAm = a.leben.fotoAm || null;
+  r.leben.start = neu.leben.start || a.leben.start; r.leben.bilder = [...new Set((a.leben.bilder || []).concat(r.leben.bilder || []))]; r.leben.timer = null; r.leben.sprueche = [...new Set((r.leben.sprueche || []).concat(a.leben.sprueche || []))]; r.leben.arbeitZiel = r.leben.arbeitZiel || a.leben.arbeitZiel || 0; r.leben.fotoAm = a.leben.fotoAm || null; r.leben.essen = mischeEssen(a.leben.essen, r.leben.essen);
   r.koerper = { ab: a.koerper.ab < r.koerper.ab ? a.koerper.ab : r.koerper.ab, start: Object.assign({}, a.koerper.start, r.koerper.start) };
   r.tage = Object.assign({}, a.tage, r.tage); delete r.tage[heute()]; // heute wird neu berechnet
   return r;
@@ -4332,6 +4440,65 @@ function pruefungenGesamt(z, essen, training) {
   let xp = 0, ok = 0; const jetzt = montagVon(heute());
   for (let m = montagVon(z.koerper.ab); m <= jetzt; m = addTage(m, 7)) { const s = pruefungsStand(z, essen, training, m); xp += s.xp; ok += s.liste.filter(p => p.ok).length; }
   return { xp, ok, woche: pruefungsStand(z, essen, training, jetzt) };
+}
+</script>
+
+<script data-teil="logik">
+'use strict';
+/* =====================================================================
+   2g. AB 2.3.0: Essen suchen, eigene Lebensmittel, Scan auswerten. Kein DOM.
+   Ein Lebensmittel: { name, kcal, p (beides je 100 g), einheit, g (je Einheit), n (übliche Anzahl) }
+   ===================================================================== */
+const klar = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, ' ').trim();
+function essenWert(x, n) { const f = (n == null ? x.n : n) * x.g / 100; return { kcal: Math.round(x.kcal * f), protein: Math.round(x.p * f) }; }
+const mengeZahl = n => String(Math.round(n * 100) / 100).replace('.', ',');
+function essenMenge(x) { const n = mengeZahl(x.n), mehr = { Scheibe: 'Scheiben', Schale: 'Schalen', Portion: 'Portionen', Schüssel: 'Schüsseln', Glas: 'Gläser', Tasse: 'Tassen', Dose: 'Dosen', Pizza: 'Pizzen', Kugel: 'Kugeln' }; return x.einheit === '100 g' ? `${mengeZahl(x.n * 100)} g` : `${n} ${x.n > 1 ? mehr[x.einheit] || x.einheit : x.einheit}`; }
+function eigenesEssen({ name, kcal, p, je, g }) { return je === '100' ? { name, kcal, p, einheit: '100 g', g: 100, n: Math.round((g || 100)) / 100, eigen: true } : { name, kcal, p, einheit: 'Portion', g: 100, n: 1, eigen: true }; }
+function rezeptAlsEssen(r) { return { name: r.name, kcal: Math.round(r.kcal), p: Math.round(r.protein), einheit: 'Portion', g: 100, n: 1, rezept: true }; }
+function essenListe(z) { return z.leben.essen.eigene.concat(ESSEN_DB, REZEPTE.map(rezeptAlsEssen)); }
+function findeEssen(z, name) { return essenListe(z).find(x => x.name === name) || null; }
+function essenSuche(z, text, max) {
+  const w = klar(text).split(' ').filter(Boolean); if (!w.length) return [];
+  return essenListe(z).map((x, i) => { const n = klar(x.name), alles = n + ' ' + klar(x.such); if (!w.every(t => alles.includes(t))) return null; return { x, p: (n === w.join(' ') ? 0 : n.startsWith(w[0]) ? 1 : w.every(t => n.includes(t)) ? 2 : 3) + (x.rezept ? 1.5 : 0) + (x.eigen ? -.5 : 0) + i / 1e4 }; }).filter(Boolean).sort((a, b) => a.p - b.p).slice(0, max || 6).map(e => e.x);
+}
+/* Fremde oder beschädigte Daten (Backup) auf das Nötige zurückstutzen */
+function pruefeEssen(e) {
+  const l = v => Array.isArray(v) ? v : [], o = e || {}, ok = n => Number.isFinite(n) && n >= 0;
+  return { eigene: l(o.eigene).filter(x => x && typeof x.name === 'string' && ok(x.kcal) && ok(x.p) && x.g > 0 && x.n > 0).map(x => ({ name: x.name.slice(0, 40), kcal: x.kcal, p: x.p, einheit: x.einheit === '100 g' ? '100 g' : 'Portion', g: x.g, n: x.n, eigen: true })).slice(0, 200), gelernt: l(o.gelernt).filter(x => x && Array.isArray(x.l) && x.l.length && x.l.length <= 8 && x.l.every(q => Array.isArray(q) && typeof q[0] === 'string' && q[1] > 0) && typeof x.v === 'string' && /^[A-Za-z0-9+/=]{684}$/.test(x.v)).map(x => ({ l: x.l.map(q => [q[0].slice(0, 40), +q[1]]), v: x.v })).slice(0, 40), zuletzt: l(o.zuletzt).filter(x => typeof x === 'string').slice(0, 12) };
+}
+function mischeEssen(a, b) { a = pruefeEssen(a); b = pruefeEssen(b); return pruefeEssen({ eigene: b.eigene.concat(a.eigene.filter(x => !b.eigene.some(y => y.name === x.name))), gelernt: b.gelernt.concat(a.gelernt.filter(x => !b.gelernt.some(y => y.v === x.v))), zuletzt: [...new Set(b.zuletzt.concat(a.zuletzt))] }); }
+/* ---------- Scan: Bildausschnitte gegen die Wortvektoren ---------- */
+const SCAN_DIM = 512;
+/* Ganzes Bild, bei länglichen Fotos beide Enden, vier Ecken, Mitte und neun Kacheln für Kleines am Rand */
+function scanFelder(W, H) {
+  const k = Math.min(W, H), r = [[(W - k) >> 1, (H - k) >> 1, k]]; if (Math.max(W, H) / k > 1.2) r.push([0, 0, k], [W - k, H - k, k]);
+  const q = Math.floor(k * .58), s = Math.floor(k * .42); for (const y of [0, H - q]) for (const x of [0, W - q]) r.push([x, y, q]); r.push([(W - q) >> 1, (H - q) >> 1, q]);
+  for (const y of [0, (H - s) >> 1, H - s]) for (const x of [0, (W - s) >> 1, W - s]) r.push([x, y, s]);
+  return r;
+}
+let SCAN_GRUPPE = null;
+function scanGruppe(name) { if (!SCAN_GRUPPE) { SCAN_GRUPPE = {}; ESSEN_GRUPPEN.forEach((g, i) => g.forEach(n => { SCAN_GRUPPE[n] = i; })); } return SCAN_GRUPPE[name] == null ? name : SCAN_GRUPPE[name]; }
+const vekText = v => { let s = ''; for (let i = 0; i < SCAN_DIM; i++) s += String.fromCharCode(Math.max(-127, Math.min(127, Math.round(v[i] * 400))) & 255); return btoa(s); };
+const textVek = t => { const s = atob(t), v = new Float32Array(SCAN_DIM); let l = 0; for (let i = 0; i < SCAN_DIM; i++) { const b = s.charCodeAt(i); v[i] = b > 127 ? b - 256 : b; l += v[i] * v[i]; } l = Math.sqrt(l) || 1; for (let i = 0; i < SCAN_DIM; i++) v[i] /= l; return v; };
+/* vektoren: je Ausschnitt ein normierter Vektor. woerter: Int8Array mit einem Vektor je ESSEN_DB-Eintrag. gelernt: [{ l: [[Name, Menge]], v: Text }], also ganze Mahlzeiten */
+function scanAuswerten(vektoren, woerter, gelernt) {
+  const N = ESSEN_DB.length, best = new Float32Array(N), summe = new Float32Array(N), gruppe = {}, laenge = new Float32Array(N);
+  for (let i = 0; i < N; i++) { let l = 0; for (let j = 0; j < SCAN_DIM; j++) l += woerter[i * SCAN_DIM + j] ** 2; laenge[i] = Math.sqrt(l) || 1; }
+  vektoren.forEach((e, n) => {
+    const s = new Float32Array(N); let max = -9; for (let i = 0; i < N; i++) { let d = 0; for (let j = 0, k = i * SCAN_DIM; j < SCAN_DIM; j++, k++) d += woerter[k] * e[j]; s[i] = d / laenge[i] * 50; if (s[i] > max) max = s[i]; }
+    let z = 0; for (let i = 0; i < N; i++) { s[i] = Math.exp(s[i] - max); z += s[i]; } const klein = n >= vektoren.length - 9, gew = n === 0 ? 1 : klein ? .7 : .85, g = {};
+    for (let i = 0; i < N; i++) { const p = s[i] / z; best[i] = Math.max(best[i], p * gew); summe[i] += p * (n === 0 ? 2 : klein ? .5 : 1); const f = scanGruppe(ESSEN_DB[i].name); g[f] = (g[f] || 0) + p * gew; }
+    for (const f in g) gruppe[f] = Math.max(gruppe[f] || 0, g[f]);
+  });
+  let sm = 0; for (let i = 0; i < N; i++) sm = Math.max(sm, summe[i]); const folge = ESSEN_DB.map((x, i) => i).sort((a, b) => (best[b] * .55 + summe[b] / sm * .45) - (best[a] * .55 + summe[a] / sm * .45)), sicher = [], belegt = new Set();
+  // Eine Mahlzeit, die du schon einmal korrigiert hast: genauso wieder vorschlagen, sonst nichts dazuraten
+  let treffer = null, nah = .87; for (const q of gelernt) { const v = textVek(q.v); let d = 0; for (let j = 0; j < SCAN_DIM; j++) d += v[j] * vektoren[0][j]; if (d > nah) { nah = d; treffer = q; } }
+  if (treffer) return { sicher: treffer.l.map(q => q[0]), mengen: Object.fromEntries(treffer.l), rest: folge.map(i => ESSEN_DB[i].name).filter(n => !treffer.l.some(q => q[0] === n)).slice(0, 16) };
+  for (const i of folge) { const n = ESSEN_DB[i].name, f = scanGruppe(n); if (sicher.length < 5 && !belegt.has(f) && gruppe[f] > (sicher.length ? .55 : .4) && best[i] > .16) { sicher.push(n); belegt.add(f); } }
+  const rest = folge.slice(0, 24).map(i => ESSEN_DB[i].name).filter(n => !sicher.includes(n));
+  // Mehrere Sorten Sushi auf einem Teller sind gemischtes Sushi
+  const su = ['Maki-Sushi', 'Nigiri-Sushi', 'California Roll'], at = sicher.findIndex(n => su.includes(n)); if (at >= 0 && best[ESSEN_DB.findIndex(x => x.name === 'Sushi gemischt')] > .15) { rest.unshift(sicher[at]); sicher[at] = 'Sushi gemischt'; const k = rest.indexOf('Sushi gemischt'); if (k >= 0) rest.splice(k, 1); }
+  return { sicher, mengen: {}, rest: rest.slice(0, 16) };
 }
 </script>
 
@@ -4547,7 +4714,7 @@ function renderOnboarding() {
     inhalt = `<div class="ob-hero speed">${maskottchen('freut', 'gross')}</div>
       <h1 class="titel-mega">DOJO</h1>
       <p class="ob-lead">Dein Leben als Training. Jeder Muskel hat ein Level, jede Mahlzeit, jede Seite und jede Einheit bringt dich weiter.</p>
-      <label class="btn btn-ghost voll" for="import-datei">Ich habe ein Backup</label><input type="file" id="import-datei" accept=".json,application/json" hidden>`;
+      <div class="ob-stand"><p>Du hattest Dojo schon?</p><button class="btn btn-ghost voll" data-a="stand-ein">Stand einfügen</button><label class="btn-text" for="import-datei" role="button">Backup-Datei wählen</label></div><input type="file" id="import-datei" accept=".json,application/json" hidden>`;
   } else if (s === 1) {
     inhalt = `<h2 class="titel">Deine Daten</h2><p class="muted">Schon vorausgefüllt – einfach anpassen.</p>
       <label class="feld"><span>Wie soll ich dich nennen?</span><input type="text" maxlength="24" value="${esc(o.name)}" data-ob="name" placeholder="Dein Name (optional)" autocomplete="given-name"></label>
@@ -4677,7 +4844,7 @@ const EXTRA_SCHNELL = [
 function renderEssenTag() {
   const h = heute(), ft = findeTag(Z, h);
   const e = SP.tu[h] || { kcal: 0, protein: 0, ziel: { kcal: ziele(Z).kcal, protein: ziele(Z).protein } };
-  let html = lueckeKarte(true);
+  let html = essenKarte() + lueckeKarte(true);
   if (!ft) {
     html += `<section class="panel leer">${maskottchen('besorgt', 'mittel')}<h2 class="titel">Kein Plan für heute</h2>
       <p>Lass uns schnell deinen Wochenplan erstellen – dauert nur ein paar Sekunden.</p>
@@ -4698,8 +4865,8 @@ function renderEssenTag() {
   // Extra gegessen
   const extras = (Z.log[h] && Z.log[h].extras) || [];
   html += `<section class="panel extra">
-    <h3 class="titel-klein">➕ Extra gegessen</h3>
-    <p class="muted klein">Spontan was genascht? Zählt für Kalorien und XP.</p>
+    <h3 class="titel-klein">Heute eingetragen</h3>
+    <p class="muted klein">Alles, was du außer der Reihe gegessen hast. Es zählt für Kalorien und XP.</p>
     <div class="schnell-reihe">${EXTRA_SCHNELL.map((x, i) => `<button class="chip chip-btn" data-a="extra-schnell" data-i="${i}">${x.emoji} ${x.text} <small>${x.kcal}</small></button>`).join('')}</div>
     <form class="extra-form" data-form="extra">
       <input type="number" inputmode="numeric" name="kcal" min="1" max="5000" placeholder="kcal" aria-label="Kalorien" required>
@@ -5236,9 +5403,10 @@ function renderEinstellungen() {
     + einstellungsGruppe('prospekte', '🗞️ Prospekt-Links', Z.prospekte.map((x, i) => `<label class="feld"><span>${esc(x.name)}</span><input type="url" value="${esc(x.url)}" data-prospekt="${i}"></label>`).join(''))
     + einstellungsGruppe('darstellung', '🎨 Darstellung', feldAuswahl('einstellungen.theme', 'Farbschema', Z.einstellungen.theme, [['tusche', 'Hell'], ['nacht', 'Dunkel']]) + feldAuswahl('einstellungen.start', 'Tagesstart am Morgen', Z.einstellungen.start || 'an', [['an', 'An'], ['aus', 'Aus']]) + feldAuswahl('einstellungen.ton', 'Töne bei Erledigt und Aufstieg', Z.einstellungen.ton || 'an', [['an', 'An'], ['aus', 'Aus']]))
     + einstellungsGruppe('daten', '💾 Daten & Backup', `
-      <p class="muted klein">${SYNC.db ? 'Gespeichert in Claude, gleich auf Handy und Mac. Stand: ' + (SYNC.stand === 'fehler' ? 'gerade nicht erreichbar, wird nachgeholt' : 'gesichert') + '.' : 'Alles bleibt nur auf diesem Gerät. Mach ab und zu ein Backup.'} Dein altes Mampf-Dojo holst du hier mit seiner Backup-Datei herein.</p>
+      <p class="muted klein">${SYNC.db ? 'Gespeichert in Claude, gleich auf Handy und Mac. Stand: ' + (SYNC.stand === 'fehler' ? 'gerade nicht erreichbar, wird nachgeholt' : 'gesichert') + '.' : 'Alles bleibt nur auf diesem Gerät. Mach ab und zu ein Backup.'}</p>
       <div class="knopf-reihe"><button class="btn" data-a="export">📤 Backup exportieren</button><label class="btn btn-ghost" for="import-datei">📥 Backup importieren</label></div>
       <input type="file" id="import-datei" accept=".json,application/json" hidden>
+      ${inClaude() ? '' : '<button class="btn btn-ghost" data-a="umzug-auf">Neues Icon und neuer Name</button>'}
       <button class="btn btn-rot btn-klein" data-a="reset">Alles zurücksetzen</button>`)
     + einstellungsGruppe('ueber', 'ℹ️ Über die App', `
       <p><b>Dojo</b> Version <b>${APP_VERSION}</b></p>
@@ -5321,22 +5489,25 @@ function importieren(input) {
   const f = input.files && input.files[0];
   if (!f) return;
   const leser = new FileReader();
-  leser.onload = () => {
-    try {
-      const neu = importiereDaten(String(leser.result));
-      if (!Z.profil) { // Frisch eingerichtete App: Backup direkt übernehmen, ohne Fragen. Bilder und Fotos stecken nicht im Backup.
-        if (!neu.profil) { toast('Die Datei enthält nur Ziele. Richte die App erst ein und lade sie danach.', 'fehler'); input.value = ''; return; }
-        Z = neu; Z.leben.bilder = Z.leben.bilder.filter(b => bildSrc(b)); Z.leben.fotoAm = null; PREIS_OVERRIDES = Z.preise || {}; initRezepte(); UI.ob = null; UI.obSchritt = 0; UI.spruch = null; UI.wocheId = null; UI.tab = 'heute'; aktualisiereZiele(Z); merkeTag(Z, berechneSpielstand(Z));
-        speichern(); render(); scrollTo(0, 0); toast('Willkommen zurück. Dein Backup ist drin.', 'erfolg'); return;
-      }
-      frage('Backup dazuladen? Beide Stände werden zusammengeführt, deine Einträge hier bleiben erhalten.', 'Dazuladen', () => {
-        Z = verschmelze(Z, neu); Z.leben.bilder = Z.leben.bilder.filter(b => bildSrc(b)); PREIS_OVERRIDES = Z.preise || {}; initRezepte(); UI.spruch = null; UI.wocheId = null; aktualisiereZiele(Z); merkeTag(Z, berechneSpielstand(Z));
-        speichern(); render(); toast('Backup ist drin.', 'erfolg');
-      });
-    } catch (e) { toast('⚠️ ' + esc(e.message), 'fehler'); }
-    input.value = '';
-  };
+  leser.onload = () => { standRein(String(leser.result)); input.value = ''; };
   leser.readAsText(f);
+}
+async function standRein(text) {
+  try {
+    const neu = importiereDaten(text);
+    if (!Z.profil) { // Frisch eingerichtete App: Stand direkt übernehmen, ohne Fragen
+      if (!neu.profil) { toast('Darin stehen nur Ziele. Richte die App erst ein und lade sie danach.', 'fehler'); return; }
+      await beigabenRein(text);
+      Z = neu; Z.leben.bilder = Z.leben.bilder.filter(b => bildSrc(b)); Z.leben.fotoAm = null; try { await fotosLaden(); if (FOTOS.liste.length) Z.leben.fotoAm = FOTOS.liste[FOTOS.liste.length - 1].datum; } catch (e) { /* ohne Fotos weiter */ }
+      PREIS_OVERRIDES = Z.preise || {}; initRezepte(); UI.ob = null; UI.obSchritt = 0; UI.spruch = null; UI.wocheId = null; UI.tab = 'heute'; aktualisiereZiele(Z); merkeTag(Z, berechneSpielstand(Z));
+      iconOk(); speichern(); render(); scrollTo(0, 0); toast('Willkommen zurück. Dein Stand ist drin.', 'erfolg'); return;
+    }
+    frage('Backup dazuladen? Beide Stände werden zusammengeführt, deine Einträge hier bleiben erhalten.', 'Dazuladen', async () => {
+      await beigabenRein(text);
+      Z = verschmelze(Z, neu); Z.leben.bilder = Z.leben.bilder.filter(b => bildSrc(b)); PREIS_OVERRIDES = Z.preise || {}; initRezepte(); UI.spruch = null; UI.wocheId = null; aktualisiereZiele(Z); merkeTag(Z, berechneSpielstand(Z));
+      speichern(); render(); toast('Backup ist drin.', 'erfolg');
+    });
+  } catch (e) { toast('⚠️ ' + esc(e.message), 'fehler'); }
 }
 function pruefeUndKalibriere() {
   const k = pruefeKalibrierung(Z);
@@ -5877,11 +6048,11 @@ function renderHeute() {
   const leer = f === 'ok' ? 'Noch nichts geschafft. Fang mit dem Leichtesten an.' : f === 'aus' ? 'Nichts übersprungen.' : liste.length >= 3 && ok.length === liste.length ? `Voller Tag. +${LXP.vollerTag} XP.` : aus.length ? 'Nichts mehr offen.' : 'Für diesen Tag ist nichts geplant.';
   return kopfzeile(true) + `<section class="held runde-kopf"><div class="tag-oben"><h1>${zieh('Tag ' + ru.tag)}<small>/${RUNDE}</small></h1><div class="blaettern"><button data-a="tag-vor" data-wert="-1" ${d <= Z.koerper.ab ? 'disabled' : ''} aria-label="Einen Tag zurück">${PFEIL}</button><button data-a="tag-vor" data-wert="1" ${d >= h ? 'disabled' : ''} aria-label="Einen Tag vor">${PFEIL}</button></div></div>
       ${d < h ? `<p class="kb-info"><b>${WT_LANG[wochentag(d)]}, ${fmtTag(d)}</b> ${fest ? 'Nur ansehen.' : 'Hier kannst du noch nachtragen.'} <button class="btn-text" data-a="tag-heute">Zu heute</button></p>` : ''}</section>
-    ${spielerKarte()}${d === h ? abendKarte() + wichtigKarte() : ''}
+    ${spielerKarte()}${d === h ? umzugKarte() + abendKarte() + wichtigKarte() : ''}
     <section class="block gewohnheiten"><div class="reiter" role="group" aria-label="Gewohnheiten">${reiter('offen', offen.length, 'Offen')}${reiter('ok', ok.length, 'Erledigt')}${reiter('aus', aus.length, 'Übersprungen')}<button class="reiter-plus" data-a="katalog" aria-label="Gewohnheit dazunehmen">${PLUS}</button></div>
       ${zeig.length ? `<ul class="gw-liste">${zeig.map(x => gwZeile(x, d, fest)).join('')}</ul>` : `<p class="gw-leer">${leer}</p>`}
       ${f === 'offen' && d === h && offen.length && ok.length ? '<button class="btn-text" data-a="rest-aus">Rest für heute überspringen</button>' : ''}</section>
-    ${d === h ? lueckeKarte() + (arbeitAufHeute() ? arbeitBlock(true) : '') + jpPanel() + motivPanel() + pruefPanel() + waagePanel() + `<section class="block"><header class="block-kopf"><h2>Kommt näher</h2><button class="btn-text" data-a="tab" data-tab="leben">Alle Ziele</button></header>${zielListe(naechsteZiele(Z, 3), true)}</section>` : ''}`;
+    ${d === h ? essenKarte() + lueckeKarte() + (arbeitAufHeute() ? arbeitBlock(true) : '') + jpPanel() + motivPanel() + pruefPanel() + waagePanel() + `<section class="block"><header class="block-kopf"><h2>Kommt näher</h2><button class="btn-text" data-a="tab" data-tab="leben">Alle Ziele</button></header>${zielListe(naechsteZiele(Z, 3), true)}</section>` : ''}`;
 }
 function spielerKarte() {
   const r = rangInfo(SP.level), ws = SP.werte, von = SP.levelStart, bis = SP.levelEnde, k = kette(Z);
@@ -5964,7 +6135,7 @@ document.addEventListener('change', e => { if (e.target.id === 'bild-datei') bil
 function mehrSheet() {
   const zeile = ([bild, name, text, a, x]) => { const innen = `${kachelBild(bild)}<span><b>${esc(name)}</b><small>${esc(text)}</small></span>`; return `<li>${a === 'link' ? `<a href="${PUSHSCROLL_LINK}" target="_blank" rel="noopener">${innen}</a>` : `<button data-a="${a}" ${a === 'tab' ? `data-tab="${x}"` : x ? `data-id="${x}"` : ''}>${innen}</button>`}</li>`; };
   const seiten = [['halt', 'Ziele', 'Deine Ziele, Bücher und Bereiche', 'tab', 'leben'], ['aufstehen', 'Einblicke', 'Deine fünf Werte und dein Verlauf', 'tab', 'einblicke'], ['essen', 'Einkauf', 'Einkaufsliste und Budget der Woche', 'tab', 'einkauf'], ['arbeit', wegName(Z, 'arbeit'), 'Anrufe, Gespräche, Termine zählen', 'weg', 'arbeit'], ['dusche', 'Profil', 'Rang, Gewicht, Einstellungen, Backup', 'tab', 'profil']];
-  const tun = [['pinsel', 'Japanisch', 'Jeden Tag eine kleine Lektion ab null', 'jp-auf'], ['halt', 'Tag abschließen', 'Zurückschauen und morgen festlegen', 'abend-auf'], ['koerper', 'Fotos', 'Deinen Körper im Vergleich sehen', 'fotos-auf'], ['lesen', 'Lesen', 'Gelesene Seiten eintragen', 'seiten-auf'], ['fokus', 'Fokus', 'Uhr für konzentriertes Arbeiten', 'uhr-auf', 'fokus'], ['meditieren', 'Meditieren', 'Uhr zum Stillsitzen', 'uhr-auf', 'meditieren'], ['atem', 'Atem', 'Geführt atmen, vier Sekunden je Schritt', 'atem-auf'], ['tagebuch', 'Tagebuch', 'Ein paar Sätze zum Tag', 'tagebuch-auf'], ['laufen', 'Health', 'Schritte und Gewicht vom iPhone holen', 'health-auf'], ['liege', 'PushScroll', 'Öffnet deine Liegestütz-App', 'link'], ['projekt', wegName(Z, 'projekt'), 'Dein Projekt mit Zielen und Zahlen', 'weg', 'projekt']];
+  const tun = [['essen', 'Essen scannen', 'Foto machen oder suchen, dann eintragen', 'es-auf'], ['pinsel', 'Japanisch', 'Jeden Tag eine kleine Lektion ab null', 'jp-auf'], ['halt', 'Tag abschließen', 'Zurückschauen und morgen festlegen', 'abend-auf'], ['koerper', 'Fotos', 'Deinen Körper im Vergleich sehen', 'fotos-auf'], ['lesen', 'Lesen', 'Gelesene Seiten eintragen', 'seiten-auf'], ['fokus', 'Fokus', 'Uhr für konzentriertes Arbeiten', 'uhr-auf', 'fokus'], ['meditieren', 'Meditieren', 'Uhr zum Stillsitzen', 'uhr-auf', 'meditieren'], ['atem', 'Atem', 'Geführt atmen, vier Sekunden je Schritt', 'atem-auf'], ['tagebuch', 'Tagebuch', 'Ein paar Sätze zum Tag', 'tagebuch-auf'], ['laufen', 'Health', 'Schritte und Gewicht vom iPhone holen', 'health-auf'], ['liege', 'PushScroll', 'Öffnet deine Liegestütz-App', 'link'], ['projekt', wegName(Z, 'projekt'), 'Dein Projekt mit Zielen und Zahlen', 'weg', 'projekt']];
   return `<h2 class="titel">Mehr</h2><ul class="mehr">${seiten.map(zeile).join('')}</ul><h3 class="titel-klein mehr-titel">Werkzeuge</h3><ul class="mehr">${tun.map(zeile).join('')}</ul>`;
 }
 const UHR = { fokus: { name: 'Fokus', bild: 'g-fokus', zeiten: [15, 25, 45, 60], text: 'Handy weg, eine Sache.' }, meditieren: { name: 'Meditieren', bild: 'g-meditieren', zeiten: [5, 10, 15, 30], text: 'Setz dich hin. Nur atmen.' } };
@@ -6807,6 +6978,164 @@ Object.assign(FORMULARE, {
   wichtig: f => { const t = f.text.value.trim(); if (!t) return; Z.leben.wichtig[heute()] = { t, ok: false }; speichern(); const y = scrollY; render(); scrollTo(0, y); },
   abend: f => { const h = heute(), m = addTage(h, 1), s = f.stolz.value.trim(), w = f.morgen.value.trim(), tag = runde(Z).tag; schliesseSheet(); const vor = document.querySelectorAll('.overlay').length; aktion(() => { merkeWochenziel(Z, h); if (s) Z.leben.tagebuch[h] = s; else delete Z.leben.tagebuch[h]; if (w) Z.leben.wichtig[m] = { t: w, ok: false }; else delete Z.leben.wichtig[m]; Z.leben.abend[h] = true; }); if (document.querySelectorAll('.overlay').length === vor) siegelGross('完', `Tag ${tag} besiegelt`, `${w ? `Morgen zuerst: ${esc(w)}. ` : ''}<span lang="ja">おやすみ</span>, oyasumi, gute Nacht.`); },
   arbeitziel: f => { Z.leben.arbeitZiel = Math.max(0, Math.round(zahl(f.ziel.value) || 0)); speichern(); const y = scrollY; render(); scrollTo(0, y); toast('Ziel gespeichert.', 'erfolg'); },
+});
+</script>
+
+<script data-teil="ui">
+'use strict';
+/* =====================================================================
+   AB 2.3.0 – ESSEN SCANNEN: Foto, Suche, eigene Lebensmittel
+   Die Bilderkennung läuft im Browser (scan/, einmal laden, danach offline). Fotos verlassen das Handy nicht.
+   In der Claude-Version schaut stattdessen Claude auf das Foto (Fähigkeit „sample“).
+   ===================================================================== */
+const SCAN = { cache: 'dojo-scan-1', bereit: null, gross: { 'scan/modell.onnx': 45.2, 'scan/ort-wasm-simd-threaded.wasm': 14.8 } };
+const SCAN_MB = 60, inClaude = () => !!(self.claude && self.claude.use);
+async function scanDatei(pfad, fort) {
+  let c = null; try { c = await caches.open(SCAN.cache); } catch (e) { /* ohne Speicher wird jedes Mal geladen */ }
+  const da = c && await c.match(pfad); if (da) { fort(SCAN.gross[pfad] || 0); return da.arrayBuffer(); }
+  const r = await fetch(pfad); if (!r.ok) throw new Error('laden ' + r.status); const teile = [], l = r.body.getReader(); for (;;) { const { done, value } = await l.read(); if (done) break; teile.push(value); fort(value.length / 1e6); }
+  const b = new Blob(teile); if (c) try { await c.put(pfad, new Response(b)); } catch (e) { console.warn('Scan-Speicher', e); } return b.arrayBuffer();
+}
+async function scanDa() { try { const c = await caches.open(SCAN.cache); return !!(await c.match('scan/modell.onnx')); } catch (e) { return false; } }
+function scanLaden(fort) {
+  if (!SCAN.bereit) SCAN.bereit = (async () => {
+    let mb = 0; const plus = x => { mb += x; fort(Math.min(1, mb / SCAN_MB)); }, [ort, wasm, modell, woerter] = await Promise.all([import(new URL('scan/ort.mjs', location.href).href), scanDatei('scan/ort-wasm-simd-threaded.wasm', plus), scanDatei('scan/modell.onnx', plus), fetch('scan/woerter.bin').then(r => { if (!r.ok) throw new Error('woerter'); return r.arrayBuffer(); })]);
+    ort.env.wasm.numThreads = 1; ort.env.wasm.wasmBinary = wasm;
+    // iPhones verweigern die 4 GB Adressraum, die ONNX Runtime vorsorglich reserviert. 512 MB reichen für dieses Modell.
+    const Echt = WebAssembly.Memory; let sitzung; WebAssembly.Memory = function (o) { return new Echt(o.maximum > 8192 ? { ...o, maximum: 8192 } : o); }; WebAssembly.Memory.prototype = Echt.prototype;
+    try { sitzung = await ort.InferenceSession.create(new Uint8Array(modell), { executionProviders: ['wasm'] }); } finally { WebAssembly.Memory = Echt; }
+    return { ort, sitzung, woerter: new Int8Array(woerter) };
+  })().catch(e => { SCAN.bereit = null; throw e; });
+  return SCAN.bereit;
+}
+async function scanBild(blob, fort) {
+  const { ort, sitzung, woerter } = await scanLaden(() => 0), bild = await createImageBitmap(blob), felder = scanFelder(bild.width, bild.height), c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }), vek = [];
+  c.width = c.height = 224; g.imageSmoothingQuality = 'high'; const M = [.48145466, .4578275, .40821073], S = [.26862954, .26130258, .27577711];
+  for (let i = 0; i < felder.length; i++) {
+    const [x, y, k] = felder[i]; g.drawImage(bild, x, y, k, k, 0, 0, 224, 224); const p = g.getImageData(0, 0, 224, 224).data, t = new Float32Array(3 * 224 * 224); for (let j = 0, n = 224 * 224; j < n; j++) for (let f = 0; f < 3; f++) t[f * n + j] = (p[j * 4 + f] / 255 - M[f]) / S[f];
+    const a = await sitzung.run({ bild: new ort.Tensor('float32', t, [1, 3, 224, 224]) }); vek.push(Float32Array.from(a.vektor.data)); fort((i + 1) / felder.length); await new Promise(r => setTimeout(r));
+  }
+  bild.close(); return { vektor: vek[0], ...scanAuswerten(vek, woerter, Z.leben.essen.gelernt) };
+}
+/* Claude-Version: Claude nennt Gericht, Menge und Werte. Antwort ist fremder Text, deshalb wird alles geprüft und gekürzt. */
+async function scanMitClaude(blobs) {
+  const sample = await self.claude.use('sample'), l = sample && await sample.limits().catch(() => null); if (!l || !l.images) throw new Error('kein Zugriff');
+  const a = await sample.json('Die Fotos zeigen eine Mahlzeit, eventuell aus mehreren Blickwinkeln oder mehrere Teile davon. Nenne jedes Essen und Getränk einmal und schätze die sichtbare Menge. Antworte nur mit einem JSON-Array auf Deutsch, je Eintrag: {"name": kurzer Name, "einheit": "Stück" | "Teller" | "Schale" | "Glas" | "Portion" | "Scheibe", "anzahl": Zahl, "gramm": Gramm je Einheit, "kcal100": kcal je 100 g, "eiweiss100": Eiweiß in g je 100 g}. Kein Essen zu sehen: [].', { images: blobs.slice(0, l.images.maxCount), cache: false });
+  const z = (v, von, bis) => { const n = Number(v); return Number.isFinite(n) ? Math.min(bis, Math.max(von, n)) : null; };
+  return (Array.isArray(a) ? a : []).slice(0, 8).map(e => ({ name: String(e.name || '').slice(0, 40), einheit: ['Stück', 'Teller', 'Schale', 'Glas', 'Portion', 'Scheibe'].includes(e.einheit) ? e.einheit : 'Portion', n: z(e.anzahl, .25, 60), g: z(e.gramm, 1, 1500), kcal: z(e.kcal100, 0, 900), p: z(e.eiweiss100, 0, 90) })).filter(e => e.name && e.n && e.g && e.kcal != null && e.p != null);
+}
+
+/* ---------- Blatt „Essen eintragen“ ---------- */
+function mahlLeer() { return { fotos: [], liste: [], vor: [], laden: null, suche: '', neu: null, offen: -1, hand: [], fehler: '' }; }
+function mahlDazu(x, vonHand) { const M = UI.mahl; if (M.liste.some(y => y.name === x.name)) return; M.liste.push({ ...x }); M.vor = M.vor.filter(n => n !== x.name); if (vonHand) M.hand.push(x.name); }
+function essenKarte() {
+  return `<section class="es-karte"><h2>Was hast du gegessen?</h2><div class="es-start"><label class="btn btn-essen" for="es-foto" role="button">${KAMERA}Foto</label><button class="btn btn-ghost" data-a="es-suchen">${LUPE}Suchen</button></div></section>`;
+}
+const KAMERA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5h4.5l1.5-2.5h6l1.5 2.5H21V19H3z"/><circle cx="12" cy="13" r="3.6"/></svg>', LUPE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg>';
+function essenSheet() {
+  const M = UI.mahl, sum = M.liste.reduce((a, x) => { const w = essenWert(x); return { kcal: a.kcal + w.kcal, protein: a.protein + w.protein }; }, { kcal: 0, protein: 0 }), zuletzt = Z.leben.essen.zuletzt.filter(n => !M.liste.some(x => x.name === n)).slice(0, 6), belegt = M.liste.map(x => scanGruppe(x.name)), vor = M.vor.filter(n => !belegt.includes(scanGruppe(n)));
+  return `<h2 class="titel">Essen eintragen</h2>
+    ${M.fotos.length ? `<div class="es-fotos">${M.fotos.map((f, i) => `<img src="${f}" alt="Foto ${i + 1}">`).join('')}</div>` : ''}
+    ${M.laden ? `<div class="es-laden" role="status"><b>${M.laden.text}</b>${leiste(M.laden.q)}</div>` : `<div class="es-start"><label class="btn ${M.liste.length ? 'btn-ghost' : 'btn-essen'}" for="es-foto" role="button">${KAMERA}${M.fotos.length ? 'Foto dazu' : 'Foto'}</label><label class="btn btn-ghost" for="es-suche" role="button">${LUPE}Suchen</label></div>${M.fotos.length || inClaude() || SCAN.schonDa ? '' : `<p class="leise">Beim ersten Foto lädt die App einmalig ${SCAN_MB} MB, am besten im WLAN. Danach geht es ohne Internet, und deine Fotos bleiben auf dem Handy.</p>`}`}
+    ${M.fehler ? `<p class="hinweis" role="alert">${M.fehler}</p>` : ''}
+    ${M.liste.length ? `<h3 class="titel-klein es-zwischen">${M.fotos.length && !M.laden ? 'Stimmt das?' : 'Deine Mahlzeit'}</h3><ul class="es-liste">${M.liste.map((x, i) => { const w = essenWert(x); return `<li><button class="es-name" data-a="es-offen" data-i="${i}" aria-expanded="${M.offen === i}"><b>${esc(x.name)}</b><small>${fmtZahl(w.kcal)} kcal, ${w.protein} g Protein</small></button><div class="es-menge"><button data-a="es-pm" data-i="${i}" data-wert="-1" aria-label="${esc(x.name)}: weniger">−</button><span><input type="text" inputmode="decimal" data-es="${i}" value="${mengeZahl(x.einheit === '100 g' ? x.n * 100 : x.n)}" aria-label="${esc(x.name)}: Menge"><small>${x.einheit === '100 g' ? 'Gramm' : x.einheit}</small></span><button data-a="es-pm" data-i="${i}" data-wert="1" aria-label="${esc(x.name)}: mehr">+</button></div>${M.offen === i ? `<div class="es-tausch">${(x.statt || []).length ? `<p>Doch etwas anderes?</p><div class="wahl-reihe umbruch">${x.statt.map(n => `<button class="wahl" data-a="es-statt" data-i="${i}" data-name="${esc(n)}">${esc(n)}</button>`).join('')}</div>` : ''}<button class="btn-text" data-a="es-weg" data-i="${i}">Entfernen</button></div>` : ''}</li>`; }).join('')}</ul>` : ''}
+    ${vor.length && !M.laden ? `<h3 class="titel-klein es-zwischen">${M.liste.length ? 'Auch dabei?' : 'Was davon ist es?'}</h3><div class="wahl-reihe umbruch">${vor.slice(0, 6).map(n => `<button class="wahl" data-a="es-dazu" data-name="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div>` : ''}
+    <div class="feld es-suchfeld"><label for="es-suche">${M.liste.length || M.fotos.length ? 'Fehlt etwas?' : 'Suchen'}</label><input type="search" id="es-suche" value="${esc(M.suche)}" placeholder="Sushi, Gurkensalat, Döner …" autocomplete="off" enterkeyhint="search"></div><div id="es-treffer">${essenTreffer()}</div>
+    ${!M.liste.length && !M.fotos.length && zuletzt.length ? `<h3 class="titel-klein es-zwischen">Zuletzt</h3><div class="wahl-reihe umbruch">${zuletzt.map(n => `<button class="wahl" data-a="es-dazu" data-name="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div>` : ''}
+    ${M.liste.length ? `<div class="es-summe"><p><b>${fmtZahl(sum.kcal)} kcal</b> ${sum.protein} g Protein, geschätzt</p><button class="btn btn-gross btn-essen" data-a="es-fertig" ${M.laden ? 'disabled' : ''}>Eintragen</button></div>` : ''}`;
+}
+function essenTreffer() {
+  const M = UI.mahl, t = M.suche.trim(); if (M.neu) return neuesEssenForm(); if (!t) return '<button class="btn-text" data-a="es-neu">Eigenes Essen anlegen</button>';
+  const l = essenSuche(Z, t, 7); return `<ul class="es-treffer">${l.map(x => { const w = essenWert(x); return `<li><button data-a="es-dazu" data-name="${esc(x.name)}"><span><b>${esc(x.name)}</b><small>${esc(essenMenge(x))}${x.eigen ? ', von dir' : x.rezept ? ', aus deinen Rezepten' : ''}</small></span><em>${fmtZahl(w.kcal)} kcal</em></button></li>`; }).join('')}<li><button class="neu" data-a="es-neu"><span><b>„${esc(t.slice(0, 40))}“ selbst anlegen</b><small>${l.length ? 'Falls es nicht dabei ist' : 'Kenne ich noch nicht'}</small></span><em>+</em></button></li></ul>`;
+}
+function neuesEssenForm() {
+  const n = UI.mahl.neu; return `<form class="es-neu" data-form="esneu"><h3 class="titel-klein">Eigenes Essen</h3><label class="feld"><span>Name</span><input type="text" name="name" maxlength="40" required value="${esc(n.name)}" autocomplete="off"></label>${WAEHLE([['portion', 'Pro Portion'], ['100', 'Pro 100 g']], n.je, 'es-je', 'aria-label="Angaben gelten"')}<div class="es-zahlen"><label class="feld"><span>kcal</span><input type="text" inputmode="decimal" name="kcal" required value="${esc(n.kcal)}"></label><label class="feld"><span>Protein (g)</span><input type="text" inputmode="decimal" name="p" value="${esc(n.p)}" placeholder="0"></label>${n.je === '100' ? `<label class="feld"><span>Gegessen (g)</span><input type="text" inputmode="decimal" name="g" value="${esc(n.g)}" placeholder="100"></label>` : ''}</div><p class="leise">Steht auf der Packung. Beim nächsten Mal findest du es über die Suche${inClaude() ? '' : ', und der Scanner merkt sich das Foto'}.</p><div class="knopf-reihe"><button class="btn btn-ghost" type="button" data-a="es-neu-zu">Abbrechen</button><button class="btn" type="submit">Anlegen</button></div></form>`;
+}
+function essenZeigen() { const s = $('#sheet-root .sheet'), y = s ? s.scrollTop : 0; if (UI.sheet !== 'essen' || !s) { oeffneSheet(essenSheet(), 'es-sheet'); UI.sheet = 'essen'; } else { aktualisiereSheet(essenSheet()); s.scrollTop = y; } }
+function essenAuf() { UI.mahl = mahlLeer(); scanDa().then(d => { SCAN.schonDa = d; }); essenZeigen(); }
+function essenTrefferNeu() { const t = $('#es-treffer'); if (t) t.innerHTML = essenTreffer(); }
+async function essenFotos(el) {
+  const dateien = [...el.files].slice(0, 6); el.value = ''; if (!dateien.length) return; if (UI.sheet !== 'essen' || !$('#sheet-root .sheet')) UI.mahl = mahlLeer();
+  const M = UI.mahl, stand = (text, q) => { M.laden = { text, q }; if (UI.mahl !== M || UI.sheet !== 'essen') return; const b = $('.es-laden b'), i = $('.es-laden .leiste i'); if (b && i) { b.textContent = text; i.style.width = Math.round(q * 100) + '%'; } else essenZeigen(); }, neu = [];
+  M.fehler = ''; M.offen = -1; stand('Fotos werden geöffnet', 0);
+  try {
+    for (const d of dateien) { const b = await bildKlein(d, 1100, .85); neu.push(b); M.fotos.push(URL.createObjectURL(b)); } M.laden = null; stand(inClaude() ? 'Claude schaut sich das Foto an' : 'Erkennung wird geladen', 0); essenZeigen();
+    if (inClaude()) { const l = await scanMitClaude(neu); l.forEach(x => mahlDazu({ ...x, statt: [] })); if (!l.length) M.fehler = 'Darauf erkenne ich kein Essen. Such es unten von Hand.'; }
+    else {
+      const da = await scanDa(); await scanLaden(q => { if (!da) stand(`Erkennung wird einmalig geladen, ${Math.round(q * SCAN_MB)} von ${SCAN_MB} MB`, q); });
+      for (let i = 0; i < neu.length; i++) { const r = await scanBild(neu[i], q => stand(neu.length > 1 ? `Foto ${i + 1} von ${neu.length}` : 'Essen wird erkannt', q)); M.vektor = r.vektor;
+        r.sicher.forEach(n => { const x = findeEssen(Z, n), g = scanGruppe(n); if (x && (r.mengen[n] || !M.liste.some(y => scanGruppe(y.name) === g))) mahlDazu({ ...x, n: r.mengen[n] || x.n, statt: r.rest.filter(q => q !== n).sort((a, b) => (scanGruppe(b) === g) - (scanGruppe(a) === g)).slice(0, 6) }); }); M.vor = [...new Set(M.vor.concat(r.rest))].filter(n => findeEssen(Z, n) && !M.liste.some(x => x.name === n)); }
+      if (!M.liste.length) M.fehler = 'Da bin ich unsicher. Tipp das Richtige an oder such es.';
+    }
+  } catch (e) { console.warn('Scan', e); M.fehler = navigator.onLine === false ? 'Für den ersten Scan brauchst du Internet. Such dein Essen solange unten.' : inClaude() ? 'Claude konnte das Foto gerade nicht ansehen. Such dein Essen unten.' : 'Das Foto ließ sich nicht auswerten. Such dein Essen unten.'; }
+  M.laden = null; if (UI.mahl === M && UI.sheet === 'essen' && $('#sheet-root .sheet')) essenZeigen();
+}
+function essenZahl(i, n) { const x = UI.mahl.liste[i]; if (!x || !Number.isFinite(n)) return; x.n = Math.min(60, Math.max(.1, Math.round(n * 100) / 100)); }
+
+document.addEventListener('input', e => { if (e.target.id === 'es-suche') { UI.mahl.suche = e.target.value; UI.mahl.neu = null; essenTrefferNeu(); } });
+document.addEventListener('focusin', e => { if (e.target.id === 'es-suche') setTimeout(() => e.target.closest('.feld').scrollIntoView({ block: 'start', behavior: reduzierteBewegung() ? 'auto' : 'smooth' }), 260); });
+document.addEventListener('change', e => { const t = e.target; if (t.id === 'es-foto') essenFotos(t); else if (t.dataset && t.dataset.es != null) { const x = UI.mahl.liste[+t.dataset.es], n = zahl(t.value); if (x && n > 0) essenZahl(+t.dataset.es, x.einheit === '100 g' ? n / 100 : n); essenZeigen(); } });
+Object.assign(HANDLER, {
+  'es-auf': () => essenAuf(), 'es-suchen': () => { essenAuf(); $('#es-suche').focus(); },
+  'es-offen': el => { const i = +el.dataset.i; UI.mahl.offen = UI.mahl.offen === i ? -1 : i; essenZeigen(); },
+  'es-pm': el => { const i = +el.dataset.i, x = UI.mahl.liste[i], s = x.einheit === '100 g' ? .25 : ['Stück', 'Scheibe', 'Kugel', 'EL', 'Riegel'].includes(x.einheit) ? 1 : .5; essenZahl(i, Math.max(s, x.n + s * +el.dataset.wert)); vibriere(10); essenZeigen(); },
+  'es-weg': el => { UI.mahl.hand.push(''); UI.mahl.liste.splice(+el.dataset.i, 1); UI.mahl.offen = -1; essenZeigen(); },
+  'es-statt': el => { const M = UI.mahl, i = +el.dataset.i, alt = M.liste[i], x = findeEssen(Z, el.dataset.name); if (!x) return; M.liste[i] = { ...x, statt: [alt.name].concat(alt.statt.filter(n => n !== x.name)).slice(0, 6) }; M.vor = M.vor.filter(n => n !== x.name); M.hand.push(x.name); M.offen = -1; essenZeigen(); },
+  'es-dazu': el => { const x = findeEssen(Z, el.dataset.name), M = UI.mahl; if (!x) return; mahlDazu(x, !M.vor.includes(x.name) || !M.liste.length); M.suche = ''; M.neu = null; essenZeigen(); },
+  'es-neu': () => { const M = UI.mahl; M.neu = { name: M.suche.trim().slice(0, 40), je: 'portion', kcal: '', p: '', g: '' }; essenTrefferNeu(); const f = $('.es-neu'); f[M.neu.name ? 'kcal' : 'name'].focus(); }, 'es-neu-zu': () => { UI.mahl.neu = null; essenTrefferNeu(); },
+  'es-je': el => { const f = $('.es-neu'), n = UI.mahl.neu; for (const k of ['name', 'kcal', 'p', 'g']) if (f[k]) n[k] = f[k].value; n.je = el.dataset.wert; essenTrefferNeu(); },
+  'es-fertig': () => {
+    const M = UI.mahl, E = Z.leben.essen; if (!M.liste.length) return; const sum = M.liste.reduce((a, x) => a + essenWert(x).kcal, 0);
+    // Korrigiert, ergänzt oder andere Menge: die Mahlzeit zum Foto merken, damit der Scanner sie beim nächsten Mal genauso vorschlägt
+    const l = M.liste.filter(x => findeEssen(Z, x.name)).slice(0, 8); if (M.vektor && M.fotos.length === 1 && l.length && (M.hand.length || l.some(x => x.n !== findeEssen(Z, x.name).n))) E.gelernt = [{ l: l.map(x => [x.name, x.n]), v: vekText(M.vektor) }].concat(E.gelernt).slice(0, 40);
+    E.zuletzt = [...new Set(M.liste.map(x => x.name).filter(n => findeEssen(Z, n)).concat(E.zuletzt))].slice(0, 12);
+    schliesseSheet(); M.fotos.forEach(f => URL.revokeObjectURL(f)); aktion(() => { M.liste.forEach(x => { const w = essenWert(x); extraEintragen(w.kcal, w.protein, `${x.name}, ${essenMenge(x)}`); }); setzeSpruch('abgehakt'); }, { xpPos: { x: innerWidth / 2, y: innerHeight / 2 } }); toast(`Eingetragen: <b>+${fmtZahl(sum)} kcal</b>`, 'erfolg'); trommel(0, .5); UI.mahl = null;
+  },
+});
+FORMULARE.esneu = f => {
+  const n = UI.mahl.neu, kcal = zahl(f.kcal.value), p = zahl(f.p.value) || 0, g = f.g ? zahl(f.g.value) || 100 : 100, name = f.name.value.trim(); // f.name ist hier das Feld „name“
+  if (!name) return; if (!(kcal >= 0) || kcal > (n.je === '100' ? 900 : 5000)) { toast(n.je === '100' ? 'Pro 100 g sind höchstens 900 kcal möglich.' : 'Bitte kcal zwischen 0 und 5000 eingeben.', 'fehler'); return; } if (p < 0 || p > (n.je === '100' ? 100 : 400)) { toast('Bitte prüf das Protein.', 'fehler'); return; }
+  const x = eigenesEssen({ name, kcal, p, je: n.je, g }), E = Z.leben.essen; E.eigene = [x].concat(E.eigene.filter(y => y.name !== name)).slice(0, 200); speichern(); UI.mahl.neu = null; UI.mahl.suche = ''; UI.mahl.liste = UI.mahl.liste.filter(y => y.name !== name); mahlDazu(x, true); essenZeigen(); toast(`„${esc(name)}“ gemerkt.`, 'erfolg');
+};
+
+/* =====================================================================
+   UMZUG: iOS ändert Name und Icon einer abgelegten Web-App nie. Deshalb: Stand kopieren,
+   App neu ablegen, Stand einfügen. Eigene Bilder und Fotos kommen mit.
+   ===================================================================== */
+const UMZUG = { text: null, zwischen: 4e6 }, ICON_KEY = 'dojo.icon', APP_ADRESSE = 'solerooo.github.io/mampf-dojo';
+const alsUrl = blob => new Promise((gut, schlecht) => { const l = new FileReader(); l.onload = () => gut(l.result); l.onerror = () => schlecht(l.error); l.readAsDataURL(blob); });
+function iconOk() { try { localStorage.setItem(ICON_KEY, APP_VERSION); } catch (e) { /* egal */ } }
+function iconAlt() { try { return !inClaude() && !!(navigator.standalone || UI.umzugTest) && !localStorage.getItem(ICON_KEY); } catch (e) { return false; } }
+async function umzugPacken() {
+  const o = JSON.parse(exportiereDaten(Z)); o.bilder = {}; for (const id of Z.leben.bilder) if (BILDER.lokal[id]) o.bilder[id] = BILDER.lokal[id];
+  try { o.fotos = []; for (const f of await fotoTun('readonly', s => s.getAll())) o.fotos.push({ ...f, daten: await alsUrl(new Blob([f.daten], { type: 'image/jpeg' })) }); } catch (e) { o.fotos = []; }
+  return JSON.stringify(o);
+}
+function umzugSheet() {
+  const gross = UMZUG.text && UMZUG.text.length > UMZUG.zwischen;
+  return `<h2 class="titel">Neues Icon holen</h2><p>Das iPhone behält Name und Icon so, wie sie beim Ablegen waren. Leg Dojo deshalb einmal neu ab, dein Stand kommt mit.</p>
+    <ol class="umzug"><li><b>Stand mitnehmen</b><button class="btn btn-essen voll" data-a="umzug-kopie" ${UMZUG.text ? '' : 'disabled'}>${!UMZUG.text ? 'Einen Moment' : gross ? 'Stand als Datei sichern' : UMZUG.fertig ? 'Kopiert' : 'Stand kopieren'}</button></li>
+    <li><b>In Safari öffnen</b><span>${APP_ADRESSE}</span><a class="btn btn-ghost voll" href="x-safari-https://${APP_ADRESSE}/">Safari öffnen</a></li>
+    <li><b>Neu ablegen</b><span>In Safari auf Teilen, dann „Zum Home-Bildschirm“.</span></li>
+    <li><b>Neues Dojo öffnen</b><span>Dort auf „${gross ? 'Backup-Datei wählen' : 'Stand einfügen'}“ tippen und nachsehen, ob alles da ist.</span></li>
+    <li><b>Altes Icon löschen</b><span>Erst ganz zum Schluss, denn damit verschwindet auch der alte Stand.</span></li></ol>`;
+}
+function umzugKarte() { return iconAlt() ? `<section class="es-karte umzug-karte"><h2>Noch das alte Icon?</h2><p>Die Maske und der Name „Dojo“ kommen erst, wenn du die App neu ablegst.</p><div class="es-start"><button class="btn btn-essen" data-a="umzug-auf">Neues holen</button><button class="btn btn-ghost" data-a="umzug-ok">Passt schon</button></div></section>` : ''; }
+/* Bilder und Fotos aus einem Umzugspaket. Nur echte JPEG/PNG/WebP-Daten, Mengen begrenzt. */
+async function beigabenRein(text) {
+  let o; try { o = JSON.parse(text); } catch (e) { return; } const gut = u => typeof u === 'string' && u.length < 3e6 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u), idOk = i => /^[\w-]{1,60}$/.test(i);
+  for (const [id, u] of Object.entries(o && o.bilder || {}).slice(0, 24)) if (idOk(id) && gut(u)) BILDER.lokal[id] = u;
+  try { localStorage.setItem(BILD_KEY, JSON.stringify(BILDER.lokal)); } catch (e) { console.warn('Bilder', e); }
+  for (const f of (Array.isArray(o && o.fotos) ? o.fotos : []).slice(0, 200)) if (f && idOk(f.id) && gut(f.daten) && /^\d{4}-\d\d-\d\d$/.test(f.datum)) try { const daten = await (await fetch(f.daten)).arrayBuffer(); await fotoTun('readwrite', s => s.put({ id: f.id, datum: f.datum, ansicht: String(f.ansicht || 'vorn').slice(0, 20), kg: Number(f.kg) || null, daten })); FOTOS.liste = null; } catch (e) { console.warn('Foto', e); }
+}
+Object.assign(HANDLER, {
+  'umzug-auf': () => { UMZUG.text = null; UMZUG.fertig = false; oeffneSheet(umzugSheet()); UI.sheet = 'umzug'; umzugPacken().then(t => { UMZUG.text = t; if (UI.sheet === 'umzug') aktualisiereSheet(umzugSheet()); }); },
+  'umzug-ok': () => { iconOk(); render(); },
+  'umzug-kopie': () => {
+    const t = UMZUG.text; if (!t) return; if (t.length > UMZUG.zwischen) { const n = `dojo-umzug-${heute()}.json`, d = new File([t], n, { type: 'application/json' }); if (navigator.canShare && navigator.canShare({ files: [d] })) navigator.share({ files: [d], title: 'Dojo' }).catch(() => 0); else herunterladen(t, n, () => 0); return; }
+    navigator.clipboard.writeText(t).then(() => { UMZUG.fertig = true; if (UI.sheet === 'umzug') aktualisiereSheet(umzugSheet()); toast('Dein Stand ist kopiert. Kopier bis zum Einfügen nichts anderes.', 'erfolg'); }, () => toast('Kopieren wurde blockiert. Nimm „Backup exportieren“ im Profil.', 'fehler'));
+  },
+  'stand-ein': async () => { let t = ''; try { t = await navigator.clipboard.readText(); } catch (e) { toast('Einfügen wurde nicht erlaubt. Tipp noch mal und dann auf „Einsetzen“.', 'fehler'); return; } if (!/^\s*\{/.test(t)) { toast('In der Zwischenablage liegt kein Dojo-Stand. Kopier ihn zuerst in der alten App.', 'fehler'); return; } standRein(t); },
 });
 </script>
 

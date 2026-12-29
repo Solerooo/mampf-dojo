@@ -1,4 +1,7 @@
-# Dojo (früher Mampf-Dojo) – Hinweise für Claude
+# Dojo – Hinweise für Claude
+
+Der Ordner, die Adresse und die Speicherschlüssel heißen aus technischen Gründen weiter `mampf-dojo` bzw. `mampfDojo.*`.
+**Nicht umbenennen:** Sonst verlieren installierte Apps Adresse und Daten. In der Oberfläche heißt die App nur „Dojo“.
 
 > **Dieses Projekt liegt nur im Ordner mampf-dojo. Niemals andere Projekte auf diesem Computer verändern.**
 > Jeden Befehl nur in `~/mampf-dojo` ausführen, Pfade immer prüfen. Regelmäßig committen.
@@ -45,8 +48,14 @@ Live: https://solerooo.github.io/mampf-dojo/ (GitHub Pages, Branch `main`, Root)
 - **Neu in 2.2.0** (Datenblock 1f, Logikblock 2f, eigener UI-Block vor dem Start): Japanisch-Kurs (`KURS`, `ZEICHEN`, `lektion(n)`,
   eine Lektion pro Tag, `kursTage` + Wiederholung in `kurs`), Tagesstart (`zeigeStart`), Tagesabschluss (`abendSheet`),
   das Wichtigste (`wichtig[tag]`), Kalorienlücke (`SCHNELL`), Wochenprüfungen (`PRUEFUNGEN`, aus Einträgen berechnet),
-  Arbeits-Zähler (`arbeit[tag]`), Fotos (IndexedDB `dojoFotos`, nie im Backup), Rangaufstieg (`aufstiegSzene`, Canvas), Töne (WebAudio).
+  Arbeits-Zähler (`arbeit[tag]`), Fotos (IndexedDB `dojoFotos`, nicht in der Backup-Datei, nur im Umzug), Rangaufstieg (`aufstiegSzene`, Canvas), Töne (WebAudio).
   Alle Felder liegen in `Z.leben`; neue Felder auch in `verschmelze()` ergänzen. XP-Werte: `LXP`, `PRUEFUNG_XP`.
+- **Neu in 2.3.0, Essen scannen** (Datenblock 1g, Logikblock 2g, UI-Block „ESSEN SCANNEN“): `ESSEN_DB` (214 Lebensmittel, Durchschnittswerte),
+  `essenSuche`, `eigenesEssen`, `scanAuswerten`. Die Erkennung läuft im Browser mit `scan/` (TinyCLIP + ONNX Runtime, Lizenzen in `scan/LIZENZEN.md`).
+  Modell und WASM lädt die Seite einmal in den Cache `dojo-scan-1`, der Service Worker fasst sie nicht an. Neues Modell → Cache-Namen hochzählen.
+  `scan/woerter.bin` enthält je Eintrag von `ESSEN_DB` einen Vektor, **gleiche Reihenfolge**. Neue Lebensmittel: tools/scan-modell.md.
+  Eigenes, Gelerntes und Zuletzt liegen in `Z.leben.essen`. In der Claude-Version schaut Claude auf das Foto (`scanMitClaude`).
+- **Icon und Name:** iOS ändert beides an einer abgelegten Web-App nie. Dafür gibt es `umzugSheet` (Stand kopieren, neu ablegen, Stand einfügen).
 - Vollbild-Ebenen heißen `.vollbild` (Klasse `.voll` ist für breite Knöpfe vergeben). Uhrzeit immer über `stunde()` lesen (Tests setzen `UI.stundeTest`).
 - Apple Health: nur über einen Kurzbefehl und die Zwischenablage (`leseHealth`), Web-Apps haben keinen direkten Zugriff.
 - Backup-Import führt zusammen (`verschmelze`), es geht nichts verloren.
