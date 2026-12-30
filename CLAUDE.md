@@ -58,6 +58,7 @@ Live: https://solerooo.github.io/mampf-dojo/ (GitHub Pages, Branch `main`, Root)
 - **Neu in 2.4.0, Mahlzeit eintippen:** `essenText(z, text)` liest „1,5 Kotelett mit 5-6 kleinen Kartoffeln“ und liefert Lebensmittel samt Menge, live beim Tippen
   (`essenVorschau`). `ESSEN_KURZ_ROH` legt fest, was kurze Wörter meinen, `ESSEN_STK` das Gewicht je Stück. Neue Fälle immer als Test in `tests/run.js` ergänzen.
   Kein Lookbehind in regulären Ausdrücken (ältere iPhones).
+- **`.nojekyll` nicht löschen:** Die Seite ist fertig gebaut, GitHub Pages soll sie direkt ausliefern statt über Jekyll.
 - **Icon und Name:** iOS ändert beides an einer abgelegten Web-App nie. Dafür gibt es `umzugSheet` (Stand kopieren, neu ablegen, Stand einfügen).
 - Vollbild-Ebenen heißen `.vollbild` (Klasse `.voll` ist für breite Knöpfe vergeben). Uhrzeit immer über `stunde()` lesen (Tests setzen `UI.stundeTest`).
 - Apple Health: nur über einen Kurzbefehl und die Zwischenablage (`leseHealth`), Web-Apps haben keinen direkten Zugriff.
