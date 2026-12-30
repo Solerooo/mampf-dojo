@@ -7,6 +7,7 @@ Dein Leben als Training: Körper, Essen, Lesen, Ziele. Jeder Muskel hat ein Leve
 ## Was die App kann
 - **Heute:** Tag X von 66, Spielerkarte mit Level, Rang und fünf Werten, Gewohnheiten, Spruch des Tages, Ziele
 - **Tagesstart und Tagesabschluss:** morgens Wort, Satz und das Wichtigste, abends zurückschauen und den Tag besiegeln
+- **Essen eintippen:** „1,5 Kotelett mit 5-6 kleinen Kartoffeln und Tomatensalat“ schreiben, die Kalorien erscheinen sofort
 - **Essen scannen:** Foto machen, die App erkennt das Gericht und schätzt Kalorien und Protein. Menge anpassen, eintragen. Dazu Suche und
   eigene Lebensmittel. Die Erkennung läuft auf dem Handy (einmal 60 MB laden), Fotos verlassen es nicht
 - **Japanisch ab null:** 66 kleine Lektionen mit allen Hiragana, Katakana, 20 Kanji und einem Wort pro Tag, zum Anhören

@@ -213,3 +213,143 @@ Aperol Spritz|aperol spritz cocktail|85|0|Glas|250|1|cocktail
 Tzatziki|tzatziki dip|90|4|Portion|80|1|dip griechisch
 Ketchup|ketchup|105|1.2|EL|17|1|soße
 Mayonnaise|mayonnaise|690|1.2|EL|14|1|soße mayo
+Kotelett|fried pork chop;grilled bone-in pork chop|230|27|Stück|130|1|schwein fleisch kotlett
+Kotelett paniert|breaded pork chop|270|21|Stück|170|1|schwein paniertes fleisch
+Schweinebraten|roast pork slices with gravy|220|24|Portion|180|1|braten krustenbraten schwein fleisch
+Schweinefilet|pork tenderloin medallions|165|28|Portion|150|1|schweinelende medaillons fleisch
+Schweinebauch|roasted pork belly|390|17|Portion|130|1|wammerl fleisch
+Kassler|smoked pork loin slices|170|23|Portion|150|1|geselchtes surfleisch
+Spareribs|barbecue pork ribs|300|22|Portion|300|1|rippchen schälrippchen
+Pulled Pork|pulled pork|220|22|Portion|150|1|schwein
+Hackbraten|meatloaf slices with gravy|215|16|Scheibe|120|2|falscher hase
+Rahmgeschnetzeltes|creamy sliced pork in cream sauce|150|15|Portion|300|1|geschnetzeltes sahne zürcher
+Putenschnitzel|grilled turkey breast steak|150|28|Stück|150|1|pute putenbrust putensteak
+Ente|roast duck|300|23|Portion|180|1|entenbrust geflügel
+Gans|roast goose|330|25|Portion|180|1|gänsebraten geflügel
+Lammkoteletts|lamb chops|270|25|Portion|150|1|lamm
+Leberknödel|liver dumpling|170|11|Stück|90|1|leber
+Kohlroulade|stuffed cabbage rolls|125|8|Stück|220|1|krautwickel kohl
+Gefüllte Paprika|stuffed bell peppers|115|7|Stück|280|1|paprika hackfleisch
+Maultaschen|swabian maultaschen dumplings|190|9|Stück|60|4|teigtaschen
+Flammkuchen|tarte flambee|250|9|Stück|280|1|speck zwiebel
+Quiche|slice of quiche|260|9|Stück|180|1|lorraine
+Nudelauflauf|pasta bake with cheese|170|8|Portion|350|1|auflauf nudeln
+Kartoffelauflauf|potato casserole with cheese|145|6|Portion|350|1|auflauf
+Schinkennudeln|pasta with ham and egg|190|9|Teller|350|1|nudeln schinken
+Gemüsepfanne|stir fried mixed vegetables|80|2.5|Portion|300|1|wok gemüse
+Reispfanne|rice pan with vegetables|140|5|Teller|350|1|reis gemüse
+Raclette|raclette cheese with potatoes|210|11|Portion|450|1|käse kartoffeln pfännchen
+Käsefondue|cheese fondue|230|13|Portion|350|1|fondue käse brot
+Fleischfondue|meat fondue|230|22|Portion|250|1|fondue
+Tomatensalat|tomato salad with onions|60|1|Schale|200|1|tomaten salat
+Gebratener Kohl|sauteed cabbage;fried cabbage|75|1.6|Portion|200|1|weißkohl kohl kraut spitzkohl wirsing kohlgemüse gebraten
+Sauerkraut|sauerkraut|35|1.3|Portion|150|1|kraut
+Rotkohl|braised red cabbage|70|1.3|Portion|150|1|blaukraut kohl
+Rahmspinat|creamed spinach|65|3|Portion|200|1|spinat
+Rahmwirsing|creamed savoy cabbage|90|2.5|Portion|200|1|wirsing kohl
+Spargel|white asparagus|20|2|Portion|300|1|
+Blumenkohl|cauliflower|28|2|Portion|200|1|karfiol
+Zucchini gebraten|fried zucchini slices|65|1.7|Portion|200|1|zucchini
+Aubergine gebraten|fried eggplant slices|110|1.2|Portion|150|1|aubergine
+Pilze gebraten|sauteed mushrooms|75|3|Portion|150|1|champignons schwammerl
+Röstzwiebeln|crispy fried onions|580|6|EL|7|2|zwiebeln
+Erbsen|green peas|80|5.5|Portion|150|1|
+Erbsen und Karotten|peas and carrots|60|3|Portion|200|1|möhren gemüse
+Rosenkohl|brussels sprouts|45|3.5|Portion|200|1|kohl
+Grüne Bohnen|green beans|40|2|Portion|200|1|fisolen speckbohnen
+Kohlrabi|kohlrabi|27|2|Portion|200|1|
+Rote Bete|beetroot|45|1.6|Portion|150|1|rote beete rüben
+Grüner Salat|green leaf salad|45|1.2|Schale|120|1|kopfsalat blattsalat feldsalat eisbergsalat
+Karottensalat|grated carrot salad|75|1|Schale|150|1|möhrensalat
+Bohnensalat|bean salad|90|4|Schale|150|1|
+Rote-Bete-Salat|beetroot salad|65|1.5|Schale|150|1|
+Eiersalat|egg salad|240|9|Portion|100|1|
+Wurstsalat|-|190|10|Portion|250|1|schweizer
+Obazda|obatzda cheese spread|330|13|Portion|80|1|käse brotzeit
+Kroketten|potato croquettes|210|3.5|Stück|20|8|kartoffelkroketten
+Wedges|potato wedges|165|2.8|Portion|200|1|kartoffelecken country potatoes
+Rösti|swiss rosti|200|3|Stück|100|2|röstis kartoffel
+Süßkartoffel|baked sweet potato|90|1.7|Stück|200|1|ofen
+Spätzle|swabian spaetzle|165|6.5|Portion|250|1|knöpfle
+Nudeln|plain cooked pasta|155|5.5|Portion|250|1|pasta spaghetti penne fusilli
+Couscous|couscous|140|4.5|Portion|200|1|bulgur
+Quinoa|quinoa|120|4.4|Portion|200|1|
+Linsen|cooked lentils|115|9|Portion|200|1|
+Kichererbsen|chickpeas|140|8|Portion|150|1|
+Gulaschsuppe|goulash soup|75|6|Teller|350|1|suppe
+Leberknödelsuppe|liver dumpling soup|55|4|Teller|350|1|suppe
+Kartoffelsuppe|potato soup|70|2|Teller|350|1|suppe
+Erbseneintopf|pea stew with sausage|90|6|Teller|400|1|erbsensuppe eintopf
+Pfannkuchensuppe|clear soup with pancake strips|45|2.5|Teller|350|1|flädlesuppe frittatensuppe
+Forelle|whole fried trout|170|21|Stück|200|1|fisch
+Kabeljau|cod fillet|105|22|Portion|150|1|fisch seelachs dorsch weißfisch fischfilet
+Backfisch|battered fried fish|220|13|Stück|150|1|fisch
+Thunfisch|canned tuna|115|25|Dose|130|1|tunfisch
+Räucherlachs|smoked salmon slices|180|22|Portion|75|1|lachs
+Matjes|herring fillets|240|16|Stück|80|1|hering
+Salami|-|380|21|Scheibe|7|4|wurst aufschnitt
+Schinken|-|125|21|Scheibe|20|2|kochschinken wurst aufschnitt
+Putenaufschnitt|-|105|21|Scheibe|12|3|putenbrust hähnchenbrust wurst
+Leberwurst|-|300|14|Portion|30|1|streichwurst wurst
+Butter|-|740|0.7|Portion|10|1|margarine
+Frischkäse|-|230|6|Portion|30|1|philadelphia
+Hüttenkäse|-|100|12|Becher|200|1|körniger frischkäse cottage
+Naturjoghurt|bowl of plain yogurt|65|4|Becher|200|1|joghurt jogurt
+Fruchtjoghurt|-|95|3.5|Becher|150|1|joghurt
+Quark|-|70|12|Becher|250|1|magerquark speisequark topfen
+Skyr|-|63|11|Becher|200|1|
+Parmesan|-|400|35|EL|8|2|käse reibekäse
+Feta|-|265|15|Portion|75|1|schafskäse hirtenkäse
+Marmelade|-|250|0.4|EL|20|1|konfitüre
+Honig|-|320|0.3|EL|20|1|
+Knäckebrot|-|340|10|Scheibe|12|2|
+Laugenstange|pretzel stick bread|300|8.5|Stück|90|1|laugengebäck laugenbrötchen
+Bratensoße|-|60|1.5|Portion|80|1|soße sauce
+Rahmsoße|-|150|2|Portion|80|1|soße sauce sahnesoße
+Sauce Hollandaise|-|400|2|Portion|50|1|soße
+Olivenöl|-|885|0|EL|10|1|öl rapsöl sonnenblumenöl
+Salatdressing|-|250|0.8|EL|15|2|dressing joghurtdressing
+Senf|-|90|6|EL|15|1|
+Dampfnudel|steamed sweet yeast dumpling with vanilla sauce|260|7|Stück|180|1|germknödel vanillesoße
+Milchreis|rice pudding with cinnamon|120|3.5|Portion|300|1|
+Grießbrei|semolina porridge|110|4|Portion|300|1|
+Pudding|chocolate pudding|120|3|Becher|150|1|vanillepudding schokopudding
+Lebkuchen|gingerbread cookies|390|6|Stück|40|1|elisenlebkuchen
+Plätzchen|christmas cookies|470|6|Stück|12|4|weihnachtsplätzchen vanillekipferl kekse
+Stollen|christmas stollen slice|390|6|Scheibe|70|1|christstollen
+Mandarine|mandarins|50|0.7|Stück|70|2|clementine
+Kiwi|kiwi fruit|60|1|Stück|75|1|
+Pfirsich|peach|41|0.8|Stück|130|1|nektarine
+Pflaumen|plums|48|0.6|Stück|35|4|zwetschgen
+Kirschen|cherries|60|0.9|Handvoll|80|2|
+Himbeeren|raspberries|45|1.3|Handvoll|60|2|
+Datteln|dates|280|2|Stück|8|5|
+Mandeln|almonds|600|24|Handvoll|30|1|nüsse
+Walnüsse|walnuts|690|16|Handvoll|30|1|nüsse
+Cashews|cashew nuts|580|18|Handvoll|30|1|cashewkerne nüsse
+Studentenfutter|-|480|14|Handvoll|40|1|nüsse rosinen
+Salzstangen|-|380|10|Handvoll|30|1|
+Whey Pulver|-|385|76|EL|10|3|proteinpulver eiweißpulver
+Wasser|-|0|0|Glas|250|1|mineralwasser sprudel
+Tee|-|1|0|Tasse|250|1|grüner tee schwarztee
+Espresso|-|2|0.1|Tasse|30|1|
+Cola Zero|-|0|0|Glas|330|1|cola light
+Limonade|-|40|0|Glas|330|1|limo fanta sprite spezi
+Apfelschorle|-|25|0|Glas|300|1|schorle
+Eistee|-|30|0|Glas|330|1|
+Hafermilch|-|46|1|Glas|250|1|
+Buttermilch|-|38|3.4|Glas|250|1|
+Sekt|-|80|0.1|Glas|100|1|prosecco champagner
+Schnaps|-|230|0|Glas|20|1|shot likör wodka
+Rinderbraten|roast beef slices with gravy|185|26|Portion|180|1|braten sauerbraten rind tafelspitz fleisch
+Schweinshaxe|bavarian pork knuckle|250|25|Stück|350|1|haxe haxn eisbein stelze
+Cordon Bleu|cordon bleu|250|18|Stück|220|1|schnitzel gefüllt
+Königsberger Klopse|meatballs in white caper sauce|150|10|Portion|300|1|klopse
+Bockwurst|boiled sausage with mustard|280|12|Stück|110|1|knacker wurst
+Fleischsalat|-|330|6|Portion|60|1|mayonnaise
+Mettbrötchen|mett bread roll with raw minced pork and onions|260|14|Stück|110|1|mett hackepeter
+Backcamembert|baked camembert with cranberry sauce|300|15|Stück|100|1|ofenkäse camembert
+Tomatensoße|-|55|1.5|Portion|150|1|pastasoße
+Bolognese|-|115|8|Portion|200|1|hackfleischsoße ragu
+Kräuterbaguette|garlic bread|330|8|Stück|60|2|knoblauchbrot kräuterbutterbaguette
+Glühwein|-|85|0|Tasse|200|1|punsch

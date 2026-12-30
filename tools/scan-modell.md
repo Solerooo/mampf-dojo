@@ -8,6 +8,7 @@ Jede englische Bezeichnung in fünf Vorlagen („a photo of {}.“, „a photo o
 „a smartphone photo of {}.“, „{} seen from above.“), Mittelwert, normiert, je Vektor auf ±127 gerundet.
 
 Zeilen in `essen.txt`: `Name|englisch; getrennt|kcal je 100 g|Eiweiß je 100 g|Einheit|Gramm je Einheit|übliche Anzahl|Suchwörter`.
+Steht bei Englisch nur „-“, ist der Vektor null: Das Lebensmittel gibt es dann nur in Suche und Text, nicht im Scanner.
 Wer ein Lebensmittel ergänzt, muss den Vektor neu berechnen und an derselben Stelle einfügen. Ohne Modell geht es auch als eigenes Lebensmittel in der App.
 
 Getestet mit 22 künstlich erzeugten Essensfotos (vier davon in `tests/fotos/`): in 20 lag das richtige Gericht vorn, in allen unter den ersten sechs.
