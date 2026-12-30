@@ -353,3 +353,226 @@ Tomatensoße|-|55|1.5|Portion|150|1|pastasoße
 Bolognese|-|115|8|Portion|200|1|hackfleischsoße ragu
 Kräuterbaguette|garlic bread|330|8|Stück|60|2|knoblauchbrot kräuterbutterbaguette
 Glühwein|-|85|0|Tasse|200|1|punsch
+Hackfleisch|-|240|19|Portion|150|1|hack schweinehack schweinehackfleisch gehacktes faschiertes gemischtes_hackfleisch
+Rinderhackfleisch|-|210|20|Portion|150|1|rinderhack rindhack tatar beefhack
+Putenhackfleisch|-|140|21|Portion|150|1|putenhack hähnchenhack geflügelhack geflügelhackfleisch hähnchenhackfleisch
+Schweinefleisch|-|190|21|Portion|150|1|schweinegulasch schweineschulter schweinegeschnetzeltes schweinesteak nackensteak
+Rindfleisch|-|180|22|Portion|150|1|rinderstreifen rinderfilet rindergulasch rindersteak
+Hähnchenschnitzel|-|215|19|Stück|150|1|hühnerschnitzel chickenschnitzel crispy_chicken
+Leber|-|140|20|Portion|150|1|rinderleber kalbsleber
+Speckwürfel|-|300|16|Portion|30|1|schinkenwürfel speck
+Fleischwurst|-|290|12|Portion|100|1|lyoner gelbwurst mortadella
+Rohschinken|-|230|27|Scheibe|12|3|parmaschinken serrano prosciutto lachsschinken bündnerfleisch
+Chorizo|-|400|22|Scheibe|8|4|
+Landjäger|-|450|24|Stück|50|1|pfefferbeißer kaminwurzen beef_jerky
+Nürnberger Würstchen|-|290|14|Stück|25|6|rostbratwurst nürnberger
+Käsekrainer|-|300|14|Stück|130|1|krainer debreziner
+Muscheln|-|85|12|Portion|200|1|miesmuscheln meeresfrüchte
+Sardinen|-|200|24|Dose|90|1|sardellen
+Zander|-|95|19|Portion|150|1|dorade barsch pangasius rotbarsch
+Tiefkühlgemüse|-|45|2.5|Portion|200|1|tk_gemüse tkgemüse mischgemüse pfannengemüse kaisergemüse wokgemüse buttergemüse gefrorenes gemüsemischung gemüsemix
+Gemüse|-|50|2.3|Portion|200|1|gemüsebeilage
+Spinat|-|25|2.9|Portion|200|1|blattspinat babyspinat mangold
+Zwiebel|-|40|1.2|Stück|80|1|schalotte
+Knoblauch|-|140|6|Stück|4|1|knoblauchzehe
+Lauch|-|30|2.1|Stück|150|1|porree frühlingszwiebel
+Sellerie|-|18|1|Portion|100|1|staudensellerie knollensellerie
+Fenchel|-|25|1.4|Portion|200|1|
+Kürbis|-|30|1.1|Portion|200|1|hokkaido butternut
+Radieschen|-|15|1|Stück|10|5|rettich radi
+Rucola|-|25|2.6|Handvoll|25|1|
+Pak Choi|-|15|1.5|Portion|200|1|chinakohl
+Zuckerschoten|-|45|3|Portion|100|1|
+Sojasprossen|-|30|3|Portion|80|1|mungbohnensprossen sprossen
+Baked Beans|-|85|4.7|Portion|200|1|weiße_bohnen
+Rosmarinkartoffeln|-|130|2.5|Portion|250|1|backkartoffeln ofenkartoffeln kartoffelspalten
+Kartoffelknödel|-|110|2|Stück|100|2|kartoffelklöße klöße
+Semmelknödel|-|170|6|Stück|90|2|serviettenknödel brezenknödel spinatknödel
+Schupfnudeln|-|170|4.5|Portion|250|1|fingernudeln
+Reisnudeln|-|110|1.8|Portion|200|1|
+Vollkornnudeln|-|140|5.5|Portion|250|1|vollkornpasta vollkornspaghetti
+Vollkornreis|-|115|2.6|Portion|200|1|naturreis wildreis
+Tortellini|-|200|8|Portion|250|1|
+Bulgur|-|95|3.5|Portion|200|1|
+Polenta|-|75|1.7|Portion|200|1|
+Haferflocken|-|370|13.5|Portion|60|1|oats hafer
+Müsli|-|370|10|Portion|60|1|früchtemüsli schokomüsli
+Cornflakes|-|370|8|Portion|40|1|frosties
+Granola|-|450|10|Portion|50|1|knuspermüsli crunchy
+Chiasamen|-|440|17|EL|10|1|chia
+Kerne|-|570|28|EL|10|1|pinienkerne sesam
+Mehl|-|345|10|EL|10|2|speisestärke paniermehl semmelbrösel
+Zucker|-|400|0|EL|12|1|
+Eiweiß|-|50|11|Stück|33|2|eiklar
+Eigelb|-|320|16|Stück|18|1|
+Sahne|-|300|2.3|EL|15|2|schlagsahne schlagrahm
+Kochsahne|-|160|3|Portion|50|1|cremefine kochcreme
+Schmand|-|240|2.6|EL|20|1|creme_fraiche
+Sauerrahm|-|115|3|EL|20|2|saure_sahne
+Kokosmilch|-|190|1.8|Portion|100|1|
+Griechischer Joghurt|-|120|6|Portion|200|1|
+Kefir|-|60|3.4|Glas|250|1|ayran lassi
+Fettarme Milch|-|47|3.4|Glas|250|1|magermilch
+Sojamilch|-|40|3.3|Glas|250|1|sojadrink
+Mandelmilch|-|20|0.5|Glas|250|1|mandeldrink
+Proteinpudding|-|75|10|Becher|200|1|high_protein proteinjoghurt
+Kräuterquark|-|110|8|Portion|100|1|
+Ricotta|-|160|9|Portion|50|1|mascarpone
+Halloumi|-|320|22|Portion|100|1|grillkäse
+Camembert|-|300|20|Portion|30|1|brie weichkäse
+Streukäse|-|330|25|Portion|30|1|geriebener reibekäse gratinkäse pizzakäse käse
+Harzer Käse|-|125|29|Portion|100|1|handkäse harzer
+Schmelzkäse|-|270|12|Scheibe|20|1|scheibletten toastkäse
+Weißbrot|-|265|8|Scheibe|35|2|ciabatta
+Mischbrot|-|220|7|Scheibe|45|2|graubrot bauernbrot schwarzbrot roggenbrot sauerteigbrot
+Bananenbrot|-|300|5|Scheibe|70|1|banana_bread
+Vollkornbrötchen|-|240|9|Stück|70|1|körnersemmel körnerbrötchen vollkornsemmel
+Fladenbrot|-|260|8.5|Portion|100|1|naan pita pide
+Tortilla-Wrap|-|310|8|Stück|60|1|tortilla wrap wrapfladen
+Burgerbrötchen|-|280|9|Stück|60|1|burgersemmel burger_bun buns
+Zwieback|-|400|11|Scheibe|10|3|
+Reiswaffeln|-|385|8|Stück|8|3|maiswaffeln
+Milchbrötchen|-|330|8|Stück|40|1|rosinenbrötchen brioche hefezopf
+Zimtschnecke|-|380|6.5|Stück|100|1|franzbrötchen schnecke plunder nussschnecke
+Butterbreze|-|380|8|Stück|110|1|butterbrezel butterbrezn
+Leberkässemmel|-|290|12|Stück|180|1|leberkäsesemmel leberkäsbrötchen
+Schnitzelsemmel|-|270|15|Stück|220|1|schnitzelbrötchen
+Bratwurstsemmel|-|290|11|Stück|180|1|bratwurstbrötchen
+Fischbrötchen|-|230|10|Stück|180|1|fischsemmel lachsbrötchen matjesbrötchen
+Sojasoße|-|60|8|EL|15|1|teriyaki
+Pesto|-|450|5|EL|20|2|
+BBQ-Soße|-|170|1|EL|20|1|barbecue sweet_chili
+Remoulade|-|450|1|EL|15|1|aioli burgersoße cocktailsoße
+Tomatenmark|-|90|4.5|EL|15|1|
+Passierte Tomaten|-|30|1.4|Portion|200|1|dosentomaten gehackte_tomaten
+Kräuterbutter|-|600|1|Portion|15|1|
+Kokosöl|-|890|0|EL|10|1|butterschmalz
+Guacamole|-|160|2|Portion|50|1|
+Brühe|-|5|0.3|Tasse|250|1|gemüsebrühe bouillon rinderbrühe hühnerbrühe
+Pilzsoße|-|90|2|Portion|100|1|champignonsoße jägersoße pfeffersoße pilzrahmsoße
+Käsesoße|-|180|6|Portion|80|1|käsesahnesoße
+Currysoße|-|110|1.5|Portion|80|1|
+Ahornsirup|-|265|0|EL|20|1|agavendicksaft sirup
+Zitrone|-|35|1|Stück|60|1|limette
+Grapefruit|-|42|0.7|Stück|250|1|pomelo
+Honigmelone|-|50|0.9|Portion|200|1|galiamelone
+Granatapfel|-|75|1.5|Portion|100|1|
+Aprikosen|-|45|0.9|Stück|40|3|marillen
+Rosinen|-|300|3|Handvoll|25|1|
+Trockenobst|-|250|2.5|Handvoll|30|1|trockenfrüchte cranberries
+Apfelmus|-|60|0.3|Portion|150|1|apfelmark kompott
+Beeren gemischt|-|45|1|Portion|150|1|beerenmischung tiefkühlbeeren tk_beeren brombeeren johannisbeeren stachelbeeren
+Müsliriegel|-|430|7|Riegel|30|1|corny nussriegel
+Kinderriegel|-|560|8.5|Riegel|21|1|kinder_schokolade bueno duplo kitkat hanuta knoppers
+Pralinen|-|530|6|Stück|12|3|raffaello rocher
+Nussecke|-|480|6|Stück|80|1|
+Milchschnitte|-|420|8|Stück|28|1|pingui
+Bonbons|-|390|0|Stück|5|3|lutscher
+Marzipan|-|480|8|Portion|30|1|
+Cracker|-|480|10|Portion|30|1|tuc
+Erdnussflips|-|520|11|Handvoll|25|2|flips
+Pistazien|-|590|20|Handvoll|30|1|
+Haselnüsse|-|640|15|Handvoll|30|1|macadamia paranüsse pekannüsse
+Schwarzwälder Kirschtorte|-|310|4.5|Stück|130|1|bienenstich donauwelle
+Zwetschgendatschi|-|210|4|Stück|130|1|pflaumenkuchen zwetschgenkuchen kirschkuchen erdbeerkuchen obstkuchen
+Marmorkuchen|-|390|6|Scheibe|70|1|sandkuchen zitronenkuchen rührkuchen karottenkuchen nusskuchen
+Rote Grütze|-|95|0.8|Portion|200|1|
+Panna Cotta|-|270|3|Portion|120|1|
+Eisbecher|-|220|3.5|Portion|200|1|spaghettieis bananensplit
+Nudelsuppe|-|50|3|Teller|350|1|
+Hühnerfrikassee|-|120|10|Portion|350|1|frikassee
+Kartoffeleintopf|-|80|3.5|Teller|400|1|gemüseeintopf bohneneintopf
+Paella|-|150|8|Teller|350|1|
+Moussaka|-|150|8|Portion|350|1|
+Gemüselasagne|-|120|5.5|Portion|350|1|spinatlasagne
+Pizza Schinken|-|235|11|Pizza|380|1|prosciutto hawaii regina capricciosa
+Pizza Tonno|-|235|12|Pizza|400|1|thunfisch
+Pizza Funghi|-|215|9|Pizza|380|1|pilze vegetaria gemüse spinat
+Pizza Vier Käse|-|265|12|Pizza|370|1|quattro formaggi
+Tiefkühlpizza|-|240|10|Pizza|350|1|tk_pizza fertigpizza
+Calzone|-|240|11|Stück|400|1|
+Hähnchen süß-sauer|-|160|9|Teller|400|1|süßsauer
+Instantnudeln|-|450|9|Portion|65|1|yumyum indomie nudelsnack
+Chickenburger|-|240|13|Stück|200|1|mcchicken hähnchenburger
+Big Mac|-|235|12|Stück|215|1|bigmac whopper
+Gemüsecurry|-|95|3|Teller|400|1|kichererbsencurry
+Ratatouille|-|60|1.5|Portion|300|1|
+Schaschlik|-|170|15|Stück|150|1|fleischspieß souvlaki spieß hähnchenspieß
+Cevapcici|-|260|17|Stück|35|6|
+Köfte|-|230|16|Stück|40|5|adana
+Gyros|-|210|22|Portion|200|1|gyrosfleisch dönerfleisch
+Tofu|-|130|14|Portion|150|1|räuchertofu tempeh seitan
+Veganes Hack|-|160|18|Portion|150|1|sojahack sojaschnetzel sojagranulat
+Weight Gainer|-|385|25|Portion|100|1|massgainer gainer
+Apfelsaft|-|46|0.1|Glas|250|1|traubensaft multivitaminsaft multisaft
+Eiskaffee|-|90|2|Glas|300|1|frappuccino eisschokolade
+Cocktail|-|170|0|Glas|250|1|mojito caipirinha longdrink rum_cola wodka_energy cuba_libre
+Gin Tonic|-|75|0|Glas|250|1|gin
+Radler|-|42|0.3|Glas|500|1|
+Alkoholfreies Bier|-|25|0.4|Glas|500|1|
+Weinschorle|-|40|0|Glas|400|1|
+Proteindrink|-|60|10|Glas|330|1|
+Energydrink Zero|-|3|0|Glas|250|1|
+Isodrink|-|25|0|Glas|500|1|powerade gatorade isotonisch
+Butterbrot|-|290|7|Scheibe|55|2|butterstulle
+Zwiebelkuchen|-|220|6|Stück|150|1|
+Mousse au Chocolat|-|300|5|Portion|100|1|mousse
+Feigen|-|75|1.2|Stück|50|2|
+Makrele|-|260|20|Portion|100|1|
+Mett|-|290|17|Portion|80|1|hackepeter
+Wild|-|130|23|Portion|150|1|reh hirsch wildschwein rehrücken wildbret
+Lammfleisch|-|220|20|Portion|150|1|lammkeule lammrücken lammfilet
+Blutwurst|-|330|12|Portion|80|1|blunzen
+Teewurst|-|380|13|Portion|30|1|mettwurst
+Scholle|-|95|18|Portion|150|1|seezunge flunder heilbutt
+Hirse|-|115|3.5|Portion|200|1|buchweizen
+Glasnudeln|-|95|0.2|Portion|200|1|
+Leinsamen|-|490|22|EL|10|1|
+Kürbiskerne|-|570|30|EL|10|1|
+Sonnenblumenkerne|-|590|21|EL|10|1|
+Margarine|-|720|0.2|Portion|10|1|
+Öl|-|885|0|EL|10|1|rapsöl sonnenblumenöl leinöl sesamöl walnussöl pflanzenöl kürbiskernöl
+Kabanossi|-|350|18|Stück|60|1|cabanossi
+Essiggurken|-|20|0.8|Stück|30|3|gewürzgurken cornichons saure_gurken
+Zwiebelringe|-|290|4|Stück|15|8|onion_rings
+Mozzarella-Sticks|-|300|13|Stück|20|5|mozzarellasticks
+Wassereis|-|80|0|Stück|70|1|sorbet
+Frozen Yogurt|-|110|3.5|Becher|150|1|froyo
+Topfenstrudel|-|220|7|Stück|150|1|quarkstrudel
+Windbeutel|-|320|5|Stück|60|1|eclair profiteroles
+Macarons|-|430|8|Stück|15|3|
+Spekulatius|-|480|6|Stück|10|4|
+Dominosteine|-|400|5|Stück|12|4|
+Scheiterhaufen|-|180|6|Portion|250|1|ofenschlupfer brotauflauf
+Litschi|-|65|0.9|Stück|15|6|
+Maracuja|-|65|2|Stück|40|2|passionsfrucht
+Physalis|-|55|2|Stück|5|8|
+Rhabarber|-|20|0.9|Portion|150|1|
+Papaya|-|40|0.5|Portion|200|1|sternfrucht drachenfrucht
+Artischocken|-|50|3|Portion|120|1|
+Okra|-|35|2|Portion|150|1|
+Schwarzwurzeln|-|60|2|Portion|200|1|topinambur pastinaken steckrüben
+Peperoni|-|30|1.3|Stück|20|2|jalapenos chilischote
+Ingwer|-|80|1.8|Stück|10|1|
+Bruschetta|-|210|6|Stück|50|3|
+Bifteki|-|240|17|Stück|120|1|
+Presssack|-|250|14|Scheibe|30|2|pressack sülze
+Reisfleisch|-|140|8|Teller|400|1|djuvec
+Krautfleckerl|-|150|5|Teller|350|1|
+Käseknödel|-|230|9|Stück|90|2|kaspressknödel
+Zwetschgenknödel|-|190|4|Stück|90|3|marillenknödel topfenknödel
+Gemüseauflauf|-|110|6|Portion|350|1|blumenkohlauflauf brokkoliauflauf zucchiniauflauf
+Loaded Fries|-|260|8|Portion|350|1|cheese_fries käsepommes
+Tortilla Chips|-|490|7|Handvoll|30|1|tortillachips doritos
+Doppelkekse|-|490|5|Stück|22|2|oreo prinzenrolle
+Schokolinsen|-|490|6|Handvoll|30|1|smarties
+Club Mate|-|20|0|Glas|500|1|mate
+Baileys|-|330|3|Glas|40|1|eierlikör
+Tomatensaft|-|18|0.8|Glas|250|1|gemüsesaft
+Ingwer-Shot|-|50|0|Glas|60|1|ingwershot
+Schokomilch|-|75|3.4|Glas|330|1|müllermilch bananenmilch erdbeermilch
+Chai Latte|-|80|2.5|Glas|300|1|chai
+Frische Kräuter|-|35|3|Handvoll|5|1|basilikum petersilie schnittlauch koriander
+Vanillesoße|-|100|3|Portion|100|1|
+Reispapier|-|330|1|Stück|10|3|
+Reissalat|-|150|4|Schale|200|1|couscoussalat bulgursalat linsensalat quinoasalat tabouleh

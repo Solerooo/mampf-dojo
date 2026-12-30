@@ -50,7 +50,7 @@ Live: https://solerooo.github.io/mampf-dojo/ (GitHub Pages, Branch `main`, Root)
   das Wichtigste (`wichtig[tag]`), Kalorienlücke (`SCHNELL`), Wochenprüfungen (`PRUEFUNGEN`, aus Einträgen berechnet),
   Arbeits-Zähler (`arbeit[tag]`), Fotos (IndexedDB `dojoFotos`, nicht in der Backup-Datei, nur im Umzug), Rangaufstieg (`aufstiegSzene`, Canvas), Töne (WebAudio).
   Alle Felder liegen in `Z.leben`; neue Felder auch in `verschmelze()` ergänzen. XP-Werte: `LXP`, `PRUEFUNG_XP`.
-- **Neu in 2.3.0, Essen scannen** (Datenblock 1g, Logikblock 2g, UI-Block „ESSEN SCANNEN“): `ESSEN_DB` (354 Lebensmittel, Durchschnittswerte),
+- **Neu in 2.3.0, Essen scannen** (Datenblock 1g, Logikblock 2g, UI-Block „ESSEN SCANNEN“): `ESSEN_DB` (rund 580 Lebensmittel, Durchschnittswerte),
   `essenSuche`, `eigenesEssen`, `scanAuswerten`. Die Erkennung läuft im Browser mit `scan/` (TinyCLIP + ONNX Runtime, Lizenzen in `scan/LIZENZEN.md`).
   Modell und WASM lädt die Seite einmal in den Cache `dojo-scan-1`, der Service Worker fasst sie nicht an. Neues Modell → Cache-Namen hochzählen.
   `scan/woerter.bin` enthält je Eintrag von `ESSEN_DB` einen Vektor, **gleiche Reihenfolge**. Neue Lebensmittel: tools/scan-modell.md.
@@ -58,6 +58,8 @@ Live: https://solerooo.github.io/mampf-dojo/ (GitHub Pages, Branch `main`, Root)
 - **Neu in 2.4.0, Mahlzeit eintippen:** `essenText(z, text)` liest „1,5 Kotelett mit 5-6 kleinen Kartoffeln“ und liefert Lebensmittel samt Menge, live beim Tippen
   (`essenVorschau`). `ESSEN_KURZ_ROH` legt fest, was kurze Wörter meinen, `ESSEN_STK` das Gewicht je Stück. Neue Fälle immer als Test in `tests/run.js` ergänzen.
   Kein Lookbehind in regulären Ausdrücken (ältere iPhones).
+- **Neu in 2.5.0, Zutaten:** Synonyme mit `_` („saure_sahne“) gelten nur, wenn beide Wörter vorkommen. `essGrob` ordnet Unbekanntes nach dem letzten Wortteil ein und wird als
+  „Mein Tipp“ gezeigt. `ESS_TROCKEN` (roh gewogen), `ESSEN_PACK` (Packung), `ESS_BELAG` (Honigbrot = Brot + Honig). Zutaten brauchen einen eigenen Eintrag, sonst landen sie beim Gericht.
 - **`.nojekyll` nicht löschen:** Die Seite ist fertig gebaut, GitHub Pages soll sie direkt ausliefern statt über Jekyll.
 - **Icon und Name:** iOS ändert beides an einer abgelegten Web-App nie. Dafür gibt es `umzugSheet` (Stand kopieren, neu ablegen, Stand einfügen).
 - Vollbild-Ebenen heißen `.vollbild` (Klasse `.voll` ist für breite Knöpfe vergeben). Uhrzeit immer über `stunde()` lesen (Tests setzen `UI.stundeTest`).

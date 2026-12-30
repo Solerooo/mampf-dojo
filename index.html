@@ -887,6 +887,7 @@ textarea { width: 100%; border: 0; border-bottom: 2px solid var(--tinte-a); bord
 .umzug { list-style: none; counter-reset: u; margin: 16px 0 0; padding: 0; } .umzug li { counter-increment: u; position: relative; padding: 12px 0 14px 44px; border-top: 1px solid var(--strich); } .umzug li::before { content: counter(u); position: absolute; left: 0; top: 9px; font: 400 30px/1 var(--font-display); color: var(--rot-t); } .umzug b { display: block; font-size: 17px; } .umzug span { display: block; margin-top: 3px; } .umzug .btn { margin-top: 10px; } .umzug-karte p { margin: 0 0 12px; }
 .ob-stand { margin-top: 18px; text-align: center; } .ob-stand p { margin: 0 0 8px; } .ob-stand .btn-text { display: inline-flex; align-items: center; cursor: pointer; }
 .es-suchfeld textarea { width: 100%; min-height: 56px; resize: none; line-height: 1.4; overflow: hidden; } .es-start > :only-child, .es-breit { grid-column: 1 / -1; } .es-vorschau li:not(:has(button)) { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; min-height: 58px; padding: 8px 0; border-top: 1px solid var(--strich); } .es-ergebnis { background: var(--blatt-2); padding: 14px 16px 16px; margin-top: 6px; } .es-ergebnis p { margin: 0 0 12px; color: var(--grau); } .es-ergebnis p b { display: block; font: 400 32px/1.05 var(--font-display); color: var(--text); margin-bottom: 4px; } .es-ergebnis .btn-ghost { background: var(--blatt); }
+.es-grob-titel { margin: 16px 0 8px; font-weight: 600; } .es-vorschau button b { text-decoration: underline; text-decoration-color: var(--rot-a); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 </style>
 </head>
 <body>
@@ -908,7 +909,7 @@ textarea { width: 100%; border: 0; border-bottom: 2px solid var(--tinte-a); bord
 /* ---------------------------------------------------------------------
    App-Version: Bei JEDER Änderung hier UND in sw.js (VERSION) erhöhen!
    --------------------------------------------------------------------- */
-const APP_VERSION = '2.4.0';
+const APP_VERSION = '2.5.0';
 
 /* Supermarkt-Abteilungen in Lauf-Reihenfolge (Einkaufsliste wird so sortiert) */
 const ABTEILUNGEN = [
@@ -2630,7 +2631,7 @@ const SCHNELL = [
    ===================================================================== */
 const ESSEN_DB = [
   ["Sushi gemischt", 150, 6.5, "Stück", 30, 10, "maki nigiri rolle japanisch"], ["Maki-Sushi", 140, 4.5, "Stück", 18, 8, "hosomaki rolle"], ["Nigiri-Sushi", 155, 8, "Stück", 35, 6, "lachs thunfisch reis"],
-  ["California Roll", 165, 5.5, "Stück", 32, 8, "uramaki inside out roll"], ["Sashimi", 150, 21, "Scheibe", 15, 8, "roher fisch lachs thunfisch"], ["Onigiri", 165, 3.5, "Stück", 110, 1, "reisbällchen"],
+  ["California Roll", 165, 5.5, "Stück", 32, 8, "uramaki uramaki_roll"], ["Sashimi", 150, 21, "Scheibe", 15, 8, "roher fisch lachs thunfisch"], ["Onigiri", 165, 3.5, "Stück", 110, 1, "reisbällchen"],
   ["Gurkensalat", 40, 0.9, "Schale", 150, 1, "gurke salat essig dill"], ["Gurkensalat mit Sahne", 75, 1.4, "Schale", 150, 1, "gurke schmand joghurt"], ["Asiatischer Gurkensalat", 65, 1.6, "Schale", 150, 1, "gurke sesam sunomono"],
   ["Algensalat", 95, 2, "Schale", 100, 1, "wakame goma"], ["Edamame", 120, 11, "Schale", 120, 1, "sojabohnen"], ["Miso-Suppe", 35, 2.5, "Schale", 250, 1, "suppe japanisch"],
   ["Ramen", 95, 5.5, "Schüssel", 550, 1, "nudelsuppe japanisch"], ["Udon", 125, 4, "Portion", 350, 1, "nudeln japanisch"], ["Pho", 60, 4.5, "Schüssel", 600, 1, "suppe vietnamesisch"],
@@ -2639,74 +2640,74 @@ const ESSEN_DB = [
   ["Gebratener Reis", 165, 5, "Teller", 300, 1, "reis asia nasi"], ["Curry mit Reis", 130, 6.5, "Teller", 450, 1, "thai indisch hähnchen"], ["Butter Chicken mit Reis", 150, 8.5, "Teller", 450, 1, "indisch curry"],
   ["Linsen-Dal", 105, 6, "Schale", 300, 1, "linsen indisch curry"], ["Bibimbap", 135, 6.5, "Schüssel", 450, 1, "koreanisch reis"], ["Korean Fried Chicken", 270, 18, "Portion", 250, 1, "hähnchen frittiert"],
   ["Poke Bowl", 130, 8, "Schüssel", 450, 1, "bowl lachs reis"], ["Buddha Bowl", 120, 4.5, "Schüssel", 400, 1, "bowl gemüse"], ["Reis", 130, 2.7, "Portion", 200, 1, "basmati jasmin"],
-  ["Pizza Margherita", 240, 10, "Pizza", 380, 1, "käse tomate"], ["Pizza Salami", 270, 11.5, "Pizza", 420, 1, "salami peperoni"], ["Pizzastück", 260, 11, "Stück", 120, 2, "pizza slice"],
+  ["Pizza Margherita", 240, 10, "Pizza", 380, 1, "käse tomate"], ["Pizza Salami", 270, 11.5, "Pizza", 420, 1, "salami peperoni"], ["Pizzastück", 260, 11, "Stück", 120, 2, "pizza_slice"],
   ["Spaghetti Bolognese", 135, 7, "Teller", 400, 1, "nudeln pasta hackfleisch"], ["Spaghetti Carbonara", 205, 8.5, "Teller", 350, 1, "nudeln pasta speck"], ["Nudeln mit Tomatensoße", 120, 4, "Teller", 400, 1, "pasta spaghetti"],
   ["Nudeln mit Pesto", 210, 6, "Teller", 320, 1, "pasta basilikum"], ["Nudeln mit Sahnesoße", 185, 6, "Teller", 350, 1, "pasta alfredo"], ["Lasagne", 150, 8.5, "Stück", 350, 1, "auflauf hackfleisch"],
   ["Gnocchi", 155, 4, "Teller", 350, 1, "kartoffel italienisch"], ["Ravioli", 185, 7.5, "Teller", 300, 1, "tortellini maultaschen"], ["Risotto", 140, 3.5, "Teller", 350, 1, "reis italienisch"],
   ["Mac and Cheese", 190, 8, "Teller", 300, 1, "käse nudeln"], ["Käsespätzle", 210, 9, "Teller", 350, 1, "spätzle allgäu käse"], ["Schnitzel", 230, 18, "Stück", 180, 1, "wiener paniert"],
   ["Schnitzel mit Pommes", 225, 12, "Teller", 400, 1, "wiener pommes"], ["Schweinebraten mit Knödel", 155, 10.5, "Teller", 500, 1, "braten bayerisch knödel"], ["Knödel", 115, 2.8, "Stück", 110, 2, "klöße semmelknödel"],
   ["Currywurst", 225, 10, "Portion", 220, 1, "wurst imbiss"], ["Bratwurst", 285, 13, "Stück", 110, 1, "wurst grill"], ["Weißwurst", 265, 11.5, "Stück", 70, 2, "wurst bayerisch"],
-  ["Leberkäse", 290, 11.5, "Scheibe", 130, 1, "leberkas fleischkäse"], ["Wiener Würstchen", 270, 12, "Stück", 70, 2, "wurst"], ["Frikadelle", 230, 16, "Stück", 110, 2, "bulette fleischpflanzerl"],
+  ["Leberkäse", 290, 11.5, "Scheibe", 130, 1, "leberkas fleischkäse"], ["Wiener Würstchen", 270, 12, "Stück", 70, 2, "wurst würstl saitenwürstle"], ["Frikadelle", 230, 16, "Stück", 110, 2, "bulette fleischpflanzerl"],
   ["Köttbullar", 200, 12, "Stück", 16, 10, "hackbällchen"], ["Gulasch", 120, 11, "Teller", 350, 1, "eintopf rind"], ["Rouladen", 140, 16, "Stück", 180, 1, "rind"],
-  ["Steak", 210, 27, "Stück", 220, 1, "rind rumpsteak"], ["Hähnchenbrust", 155, 30, "Stück", 160, 1, "hühnchen pute filet"], ["Hähnchenschenkel", 210, 23, "Stück", 180, 1, "hühnchen"],
+  ["Steak", 210, 27, "Stück", 220, 1, "rind rumpsteak entrecote rindersteak filetsteak roastbeef"], ["Hähnchenbrust", 155, 30, "Stück", 160, 1, "hühnchen pute filet hähnchenbrustfilet hähnchenfilet hühnerbrust hähnchenfleisch hühnerfleisch hähnchenstreifen"], ["Hähnchenschenkel", 210, 23, "Stück", 180, 1, "hühnchen hähnchenkeule hähnchenkeulen"],
   ["Halbes Hähnchen", 215, 24, "Stück", 400, 1, "hendl brathähnchen"], ["Chicken Nuggets", 260, 15, "Stück", 17, 9, "mcdonalds hähnchen"], ["Chicken Wings", 260, 22, "Stück", 40, 8, "hähnchen flügel"],
-  ["Putengeschnetzeltes", 130, 14, "Teller", 300, 1, "pute hähnchen soße"], ["Hackfleischpfanne", 150, 11, "Teller", 350, 1, "hack"], ["Chili con Carne", 110, 8, "Teller", 400, 1, "bohnen hack"],
+  ["Putengeschnetzeltes", 130, 14, "Teller", 300, 1, "pute hähnchen soße hähnchengeschnetzeltes"], ["Hackfleischpfanne", 150, 11, "Teller", 350, 1, "hack"], ["Chili con Carne", 110, 8, "Teller", 400, 1, "bohnen hack"],
   ["Lachsfilet", 200, 21, "Stück", 150, 1, "fisch"], ["Fischstäbchen", 210, 13, "Stück", 30, 6, "fisch paniert"], ["Fish and Chips", 220, 9.5, "Teller", 450, 1, "fisch pommes"],
-  ["Garnelen", 100, 21, "Portion", 150, 1, "shrimps scampi"], ["Calamari", 220, 13, "Portion", 180, 1, "tintenfisch"], ["Thunfischsalat", 130, 11, "Schale", 250, 1, "thunfisch"],
+  ["Garnelen", 100, 21, "Portion", 150, 1, "shrimps scampi krabben"], ["Calamari", 220, 13, "Portion", 180, 1, "tintenfisch"], ["Thunfischsalat", 130, 11, "Schale", 250, 1, "thunfisch"],
   ["Burger", 255, 13, "Stück", 230, 1, "hamburger cheeseburger"], ["Doppel-Burger", 265, 15, "Stück", 330, 1, "big burger"], ["Veggie-Burger", 195, 9, "Stück", 230, 1, "vegetarisch burger"],
   ["Hot Dog", 260, 10.5, "Stück", 150, 1, "würstchen"], ["Pommes", 295, 3.5, "Portion", 150, 1, "fritten"], ["Süßkartoffel-Pommes", 240, 2.5, "Portion", 150, 1, "süßkartoffel"],
   ["Döner", 215, 12, "Stück", 380, 1, "kebab imbiss türkisch"], ["Dürüm", 215, 11.5, "Stück", 400, 1, "wrap döner yufka"], ["Döner-Teller", 170, 11, "Teller", 500, 1, "döner reis pommes"],
-  ["Lahmacun", 225, 9.5, "Stück", 220, 1, "türkische pizza"], ["Falafel", 300, 12, "Stück", 20, 6, "kichererbsen"], ["Falafel-Sandwich", 220, 7.5, "Stück", 320, 1, "falafel pita"],
+  ["Lahmacun", 225, 9.5, "Stück", 220, 1, "türkische_pizza"], ["Falafel", 300, 12, "Stück", 20, 6, "kichererbsen"], ["Falafel-Sandwich", 220, 7.5, "Stück", 320, 1, "falafel pita"],
   ["Hummus", 240, 7.5, "Portion", 80, 1, "kichererbsen dip"], ["Gyros-Teller", 205, 13, "Teller", 500, 1, "griechisch"], ["Wrap mit Hähnchen", 205, 12, "Stück", 250, 1, "tortilla"],
   ["Burrito", 190, 8.5, "Stück", 350, 1, "mexikanisch"], ["Tacos", 210, 11, "Stück", 90, 3, "mexikanisch"], ["Quesadilla", 270, 12.5, "Portion", 200, 1, "käse tortilla"],
   ["Nachos mit Käse", 330, 8, "Portion", 200, 1, "tortilla chips"], ["Enchiladas", 165, 8.5, "Portion", 350, 1, "mexikanisch"], ["Schakschuka", 95, 5.5, "Portion", 350, 1, "eier tomate"],
-  ["Kartoffelpüree", 110, 2.2, "Portion", 250, 1, "kartoffelbrei"], ["Bratkartoffeln", 170, 2.8, "Portion", 250, 1, "kartoffeln"], ["Salzkartoffeln", 75, 2, "Portion", 250, 1, "kartoffeln pellkartoffeln"],
+  ["Kartoffelpüree", 110, 2.2, "Portion", 250, 1, "kartoffelbrei kartoffelstampf stampfkartoffeln"], ["Bratkartoffeln", 170, 2.8, "Portion", 250, 1, "kartoffeln"], ["Salzkartoffeln", 75, 2, "Portion", 250, 1, "kartoffeln pellkartoffeln"],
   ["Ofenkartoffel", 115, 2.8, "Stück", 300, 1, "kartoffel quark"], ["Kartoffelgratin", 150, 4.5, "Portion", 250, 1, "auflauf"], ["Kartoffelsalat", 125, 2.2, "Portion", 200, 1, "kartoffel"],
   ["Nudelsalat", 190, 5, "Portion", 200, 1, "salat"], ["Kartoffelpuffer", 225, 3.5, "Stück", 60, 3, "reiberdatschi"], ["Tomatensuppe", 50, 1.3, "Teller", 350, 1, "suppe"],
-  ["Kürbissuppe", 60, 1.2, "Teller", 350, 1, "suppe hokkaido"], ["Hühnersuppe", 50, 4.5, "Teller", 350, 1, "suppe"], ["Linseneintopf", 90, 6, "Teller", 400, 1, "linsen eintopf suppe"],
+  ["Kürbissuppe", 60, 1.2, "Teller", 350, 1, "suppe hokkaido"], ["Hühnersuppe", 50, 4.5, "Teller", 350, 1, "suppe"], ["Linseneintopf", 90, 6, "Teller", 400, 1, "linsen eintopf suppe linsensuppe"],
   ["Gemüsesuppe", 40, 1.6, "Teller", 350, 1, "suppe"], ["Gemischter Salat", 45, 1.8, "Schale", 250, 1, "salat beilage"], ["Caesar Salad mit Hähnchen", 140, 10.5, "Schale", 320, 1, "salat"],
   ["Griechischer Salat", 100, 3.8, "Schale", 300, 1, "feta bauernsalat"], ["Tomate-Mozzarella", 150, 9, "Portion", 250, 1, "caprese"], ["Krautsalat", 110, 1.2, "Portion", 150, 1, "coleslaw kohl"],
-  ["Avocadobrot", 195, 5, "Scheibe", 110, 2, "avocado toast"], ["Belegtes Brot mit Käse", 280, 12, "Scheibe", 80, 2, "käsebrot stulle"], ["Belegtes Brot mit Wurst", 250, 11.5, "Scheibe", 80, 2, "wurstbrot schinken salami"],
-  ["Belegtes Brötchen", 250, 11, "Stück", 130, 1, "semmel sandwich"], ["Sandwich", 240, 11, "Stück", 200, 1, "toast"], ["Club Sandwich", 240, 11, "Portion", 350, 1, "sandwich"],
-  ["Toast Hawaii", 290, 12.5, "Stück", 100, 2, "käsetoast"], ["Brötchen", 270, 9, "Stück", 60, 1, "semmel"], ["Vollkornbrot", 220, 7, "Scheibe", 50, 2, "brot roggen"],
-  ["Toastbrot", 265, 8, "Scheibe", 28, 2, "toast"], ["Breze", 290, 9, "Stück", 85, 1, "brezel laugen"], ["Baguette", 270, 9, "Stück", 125, 1, "weißbrot"],
-  ["Croissant", 410, 8, "Stück", 60, 1, "hörnchen"], ["Schokocroissant", 430, 7.5, "Stück", 75, 1, "pain au chocolat"], ["Bagel mit Lachs", 235, 11.5, "Stück", 200, 1, "frischkäse"],
+  ["Avocadobrot", 195, 5, "Scheibe", 110, 2, "avocado toast"], ["Belegtes Brot mit Käse", 280, 12, "Scheibe", 80, 2, "käsebrot stulle"], ["Belegtes Brot mit Wurst", 250, 11.5, "Scheibe", 80, 2, "wurstbrot schinken salami schinkenbrot salamibrot"],
+  ["Belegtes Brötchen", 250, 11, "Stück", 130, 1, "semmel sandwich käsesemmel wurstsemmel schinkensemmel salamisemmel käsebrötchen wurstbrötchen schinkenbrötchen salamibrötchen"], ["Sandwich", 240, 11, "Stück", 200, 1, "toast"], ["Club Sandwich", 240, 11, "Portion", 350, 1, "sandwich"],
+  ["Toast Hawaii", 290, 12.5, "Stück", 100, 2, "käsetoast"], ["Brötchen", 270, 9, "Stück", 60, 1, "semmel"], ["Vollkornbrot", 220, 7, "Scheibe", 50, 2, "brot roggen dinkelbrot eiweißbrot"],
+  ["Toastbrot", 265, 8, "Scheibe", 28, 2, "toast vollkorntoast buttertoast"], ["Breze", 290, 9, "Stück", 85, 1, "brezel laugen laugenbrezel brezn"], ["Baguette", 270, 9, "Stück", 125, 1, "weißbrot"],
+  ["Croissant", 410, 8, "Stück", 60, 1, "hörnchen"], ["Schokocroissant", 430, 7.5, "Stück", 75, 1, "pain_au_chocolat"], ["Bagel mit Lachs", 235, 11.5, "Stück", 200, 1, "frischkäse"],
   ["Spiegeleier", 195, 13.5, "Stück", 50, 2, "ei"], ["Rührei", 165, 11.5, "Portion", 150, 1, "ei eier"], ["Gekochtes Ei", 145, 12.8, "Stück", 58, 2, "ei eier"],
   ["Omelett", 160, 11.5, "Stück", 180, 1, "ei eier"], ["Englisches Frühstück", 190, 11, "Teller", 450, 1, "bacon bohnen"], ["Speck gebraten", 500, 35, "Scheibe", 8, 4, "bacon"],
   ["Haferbrei", 115, 4, "Schale", 300, 1, "porridge haferflocken"], ["Overnight Oats", 140, 5.5, "Glas", 300, 1, "haferflocken müsli"], ["Müsli mit Milch", 165, 5.5, "Schale", 250, 1, "cerealien"],
   ["Cornflakes mit Milch", 125, 4, "Schale", 250, 1, "cerealien"], ["Granola mit Joghurt", 145, 5.5, "Schale", 250, 1, "müsli"], ["Skyr mit Beeren", 75, 8.5, "Schale", 250, 1, "quark joghurt"],
   ["Açaí-Bowl", 130, 2.2, "Schüssel", 350, 1, "smoothie bowl"], ["Pfannkuchen", 215, 6.5, "Stück", 90, 2, "crêpe eierkuchen"], ["Pancakes", 255, 6, "Stück", 60, 3, "pfannkuchen ahornsirup"],
-  ["Waffeln", 310, 6.5, "Stück", 75, 2, "waffel"], ["Kaiserschmarrn", 225, 7, "Portion", 300, 1, "mehlspeise"], ["French Toast", 235, 8, "Scheibe", 70, 2, "arme ritter"],
+  ["Waffeln", 310, 6.5, "Stück", 75, 2, "waffel"], ["Kaiserschmarrn", 225, 7, "Portion", 300, 1, "mehlspeise"], ["French Toast", 235, 8, "Scheibe", 70, 2, "arme_ritter"],
   ["Apfelstrudel", 220, 3, "Stück", 180, 1, "kuchen vanillesoße"], ["Käsekuchen", 300, 7, "Stück", 130, 1, "kuchen"], ["Schokokuchen", 390, 5.5, "Stück", 100, 1, "kuchen brownie"],
   ["Apfelkuchen", 235, 2.8, "Stück", 130, 1, "kuchen"], ["Sahnetorte", 310, 4.5, "Stück", 130, 1, "torte kuchen"], ["Tiramisu", 290, 5.5, "Portion", 150, 1, "dessert"],
   ["Muffin", 375, 5.5, "Stück", 85, 1, "kuchen"], ["Donut", 420, 5.5, "Stück", 60, 1, "berliner krapfen"], ["Krapfen", 325, 6.5, "Stück", 65, 1, "berliner pfannkuchen"],
-  ["Brownie", 430, 5.5, "Stück", 60, 1, "schokolade"], ["Cookies", 490, 5.5, "Stück", 30, 2, "kekse"], ["Butterkekse", 460, 7.5, "Stück", 6, 6, "kekse"],
+  ["Brownie", 430, 5.5, "Stück", 60, 1, "schokolade"], ["Cookies", 490, 5.5, "Stück", 30, 2, "kekse"], ["Butterkekse", 460, 7.5, "Stück", 6, 6, "kekse leibniz keks"],
   ["Eis Kugel", 205, 3.5, "Kugel", 60, 2, "eiscreme gelato"], ["Eis am Stiel", 300, 4, "Stück", 85, 1, "magnum"], ["Mochi", 235, 2.5, "Stück", 40, 2, "japanisch dessert"],
-  ["Schokolade", 540, 7, "Riegel", 20, 3, "tafel milka"], ["Schokoriegel", 485, 6.5, "Stück", 50, 1, "snickers mars twix"], ["Gummibärchen", 340, 6.5, "Handvoll", 40, 1, "haribo"],
-  ["Proteinriegel", 365, 33, "Stück", 55, 1, "riegel eiweiß"], ["Chips", 535, 6.5, "Handvoll", 30, 1, "kartoffelchips"], ["Popcorn", 430, 9, "Schale", 40, 1, "snack"],
-  ["Nüsse gemischt", 610, 19, "Handvoll", 30, 1, "mandeln cashews"], ["Erdnüsse", 595, 25, "Handvoll", 30, 1, "nüsse"], ["Erdnussbutter", 610, 25, "EL", 16, 1, "aufstrich"],
-  ["Nutella", 540, 6, "EL", 15, 1, "aufstrich"], ["Käseplatte", 360, 23, "Portion", 100, 1, "käse"], ["Käse", 360, 25, "Scheibe", 25, 2, "gouda emmentaler"],
+  ["Schokolade", 540, 7, "Riegel", 20, 3, "tafel milka toblerone lindt ritter_sport schogetten"], ["Schokoriegel", 485, 6.5, "Stück", 50, 1, "snickers mars twix"], ["Gummibärchen", 340, 6.5, "Handvoll", 40, 1, "haribo"],
+  ["Proteinriegel", 365, 33, "Stück", 55, 1, "riegel eiweiß eiweißriegel"], ["Chips", 535, 6.5, "Handvoll", 30, 1, "kartoffelchips"], ["Popcorn", 430, 9, "Schale", 40, 1, "snack"],
+  ["Nüsse gemischt", 610, 19, "Handvoll", 30, 1, "mandeln cashews nussmischung nussmix"], ["Erdnüsse", 595, 25, "Handvoll", 30, 1, "nüsse"], ["Erdnussbutter", 610, 25, "EL", 16, 1, "aufstrich erdnussmus mandelmus"],
+  ["Nutella", 540, 6, "EL", 15, 1, "aufstrich"], ["Käseplatte", 360, 23, "Portion", 100, 1, "käse"], ["Käse", 360, 25, "Scheibe", 25, 2, "gouda emmentaler cheddar bergkäse scheibenkäse edamer butterkäse tilsiter raclettekäse käsescheibe"],
   ["Mozzarella", 250, 18, "Kugel", 125, 1, "käse"], ["Antipasti", 190, 7, "Portion", 200, 1, "oliven italienisch"], ["Oliven", 150, 1, "Stück", 5, 10, "snack"],
   ["Obstsalat", 60, 0.7, "Schale", 200, 1, "obst"], ["Banane", 90, 1.1, "Stück", 120, 1, "obst"], ["Apfel", 52, 0.3, "Stück", 170, 1, "obst"],
   ["Orange", 47, 0.9, "Stück", 150, 1, "obst mandarine"], ["Birne", 57, 0.4, "Stück", 170, 1, "obst"], ["Weintrauben", 70, 0.6, "Handvoll", 100, 1, "obst trauben"],
   ["Erdbeeren", 33, 0.8, "Schale", 150, 1, "obst beeren"], ["Blaubeeren", 55, 0.7, "Schale", 100, 1, "obst heidelbeeren beeren"], ["Wassermelone", 32, 0.6, "Stück", 250, 1, "obst melone"],
   ["Mango", 62, 0.7, "Stück", 250, 1, "obst"], ["Ananas", 52, 0.5, "Portion", 150, 1, "obst"], ["Avocado", 165, 1.9, "Stück", 150, 1, ""],
-  ["Brokkoli", 35, 2.8, "Portion", 200, 1, "gemüse"], ["Ofengemüse", 85, 2, "Portion", 250, 1, "gemüse"], ["Karotten", 40, 0.9, "Stück", 80, 1, "möhren gemüse"],
+  ["Brokkoli", 35, 2.8, "Portion", 200, 1, "gemüse broccoli"], ["Ofengemüse", 85, 2, "Portion", 250, 1, "gemüse"], ["Karotten", 40, 0.9, "Stück", 80, 1, "möhren gemüse"],
   ["Gurke", 14, 0.7, "Stück", 350, 1, "gemüse"], ["Tomaten", 19, 0.9, "Stück", 80, 2, "gemüse"], ["Paprika", 32, 1, "Stück", 150, 1, "gemüse"],
   ["Mais", 95, 3.3, "Stück", 150, 1, "maiskolben"], ["Tofu gebraten", 190, 16, "Portion", 150, 1, "vegan"], ["Bohnen", 85, 5, "Portion", 200, 1, "kidneybohnen"],
-  ["Protein-Shake", 75, 8.5, "Glas", 350, 1, "eiweißshake whey"], ["Smoothie", 58, 0.7, "Glas", 300, 1, "saft"], ["Milchshake", 120, 3.5, "Glas", 350, 1, "shake"],
-  ["Bubble Tea", 75, 0.6, "Becher", 450, 1, "tee boba"], ["Kakao", 85, 3.2, "Tasse", 250, 1, "trinkschokolade"], ["Latte Macchiato", 50, 2.8, "Glas", 300, 1, "kaffee milchkaffee"],
+  ["Protein-Shake", 75, 8.5, "Glas", 350, 1, "eiweißshake whey"], ["Smoothie", 58, 0.7, "Glas", 300, 1, "saft"], ["Milchshake", 120, 3.5, "Glas", 350, 1, "shake bananenshake erdbeershake schokoshake"],
+  ["Bubble Tea", 75, 0.6, "Becher", 450, 1, "tee boba"], ["Kakao", 85, 3.2, "Tasse", 250, 1, "trinkschokolade kaba nesquik"], ["Latte Macchiato", 50, 2.8, "Glas", 300, 1, "kaffee milchkaffee"],
   ["Cappuccino", 38, 2.2, "Tasse", 180, 1, "kaffee"], ["Kaffee schwarz", 2, 0.1, "Tasse", 200, 1, "espresso"], ["Matcha Latte", 52, 2.6, "Glas", 300, 1, "tee"],
-  ["Milch", 64, 3.4, "Glas", 250, 1, "vollmilch"], ["Orangensaft", 45, 0.7, "Glas", 250, 1, "saft"], ["Cola", 42, 0, "Glas", 330, 1, "limo softdrink"],
-  ["Energydrink", 46, 0.3, "Dose", 250, 1, "red bull monster"], ["Bier", 43, 0.4, "Glas", 500, 1, "helles pils weißbier"], ["Wein", 80, 0.1, "Glas", 200, 1, "rotwein weißwein"],
-  ["Aperol Spritz", 85, 0, "Glas", 250, 1, "cocktail"], ["Tzatziki", 90, 4, "Portion", 80, 1, "dip griechisch"], ["Ketchup", 105, 1.2, "EL", 17, 1, "soße"],
-  ["Mayonnaise", 690, 1.2, "EL", 14, 1, "soße mayo"],
+  ["Milch", 64, 3.4, "Glas", 250, 1, "vollmilch"], ["Orangensaft", 45, 0.7, "Glas", 250, 1, "saft"], ["Cola", 42, 0, "Glas", 330, 1, "limo softdrink pepsi fritz_kola afri"],
+  ["Energydrink", 46, 0.3, "Dose", 250, 1, "red_bull monster"], ["Bier", 43, 0.4, "Glas", 500, 1, "helles pils weißbier weizen weißbier weizenbier hefeweizen"], ["Wein", 80, 0.1, "Glas", 200, 1, "rotwein weißwein"],
+  ["Aperol Spritz", 85, 0, "Glas", 250, 1, "cocktail hugo lillet"], ["Tzatziki", 90, 4, "Portion", 80, 1, "dip griechisch zaziki tsatsiki"], ["Ketchup", 105, 1.2, "EL", 17, 1, "soße"],
+  ["Mayonnaise", 690, 1.2, "EL", 14, 1, "soße mayo majo"],
   /* ab 2.4.0 */
   ["Kotelett", 230, 27, "Stück", 130, 1, "schwein fleisch kotlett"], ["Kotelett paniert", 270, 21, "Stück", 170, 1, "schwein paniertes fleisch"], ["Schweinebraten", 220, 24, "Portion", 180, 1, "braten krustenbraten schwein fleisch"],
   ["Schweinefilet", 165, 28, "Portion", 150, 1, "schweinelende medaillons fleisch"], ["Schweinebauch", 390, 17, "Portion", 130, 1, "wammerl fleisch"], ["Kassler", 170, 23, "Portion", 150, 1, "geselchtes surfleisch"],
-  ["Spareribs", 300, 22, "Portion", 300, 1, "rippchen schälrippchen"], ["Pulled Pork", 220, 22, "Portion", 150, 1, "schwein"], ["Hackbraten", 215, 16, "Scheibe", 120, 2, "falscher hase"],
+  ["Spareribs", 300, 22, "Portion", 300, 1, "rippchen schälrippchen"], ["Pulled Pork", 220, 22, "Portion", 150, 1, "schwein"], ["Hackbraten", 215, 16, "Scheibe", 120, 2, "falscher_hase"],
   ["Rahmgeschnetzeltes", 150, 15, "Portion", 300, 1, "geschnetzeltes sahne zürcher"], ["Putenschnitzel", 150, 28, "Stück", 150, 1, "pute putenbrust putensteak"], ["Ente", 300, 23, "Portion", 180, 1, "entenbrust geflügel"],
-  ["Gans", 330, 25, "Portion", 180, 1, "gänsebraten geflügel"], ["Lammkoteletts", 270, 25, "Portion", 150, 1, "lamm"], ["Leberknödel", 170, 11, "Stück", 90, 1, "leber"],
+  ["Gans", 330, 25, "Portion", 180, 1, "gänsebraten geflügel"], ["Lammkoteletts", 270, 25, "Portion", 150, 1, "lamm lammkotelett"], ["Leberknödel", 170, 11, "Stück", 90, 1, "leber"],
   ["Kohlroulade", 125, 8, "Stück", 220, 1, "krautwickel kohl"], ["Gefüllte Paprika", 115, 7, "Stück", 280, 1, "paprika hackfleisch"], ["Maultaschen", 190, 9, "Stück", 60, 4, "teigtaschen"],
   ["Flammkuchen", 250, 9, "Stück", 280, 1, "speck zwiebel"], ["Quiche", 260, 9, "Stück", 180, 1, "lorraine"], ["Nudelauflauf", 170, 8, "Portion", 350, 1, "auflauf nudeln"],
   ["Kartoffelauflauf", 145, 6, "Portion", 350, 1, "auflauf"], ["Schinkennudeln", 190, 9, "Teller", 350, 1, "nudeln schinken"], ["Gemüsepfanne", 80, 2.5, "Portion", 300, 1, "wok gemüse"],
@@ -2714,41 +2715,117 @@ const ESSEN_DB = [
   ["Fleischfondue", 230, 22, "Portion", 250, 1, "fondue"], ["Tomatensalat", 60, 1, "Schale", 200, 1, "tomaten salat"], ["Gebratener Kohl", 75, 1.6, "Portion", 200, 1, "weißkohl kohl kraut spitzkohl wirsing kohlgemüse gebraten"],
   ["Sauerkraut", 35, 1.3, "Portion", 150, 1, "kraut"], ["Rotkohl", 70, 1.3, "Portion", 150, 1, "blaukraut kohl"], ["Rahmspinat", 65, 3, "Portion", 200, 1, "spinat"],
   ["Rahmwirsing", 90, 2.5, "Portion", 200, 1, "wirsing kohl"], ["Spargel", 20, 2, "Portion", 300, 1, ""], ["Blumenkohl", 28, 2, "Portion", 200, 1, "karfiol"],
-  ["Zucchini gebraten", 65, 1.7, "Portion", 200, 1, "zucchini"], ["Aubergine gebraten", 110, 1.2, "Portion", 150, 1, "aubergine"], ["Pilze gebraten", 75, 3, "Portion", 150, 1, "champignons schwammerl"],
+  ["Zucchini gebraten", 65, 1.7, "Portion", 200, 1, "zucchini"], ["Aubergine gebraten", 110, 1.2, "Portion", 150, 1, "aubergine"], ["Pilze gebraten", 75, 3, "Portion", 150, 1, "champignons schwammerl pfifferlinge steinpilze austernpilze"],
   ["Röstzwiebeln", 580, 6, "EL", 7, 2, "zwiebeln"], ["Erbsen", 80, 5.5, "Portion", 150, 1, ""], ["Erbsen und Karotten", 60, 3, "Portion", 200, 1, "möhren gemüse"],
   ["Rosenkohl", 45, 3.5, "Portion", 200, 1, "kohl"], ["Grüne Bohnen", 40, 2, "Portion", 200, 1, "fisolen speckbohnen"], ["Kohlrabi", 27, 2, "Portion", 200, 1, ""],
-  ["Rote Bete", 45, 1.6, "Portion", 150, 1, "rote beete rüben"], ["Grüner Salat", 45, 1.2, "Schale", 120, 1, "kopfsalat blattsalat feldsalat eisbergsalat"], ["Karottensalat", 75, 1, "Schale", 150, 1, "möhrensalat"],
+  ["Rote Bete", 45, 1.6, "Portion", 150, 1, "rote_beete rüben"], ["Grüner Salat", 45, 1.2, "Schale", 120, 1, "kopfsalat blattsalat feldsalat eisbergsalat"], ["Karottensalat", 75, 1, "Schale", 150, 1, "möhrensalat"],
   ["Bohnensalat", 90, 4, "Schale", 150, 1, ""], ["Rote-Bete-Salat", 65, 1.5, "Schale", 150, 1, ""], ["Eiersalat", 240, 9, "Portion", 100, 1, ""],
   ["Wurstsalat", 190, 10, "Portion", 250, 1, "schweizer"], ["Obazda", 330, 13, "Portion", 80, 1, "käse brotzeit"], ["Kroketten", 210, 3.5, "Stück", 20, 8, "kartoffelkroketten"],
-  ["Wedges", 165, 2.8, "Portion", 200, 1, "kartoffelecken country potatoes"], ["Rösti", 200, 3, "Stück", 100, 2, "röstis kartoffel"], ["Süßkartoffel", 90, 1.7, "Stück", 200, 1, "ofen"],
-  ["Spätzle", 165, 6.5, "Portion", 250, 1, "knöpfle"], ["Nudeln", 155, 5.5, "Portion", 250, 1, "pasta spaghetti penne fusilli"], ["Couscous", 140, 4.5, "Portion", 200, 1, "bulgur"],
+  ["Wedges", 165, 2.8, "Portion", 200, 1, "kartoffelecken country_potatoes"], ["Rösti", 200, 3, "Stück", 100, 2, "röstis kartoffel"], ["Süßkartoffel", 90, 1.7, "Stück", 200, 1, "ofen"],
+  ["Spätzle", 165, 6.5, "Portion", 250, 1, "knöpfle"], ["Nudeln", 155, 5.5, "Portion", 250, 1, "pasta spaghetti penne fusilli tagliatelle makkaroni bandnudeln rigatoni farfalle linguine eiernudeln"], ["Couscous", 140, 4.5, "Portion", 200, 1, "bulgur"],
   ["Quinoa", 120, 4.4, "Portion", 200, 1, ""], ["Linsen", 115, 9, "Portion", 200, 1, ""], ["Kichererbsen", 140, 8, "Portion", 150, 1, ""],
   ["Gulaschsuppe", 75, 6, "Teller", 350, 1, "suppe"], ["Leberknödelsuppe", 55, 4, "Teller", 350, 1, "suppe"], ["Kartoffelsuppe", 70, 2, "Teller", 350, 1, "suppe"],
   ["Erbseneintopf", 90, 6, "Teller", 400, 1, "erbsensuppe eintopf"], ["Pfannkuchensuppe", 45, 2.5, "Teller", 350, 1, "flädlesuppe frittatensuppe"], ["Forelle", 170, 21, "Stück", 200, 1, "fisch"],
   ["Kabeljau", 105, 22, "Portion", 150, 1, "fisch seelachs dorsch weißfisch fischfilet"], ["Backfisch", 220, 13, "Stück", 150, 1, "fisch"], ["Thunfisch", 115, 25, "Dose", 130, 1, "tunfisch"],
-  ["Räucherlachs", 180, 22, "Portion", 75, 1, "lachs"], ["Matjes", 240, 16, "Stück", 80, 1, "hering"], ["Salami", 380, 21, "Scheibe", 7, 4, "wurst aufschnitt"],
+  ["Räucherlachs", 180, 22, "Portion", 75, 1, "lachs"], ["Matjes", 240, 16, "Stück", 80, 1, "hering"], ["Salami", 380, 21, "Scheibe", 7, 4, "wurst aufschnitt putensalami"],
   ["Schinken", 125, 21, "Scheibe", 20, 2, "kochschinken wurst aufschnitt"], ["Putenaufschnitt", 105, 21, "Scheibe", 12, 3, "putenbrust hähnchenbrust wurst"], ["Leberwurst", 300, 14, "Portion", 30, 1, "streichwurst wurst"],
-  ["Butter", 740, 0.7, "Portion", 10, 1, "margarine"], ["Frischkäse", 230, 6, "Portion", 30, 1, "philadelphia"], ["Hüttenkäse", 100, 12, "Becher", 200, 1, "körniger frischkäse cottage"],
+  ["Butter", 740, 0.7, "Portion", 10, 1, "margarine"], ["Frischkäse", 230, 6, "Portion", 30, 1, "philadelphia"], ["Hüttenkäse", 100, 12, "Becher", 200, 1, "körniger_frischkäse cottage"],
   ["Naturjoghurt", 65, 4, "Becher", 200, 1, "joghurt jogurt"], ["Fruchtjoghurt", 95, 3.5, "Becher", 150, 1, "joghurt"], ["Quark", 70, 12, "Becher", 250, 1, "magerquark speisequark topfen"],
   ["Skyr", 63, 11, "Becher", 200, 1, ""], ["Parmesan", 400, 35, "EL", 8, 2, "käse reibekäse"], ["Feta", 265, 15, "Portion", 75, 1, "schafskäse hirtenkäse"],
   ["Marmelade", 250, 0.4, "EL", 20, 1, "konfitüre"], ["Honig", 320, 0.3, "EL", 20, 1, ""], ["Knäckebrot", 340, 10, "Scheibe", 12, 2, ""],
   ["Laugenstange", 300, 8.5, "Stück", 90, 1, "laugengebäck laugenbrötchen"], ["Bratensoße", 60, 1.5, "Portion", 80, 1, "soße sauce"], ["Rahmsoße", 150, 2, "Portion", 80, 1, "soße sauce sahnesoße"],
-  ["Sauce Hollandaise", 400, 2, "Portion", 50, 1, "soße"], ["Olivenöl", 885, 0, "EL", 10, 1, "öl rapsöl sonnenblumenöl"], ["Salatdressing", 250, 0.8, "EL", 15, 2, "dressing joghurtdressing"],
+  ["Sauce Hollandaise", 400, 2, "Portion", 50, 1, "soße"], ["Olivenöl", 885, 0, "EL", 10, 1, "olivenöl"], ["Salatdressing", 250, 0.8, "EL", 15, 2, "dressing joghurtdressing"],
   ["Senf", 90, 6, "EL", 15, 1, ""], ["Dampfnudel", 260, 7, "Stück", 180, 1, "germknödel vanillesoße"], ["Milchreis", 120, 3.5, "Portion", 300, 1, ""],
   ["Grießbrei", 110, 4, "Portion", 300, 1, ""], ["Pudding", 120, 3, "Becher", 150, 1, "vanillepudding schokopudding"], ["Lebkuchen", 390, 6, "Stück", 40, 1, "elisenlebkuchen"],
   ["Plätzchen", 470, 6, "Stück", 12, 4, "weihnachtsplätzchen vanillekipferl kekse"], ["Stollen", 390, 6, "Scheibe", 70, 1, "christstollen"], ["Mandarine", 50, 0.7, "Stück", 70, 2, "clementine"],
   ["Kiwi", 60, 1, "Stück", 75, 1, ""], ["Pfirsich", 41, 0.8, "Stück", 130, 1, "nektarine"], ["Pflaumen", 48, 0.6, "Stück", 35, 4, "zwetschgen"],
   ["Kirschen", 60, 0.9, "Handvoll", 80, 2, ""], ["Himbeeren", 45, 1.3, "Handvoll", 60, 2, ""], ["Datteln", 280, 2, "Stück", 8, 5, ""],
   ["Mandeln", 600, 24, "Handvoll", 30, 1, "nüsse"], ["Walnüsse", 690, 16, "Handvoll", 30, 1, "nüsse"], ["Cashews", 580, 18, "Handvoll", 30, 1, "cashewkerne nüsse"],
-  ["Studentenfutter", 480, 14, "Handvoll", 40, 1, "nüsse rosinen"], ["Salzstangen", 380, 10, "Handvoll", 30, 1, ""], ["Whey Pulver", 385, 76, "EL", 10, 3, "proteinpulver eiweißpulver"],
-  ["Wasser", 0, 0, "Glas", 250, 1, "mineralwasser sprudel"], ["Tee", 1, 0, "Tasse", 250, 1, "grüner tee schwarztee"], ["Espresso", 2, 0.1, "Tasse", 30, 1, ""],
-  ["Cola Zero", 0, 0, "Glas", 330, 1, "cola light"], ["Limonade", 40, 0, "Glas", 330, 1, "limo fanta sprite spezi"], ["Apfelschorle", 25, 0, "Glas", 300, 1, "schorle"],
+  ["Studentenfutter", 480, 14, "Handvoll", 40, 1, "nüsse rosinen trail_mix"], ["Salzstangen", 380, 10, "Handvoll", 30, 1, ""], ["Whey Pulver", 385, 76, "EL", 10, 3, "proteinpulver eiweißpulver"],
+  ["Wasser", 0, 0, "Glas", 250, 1, "mineralwasser sprudel"], ["Tee", 1, 0, "Tasse", 250, 1, "grüner_tee schwarztee"], ["Espresso", 2, 0.1, "Tasse", 30, 1, ""],
+  ["Cola Zero", 0, 0, "Glas", 330, 1, "cola_light"], ["Limonade", 40, 0, "Glas", 330, 1, "limo fanta sprite spezi almdudler orangina bionade mezzo_mix mirinda schweppes tonic"], ["Apfelschorle", 25, 0, "Glas", 300, 1, "schorle johannisbeerschorle saftschorle"],
   ["Eistee", 30, 0, "Glas", 330, 1, ""], ["Hafermilch", 46, 1, "Glas", 250, 1, ""], ["Buttermilch", 38, 3.4, "Glas", 250, 1, ""],
-  ["Sekt", 80, 0.1, "Glas", 100, 1, "prosecco champagner"], ["Schnaps", 230, 0, "Glas", 20, 1, "shot likör wodka"],
+  ["Sekt", 80, 0.1, "Glas", 100, 1, "prosecco champagner"], ["Schnaps", 230, 0, "Glas", 20, 1, "shot likör wodka whisky whiskey rum jägermeister ouzo tequila korn obstler vodka"],
   ["Rinderbraten", 185, 26, "Portion", 180, 1, "braten sauerbraten rind tafelspitz fleisch"], ["Schweinshaxe", 250, 25, "Stück", 350, 1, "haxe haxn eisbein stelze"], ["Cordon Bleu", 250, 18, "Stück", 220, 1, "schnitzel gefüllt"],
   ["Königsberger Klopse", 150, 10, "Portion", 300, 1, "klopse"], ["Bockwurst", 280, 12, "Stück", 110, 1, "knacker wurst"], ["Fleischsalat", 330, 6, "Portion", 60, 1, "mayonnaise"],
   ["Mettbrötchen", 260, 14, "Stück", 110, 1, "mett hackepeter"], ["Backcamembert", 300, 15, "Stück", 100, 1, "ofenkäse camembert"], ["Tomatensoße", 55, 1.5, "Portion", 150, 1, "pastasoße"],
   ["Bolognese", 115, 8, "Portion", 200, 1, "hackfleischsoße ragu"], ["Kräuterbaguette", 330, 8, "Stück", 60, 2, "knoblauchbrot kräuterbutterbaguette"], ["Glühwein", 85, 0, "Tasse", 200, 1, "punsch"],
+  /* ab 2.5.0: Zutaten und Kleinkram, nur für Suche und Text (Vektor null) */
+  ["Hackfleisch", 240, 19, "Portion", 150, 1, "hack schweinehack schweinehackfleisch gehacktes faschiertes gemischtes_hackfleisch"], ["Rinderhackfleisch", 210, 20, "Portion", 150, 1, "rinderhack rindhack tatar beefhack"], ["Putenhackfleisch", 140, 21, "Portion", 150, 1, "putenhack hähnchenhack geflügelhack geflügelhackfleisch hähnchenhackfleisch"],
+  ["Schweinefleisch", 190, 21, "Portion", 150, 1, "schweinegulasch schweineschulter schweinegeschnetzeltes schweinesteak nackensteak schwein"], ["Rindfleisch", 180, 22, "Portion", 150, 1, "rinderstreifen rinderfilet rindergulasch rindersteak"], ["Hähnchenschnitzel", 215, 19, "Stück", 150, 1, "hühnerschnitzel chickenschnitzel crispy_chicken"],
+  ["Leber", 140, 20, "Portion", 150, 1, "rinderleber kalbsleber"], ["Speckwürfel", 300, 16, "Portion", 30, 1, "schinkenwürfel speck"], ["Fleischwurst", 290, 12, "Portion", 100, 1, "lyoner gelbwurst mortadella"],
+  ["Rohschinken", 230, 27, "Scheibe", 12, 3, "parmaschinken serrano prosciutto lachsschinken bündnerfleisch"], ["Chorizo", 400, 22, "Scheibe", 8, 4, ""], ["Landjäger", 450, 24, "Stück", 50, 1, "pfefferbeißer kaminwurzen beef_jerky"],
+  ["Nürnberger Würstchen", 290, 14, "Stück", 25, 6, "rostbratwurst nürnberger"], ["Käsekrainer", 300, 14, "Stück", 130, 1, "krainer debreziner"], ["Muscheln", 85, 12, "Portion", 200, 1, "miesmuscheln meeresfrüchte"],
+  ["Sardinen", 200, 24, "Dose", 90, 1, "sardellen"], ["Zander", 95, 19, "Portion", 150, 1, "dorade barsch pangasius rotbarsch"], ["Tiefkühlgemüse", 45, 2.5, "Portion", 200, 1, "tk_gemüse tkgemüse mischgemüse pfannengemüse kaisergemüse wokgemüse buttergemüse gefrorenes gemüsemischung gemüsemix"],
+  ["Gemüse", 50, 2.3, "Portion", 200, 1, "gemüsebeilage"], ["Spinat", 25, 2.9, "Portion", 200, 1, "blattspinat babyspinat mangold"], ["Zwiebel", 40, 1.2, "Stück", 80, 1, "schalotte"],
+  ["Knoblauch", 140, 6, "Stück", 4, 1, "knoblauchzehe"], ["Lauch", 30, 2.1, "Stück", 150, 1, "porree frühlingszwiebel"], ["Sellerie", 18, 1, "Portion", 100, 1, "staudensellerie knollensellerie"],
+  ["Fenchel", 25, 1.4, "Portion", 200, 1, ""], ["Kürbis", 30, 1.1, "Portion", 200, 1, "hokkaido butternut"], ["Radieschen", 15, 1, "Stück", 10, 5, "rettich radi"],
+  ["Rucola", 25, 2.6, "Handvoll", 25, 1, ""], ["Pak Choi", 15, 1.5, "Portion", 200, 1, "chinakohl"], ["Zuckerschoten", 45, 3, "Portion", 100, 1, ""],
+  ["Sojasprossen", 30, 3, "Portion", 80, 1, "mungbohnensprossen sprossen"], ["Baked Beans", 85, 4.7, "Portion", 200, 1, "weiße_bohnen"], ["Rosmarinkartoffeln", 130, 2.5, "Portion", 250, 1, "backkartoffeln ofenkartoffeln kartoffelspalten"],
+  ["Kartoffelknödel", 110, 2, "Stück", 100, 2, "kartoffelklöße klöße"], ["Semmelknödel", 170, 6, "Stück", 90, 2, "serviettenknödel brezenknödel spinatknödel"], ["Schupfnudeln", 170, 4.5, "Portion", 250, 1, "fingernudeln"],
+  ["Reisnudeln", 110, 1.8, "Portion", 200, 1, ""], ["Vollkornnudeln", 140, 5.5, "Portion", 250, 1, "vollkornpasta vollkornspaghetti"], ["Vollkornreis", 115, 2.6, "Portion", 200, 1, "naturreis wildreis"],
+  ["Tortellini", 200, 8, "Portion", 250, 1, ""], ["Bulgur", 95, 3.5, "Portion", 200, 1, ""], ["Polenta", 75, 1.7, "Portion", 200, 1, ""],
+  ["Haferflocken", 370, 13.5, "Portion", 60, 1, "oats hafer"], ["Müsli", 370, 10, "Portion", 60, 1, "früchtemüsli schokomüsli"], ["Cornflakes", 370, 8, "Portion", 40, 1, "frosties"],
+  ["Granola", 450, 10, "Portion", 50, 1, "knuspermüsli crunchy"], ["Chiasamen", 440, 17, "EL", 10, 1, "chia"], ["Kerne", 570, 28, "EL", 10, 1, "pinienkerne sesam"],
+  ["Mehl", 345, 10, "EL", 10, 2, "speisestärke paniermehl semmelbrösel"], ["Zucker", 400, 0, "EL", 12, 1, ""], ["Eiweiß", 50, 11, "Stück", 33, 2, "eiklar"],
+  ["Eigelb", 320, 16, "Stück", 18, 1, ""], ["Sahne", 300, 2.3, "EL", 15, 2, "schlagsahne schlagrahm"], ["Kochsahne", 160, 3, "Portion", 50, 1, "cremefine kochcreme"],
+  ["Schmand", 240, 2.6, "EL", 20, 1, "creme_fraiche"], ["Sauerrahm", 115, 3, "EL", 20, 2, "saure_sahne"], ["Kokosmilch", 190, 1.8, "Portion", 100, 1, ""],
+  ["Griechischer Joghurt", 120, 6, "Portion", 200, 1, ""], ["Kefir", 60, 3.4, "Glas", 250, 1, "ayran lassi"], ["Fettarme Milch", 47, 3.4, "Glas", 250, 1, "magermilch"],
+  ["Sojamilch", 40, 3.3, "Glas", 250, 1, "sojadrink"], ["Mandelmilch", 20, 0.5, "Glas", 250, 1, "mandeldrink"], ["Proteinpudding", 75, 10, "Becher", 200, 1, "high_protein proteinjoghurt"],
+  ["Kräuterquark", 110, 8, "Portion", 100, 1, ""], ["Ricotta", 160, 9, "Portion", 50, 1, "mascarpone"], ["Halloumi", 320, 22, "Portion", 100, 1, "grillkäse"],
+  ["Camembert", 300, 20, "Portion", 30, 1, "brie weichkäse"], ["Streukäse", 330, 25, "Portion", 30, 1, "geriebener reibekäse gratinkäse pizzakäse käse"], ["Harzer Käse", 125, 29, "Portion", 100, 1, "handkäse harzer"],
+  ["Schmelzkäse", 270, 12, "Scheibe", 20, 1, "scheibletten toastkäse"], ["Weißbrot", 265, 8, "Scheibe", 35, 2, "ciabatta"], ["Mischbrot", 220, 7, "Scheibe", 45, 2, "graubrot bauernbrot schwarzbrot roggenbrot sauerteigbrot"],
+  ["Bananenbrot", 300, 5, "Scheibe", 70, 1, "banana_bread"], ["Vollkornbrötchen", 240, 9, "Stück", 70, 1, "körnersemmel körnerbrötchen vollkornsemmel"], ["Fladenbrot", 260, 8.5, "Portion", 100, 1, "naan pita pide"],
+  ["Tortilla-Wrap", 310, 8, "Stück", 60, 1, "tortilla wrap wrapfladen"], ["Burgerbrötchen", 280, 9, "Stück", 60, 1, "burgersemmel burger_bun buns"], ["Zwieback", 400, 11, "Scheibe", 10, 3, ""],
+  ["Reiswaffeln", 385, 8, "Stück", 8, 3, "maiswaffeln"], ["Milchbrötchen", 330, 8, "Stück", 40, 1, "rosinenbrötchen brioche hefezopf"], ["Zimtschnecke", 380, 6.5, "Stück", 100, 1, "franzbrötchen schnecke plunder nussschnecke"],
+  ["Butterbreze", 380, 8, "Stück", 110, 1, "butterbrezel butterbrezn"], ["Leberkässemmel", 290, 12, "Stück", 180, 1, "leberkäsesemmel leberkäsbrötchen"], ["Schnitzelsemmel", 270, 15, "Stück", 220, 1, "schnitzelbrötchen"],
+  ["Bratwurstsemmel", 290, 11, "Stück", 180, 1, "bratwurstbrötchen"], ["Fischbrötchen", 230, 10, "Stück", 180, 1, "fischsemmel lachsbrötchen matjesbrötchen"], ["Sojasoße", 60, 8, "EL", 15, 1, "teriyaki"],
+  ["Pesto", 450, 5, "EL", 20, 2, ""], ["BBQ-Soße", 170, 1, "EL", 20, 1, "barbecue sweet_chili"], ["Remoulade", 450, 1, "EL", 15, 1, "aioli burgersoße cocktailsoße"],
+  ["Tomatenmark", 90, 4.5, "EL", 15, 1, ""], ["Passierte Tomaten", 30, 1.4, "Portion", 200, 1, "dosentomaten gehackte_tomaten"], ["Kräuterbutter", 600, 1, "Portion", 15, 1, ""],
+  ["Kokosöl", 890, 0, "EL", 10, 1, "butterschmalz"], ["Guacamole", 160, 2, "Portion", 50, 1, ""], ["Brühe", 5, 0.3, "Tasse", 250, 1, "gemüsebrühe bouillon rinderbrühe hühnerbrühe"],
+  ["Pilzsoße", 90, 2, "Portion", 100, 1, "champignonsoße jägersoße pfeffersoße pilzrahmsoße"], ["Käsesoße", 180, 6, "Portion", 80, 1, "käsesahnesoße"], ["Currysoße", 110, 1.5, "Portion", 80, 1, ""],
+  ["Ahornsirup", 265, 0, "EL", 20, 1, "agavendicksaft sirup"], ["Zitrone", 35, 1, "Stück", 60, 1, "limette"], ["Grapefruit", 42, 0.7, "Stück", 250, 1, "pomelo"],
+  ["Honigmelone", 50, 0.9, "Portion", 200, 1, "galiamelone"], ["Granatapfel", 75, 1.5, "Portion", 100, 1, ""], ["Aprikosen", 45, 0.9, "Stück", 40, 3, "marillen"],
+  ["Rosinen", 300, 3, "Handvoll", 25, 1, ""], ["Trockenobst", 250, 2.5, "Handvoll", 30, 1, "trockenfrüchte cranberries"], ["Apfelmus", 60, 0.3, "Portion", 150, 1, "apfelmark kompott"],
+  ["Beeren gemischt", 45, 1, "Portion", 150, 1, "beerenmischung tiefkühlbeeren tk_beeren brombeeren johannisbeeren stachelbeeren"], ["Müsliriegel", 430, 7, "Riegel", 30, 1, "corny nussriegel"], ["Kinderriegel", 560, 8.5, "Riegel", 21, 1, "kinder_schokolade bueno duplo kitkat hanuta knoppers"],
+  ["Pralinen", 530, 6, "Stück", 12, 3, "raffaello rocher"], ["Nussecke", 480, 6, "Stück", 80, 1, ""], ["Milchschnitte", 420, 8, "Stück", 28, 1, "pingui"],
+  ["Bonbons", 390, 0, "Stück", 5, 3, "lutscher"], ["Marzipan", 480, 8, "Portion", 30, 1, ""], ["Cracker", 480, 10, "Portion", 30, 1, "tuc"],
+  ["Erdnussflips", 520, 11, "Handvoll", 25, 2, "flips"], ["Pistazien", 590, 20, "Handvoll", 30, 1, ""], ["Haselnüsse", 640, 15, "Handvoll", 30, 1, "macadamia paranüsse pekannüsse"],
+  ["Schwarzwälder Kirschtorte", 310, 4.5, "Stück", 130, 1, "bienenstich donauwelle"], ["Zwetschgendatschi", 210, 4, "Stück", 130, 1, "pflaumenkuchen zwetschgenkuchen kirschkuchen erdbeerkuchen obstkuchen"], ["Marmorkuchen", 390, 6, "Scheibe", 70, 1, "sandkuchen zitronenkuchen rührkuchen karottenkuchen nusskuchen"],
+  ["Rote Grütze", 95, 0.8, "Portion", 200, 1, ""], ["Panna Cotta", 270, 3, "Portion", 120, 1, ""], ["Eisbecher", 220, 3.5, "Portion", 200, 1, "spaghettieis bananensplit"],
+  ["Nudelsuppe", 50, 3, "Teller", 350, 1, ""], ["Hühnerfrikassee", 120, 10, "Portion", 350, 1, "frikassee"], ["Kartoffeleintopf", 80, 3.5, "Teller", 400, 1, "gemüseeintopf bohneneintopf"],
+  ["Paella", 150, 8, "Teller", 350, 1, ""], ["Moussaka", 150, 8, "Portion", 350, 1, ""], ["Gemüselasagne", 120, 5.5, "Portion", 350, 1, "spinatlasagne"],
+  ["Pizza Schinken", 235, 11, "Pizza", 380, 1, "prosciutto hawaii regina capricciosa"], ["Pizza Tonno", 235, 12, "Pizza", 400, 1, "thunfisch"], ["Pizza Funghi", 215, 9, "Pizza", 380, 1, "pilze vegetaria gemüse spinat"],
+  ["Pizza Vier Käse", 265, 12, "Pizza", 370, 1, "quattro formaggi"], ["Tiefkühlpizza", 240, 10, "Pizza", 350, 1, "tk_pizza fertigpizza"], ["Calzone", 240, 11, "Stück", 400, 1, ""],
+  ["Hähnchen süß-sauer", 160, 9, "Teller", 400, 1, "süßsauer"], ["Instantnudeln", 450, 9, "Portion", 65, 1, "yumyum indomie nudelsnack"], ["Chickenburger", 240, 13, "Stück", 200, 1, "mcchicken hähnchenburger"],
+  ["Big Mac", 235, 12, "Stück", 215, 1, "bigmac whopper"], ["Gemüsecurry", 95, 3, "Teller", 400, 1, "kichererbsencurry"], ["Ratatouille", 60, 1.5, "Portion", 300, 1, ""],
+  ["Schaschlik", 170, 15, "Stück", 150, 1, "fleischspieß souvlaki spieß hähnchenspieß"], ["Cevapcici", 260, 17, "Stück", 35, 6, ""], ["Köfte", 230, 16, "Stück", 40, 5, "adana"],
+  ["Gyros", 210, 22, "Portion", 200, 1, "gyrosfleisch dönerfleisch"], ["Tofu", 130, 14, "Portion", 150, 1, "räuchertofu tempeh seitan"], ["Veganes Hack", 160, 18, "Portion", 150, 1, "sojahack sojaschnetzel sojagranulat"],
+  ["Weight Gainer", 385, 25, "Portion", 100, 1, "massgainer gainer"], ["Apfelsaft", 46, 0.1, "Glas", 250, 1, "traubensaft multivitaminsaft multisaft"], ["Eiskaffee", 90, 2, "Glas", 300, 1, "frappuccino eisschokolade"],
+  ["Cocktail", 170, 0, "Glas", 250, 1, "mojito caipirinha longdrink rum_cola wodka_energy cuba_libre"], ["Gin Tonic", 75, 0, "Glas", 250, 1, "gin"], ["Radler", 42, 0.3, "Glas", 500, 1, ""],
+  ["Alkoholfreies Bier", 25, 0.4, "Glas", 500, 1, ""], ["Weinschorle", 40, 0, "Glas", 400, 1, ""], ["Proteindrink", 60, 10, "Glas", 330, 1, ""],
+  ["Energydrink Zero", 3, 0, "Glas", 250, 1, ""], ["Isodrink", 25, 0, "Glas", 500, 1, "powerade gatorade isotonisch"], ["Butterbrot", 290, 7, "Scheibe", 55, 2, "butterstulle"],
+  ["Zwiebelkuchen", 220, 6, "Stück", 150, 1, ""], ["Mousse au Chocolat", 300, 5, "Portion", 100, 1, "mousse"], ["Feigen", 75, 1.2, "Stück", 50, 2, ""],
+  ["Makrele", 260, 20, "Portion", 100, 1, ""], ["Mett", 290, 17, "Portion", 80, 1, "hackepeter"], ["Wild", 130, 23, "Portion", 150, 1, "reh hirsch wildschwein rehrücken wildbret"],
+  ["Lammfleisch", 220, 20, "Portion", 150, 1, "lammkeule lammrücken lammfilet"], ["Blutwurst", 330, 12, "Portion", 80, 1, "blunzen"], ["Teewurst", 380, 13, "Portion", 30, 1, "mettwurst"],
+  ["Scholle", 95, 18, "Portion", 150, 1, "seezunge flunder heilbutt"], ["Hirse", 115, 3.5, "Portion", 200, 1, "buchweizen"], ["Glasnudeln", 95, 0.2, "Portion", 200, 1, ""],
+  ["Leinsamen", 490, 22, "EL", 10, 1, ""], ["Kürbiskerne", 570, 30, "EL", 10, 1, ""], ["Sonnenblumenkerne", 590, 21, "EL", 10, 1, ""],
+  ["Margarine", 720, 0.2, "Portion", 10, 1, ""], ["Öl", 885, 0, "EL", 10, 1, "rapsöl sonnenblumenöl leinöl sesamöl walnussöl pflanzenöl kürbiskernöl"], ["Kabanossi", 350, 18, "Stück", 60, 1, "cabanossi"],
+  ["Essiggurken", 20, 0.8, "Stück", 30, 3, "gewürzgurken cornichons saure_gurken"], ["Zwiebelringe", 290, 4, "Stück", 15, 8, "onion_rings"], ["Mozzarella-Sticks", 300, 13, "Stück", 20, 5, "mozzarellasticks"],
+  ["Wassereis", 80, 0, "Stück", 70, 1, "sorbet"], ["Frozen Yogurt", 110, 3.5, "Becher", 150, 1, "froyo"], ["Topfenstrudel", 220, 7, "Stück", 150, 1, "quarkstrudel"],
+  ["Windbeutel", 320, 5, "Stück", 60, 1, "eclair profiteroles"], ["Macarons", 430, 8, "Stück", 15, 3, ""], ["Spekulatius", 480, 6, "Stück", 10, 4, ""],
+  ["Dominosteine", 400, 5, "Stück", 12, 4, ""], ["Scheiterhaufen", 180, 6, "Portion", 250, 1, "ofenschlupfer brotauflauf"], ["Litschi", 65, 0.9, "Stück", 15, 6, ""],
+  ["Maracuja", 65, 2, "Stück", 40, 2, "passionsfrucht"], ["Physalis", 55, 2, "Stück", 5, 8, ""], ["Rhabarber", 20, 0.9, "Portion", 150, 1, ""],
+  ["Papaya", 40, 0.5, "Portion", 200, 1, "sternfrucht drachenfrucht"], ["Artischocken", 50, 3, "Portion", 120, 1, ""], ["Okra", 35, 2, "Portion", 150, 1, ""],
+  ["Schwarzwurzeln", 60, 2, "Portion", 200, 1, "topinambur pastinaken steckrüben"], ["Peperoni", 30, 1.3, "Stück", 20, 2, "jalapenos chilischote"], ["Ingwer", 80, 1.8, "Stück", 10, 1, ""],
+  ["Bruschetta", 210, 6, "Stück", 50, 3, ""], ["Bifteki", 240, 17, "Stück", 120, 1, ""], ["Presssack", 250, 14, "Scheibe", 30, 2, "pressack sülze"],
+  ["Reisfleisch", 140, 8, "Teller", 400, 1, "djuvec"], ["Krautfleckerl", 150, 5, "Teller", 350, 1, ""], ["Käseknödel", 230, 9, "Stück", 90, 2, "kaspressknödel"],
+  ["Zwetschgenknödel", 190, 4, "Stück", 90, 3, "marillenknödel topfenknödel"], ["Gemüseauflauf", 110, 6, "Portion", 350, 1, "blumenkohlauflauf brokkoliauflauf zucchiniauflauf"], ["Loaded Fries", 260, 8, "Portion", 350, 1, "cheese_fries käsepommes"],
+  ["Tortilla Chips", 490, 7, "Handvoll", 30, 1, "tortillachips doritos"], ["Doppelkekse", 490, 5, "Stück", 22, 2, "oreo prinzenrolle"], ["Schokolinsen", 490, 6, "Handvoll", 30, 1, "smarties"],
+  ["Club Mate", 20, 0, "Glas", 500, 1, "mate"], ["Baileys", 330, 3, "Glas", 40, 1, "eierlikör"], ["Tomatensaft", 18, 0.8, "Glas", 250, 1, "gemüsesaft"],
+  ["Ingwer-Shot", 50, 0, "Glas", 60, 1, "ingwershot"], ["Schokomilch", 75, 3.4, "Glas", 330, 1, "müllermilch bananenmilch erdbeermilch"], ["Chai Latte", 80, 2.5, "Glas", 300, 1, "chai"],
+  ["Frische Kräuter", 35, 3, "Handvoll", 5, 1, "basilikum petersilie schnittlauch koriander"], ["Vanillesoße", 100, 3, "Portion", 100, 1, ""], ["Reispapier", 330, 1, "Stück", 10, 3, ""],
+  ["Reissalat", 150, 4, "Schale", 200, 1, "couscoussalat bulgursalat linsensalat quinoasalat tabouleh"],
 ].map(([name, kcal, p, einheit, g, n, such]) => ({ name, kcal, p, einheit, g, n, such }));
 /* Gleiches Essen, verschiedene Namen: Der Scanner wählt aus einer Gruppe nur eines vor */
 const ESSEN_GRUPPEN = [
@@ -2762,7 +2839,11 @@ const ESSEN_GRUPPEN = [
   ['Pommes', 'Süßkartoffel-Pommes', 'Wedges', 'Kroketten'], ['Steak', 'Kotelett', 'Schweinefilet', 'Schweinebraten', 'Lammkoteletts', 'Kassler', 'Schweinebauch', 'Spareribs', 'Rinderbraten', 'Schweinshaxe'], ['Lachsfilet', 'Forelle', 'Kabeljau', 'Räucherlachs'], ['Kartoffelpuffer', 'Rösti'], ['Lasagne', 'Nudelauflauf', 'Kartoffelauflauf', 'Kartoffelgratin'], ['Gebratener Kohl', 'Sauerkraut', 'Krautsalat', 'Rahmwirsing'], ['Naturjoghurt', 'Milch'], ['Belegtes Brot mit Käse', 'Belegtes Brot mit Wurst', 'Belegtes Brötchen', 'Sandwich', 'Avocadobrot', 'Vollkornbrot', 'Toastbrot'], ['Frikadelle', 'Köttbullar', 'Falafel', 'Königsberger Klopse'],
 ];
 /* Kurze Wörter und was damit gemeint ist (Wortstämme wie in stamm()) */
-const ESSEN_KURZ_ROH = { kartoffeln: 'Salzkartoffeln', kartoffel: 'Salzkartoffeln', ei: 'Gekochtes Ei', eier: 'Gekochtes Ei', brot: 'Vollkornbrot', toast: 'Toastbrot', semmel: 'Brötchen', salat: 'Gemischter Salat', beilagensalat: 'Gemischter Salat', nudeln: 'Nudeln', pasta: 'Nudeln', spaghetti: 'Nudeln', kohl: 'Gebratener Kohl', kraut: 'Sauerkraut', kaffee: 'Kaffee schwarz', 'kaffee milch': 'Cappuccino', 'haferflocken milch': 'Haferbrei', 'spaghetti tomatensoße': 'Nudeln mit Tomatensoße', 'pasta tomatensoße': 'Nudeln mit Tomatensoße', 'nudeln bolognese': 'Spaghetti Bolognese', 'pasta bolognese': 'Spaghetti Bolognese', 'spaghetti pesto': 'Nudeln mit Pesto', 'pasta pesto': 'Nudeln mit Pesto', 'nudeln soße': 'Nudeln mit Tomatensoße', 'nudeln hackfleischsoße': 'Spaghetti Bolognese', milchkaffee: 'Latte Macchiato', hähnchen: 'Hähnchenbrust', huhn: 'Hähnchenbrust', chicken: 'Hähnchenbrust', pute: 'Putenschnitzel', lachs: 'Lachsfilet', fisch: 'Kabeljau', fleisch: 'Steak', wurst: 'Bratwurst', käse: 'Käse', joghurt: 'Naturjoghurt', suppe: 'Gemüsesuppe', sushi: 'Sushi gemischt', pizza: 'Pizza Margherita', kuchen: 'Käsekuchen', burger: 'Burger', cheeseburger: 'Burger', döner: 'Döner', müsli: 'Müsli mit Milch', haferflocken: 'Haferbrei', porridge: 'Haferbrei', eis: 'Eis Kugel', knödel: 'Knödel', soße: 'Bratensoße', öl: 'Olivenöl', nüsse: 'Nüsse gemischt', kekse: 'Butterkekse', gemüse: 'Ofengemüse', obst: 'Obstsalat', beeren: 'Himbeeren', tomaten: 'Tomaten', spinat: 'Rahmspinat', bohnen: 'Grüne Bohnen', pilze: 'Pilze gebraten', champignons: 'Pilze gebraten', zucchini: 'Zucchini gebraten', braten: 'Schweinebraten', schnitzel: 'Schnitzel', fondue: 'Käsefondue', auflauf: 'Nudelauflauf', shake: 'Protein-Shake', proteinshake: 'Protein-Shake', eiweißshake: 'Protein-Shake', möhren: 'Karotten', spezi: 'Limonade', weizen: 'Bier', weißbier: 'Bier', halbe: 'Bier', fleischpflanzerl: 'Frikadelle', bulette: 'Frikadelle', eintopf: 'Linseneintopf', hack: 'Hackfleischpfanne', spiegelei: 'Spiegeleier', berliner: 'Krapfen', faschingskrapfen: 'Krapfen', tomatensoße: 'Tomatensoße', bolognese: 'Bolognese' };
+const ESSEN_KURZ_ROH = { kartoffeln: 'Salzkartoffeln', kartoffel: 'Salzkartoffeln', ei: 'Gekochtes Ei', eier: 'Gekochtes Ei', brot: 'Vollkornbrot', toast: 'Toastbrot', semmel: 'Brötchen', salat: 'Gemischter Salat', beilagensalat: 'Gemischter Salat', nudeln: 'Nudeln', pasta: 'Nudeln', spaghetti: 'Nudeln', kohl: 'Gebratener Kohl', kraut: 'Sauerkraut', kaffee: 'Kaffee schwarz', 'kaffee milch': 'Cappuccino', 'spaghetti tomatensoße': 'Nudeln mit Tomatensoße', 'pasta tomatensoße': 'Nudeln mit Tomatensoße', 'nudeln bolognese': 'Spaghetti Bolognese', 'pasta bolognese': 'Spaghetti Bolognese', 'spaghetti pesto': 'Nudeln mit Pesto', 'pasta pesto': 'Nudeln mit Pesto', 'nudeln soße': 'Nudeln mit Tomatensoße', 'nudeln hackfleischsoße': 'Spaghetti Bolognese', milchkaffee: 'Latte Macchiato', hähnchen: 'Hähnchenbrust', huhn: 'Hähnchenbrust', chicken: 'Hähnchenbrust', pute: 'Putenschnitzel', lachs: 'Lachsfilet', fisch: 'Kabeljau', fleisch: 'Steak', wurst: 'Bratwurst', käse: 'Käse', joghurt: 'Naturjoghurt', suppe: 'Gemüsesuppe', sushi: 'Sushi gemischt', pizza: 'Pizza Margherita', kuchen: 'Käsekuchen', burger: 'Burger', cheeseburger: 'Burger', döner: 'Döner', porridge: 'Haferbrei', eis: 'Eis Kugel', knödel: 'Knödel', soße: 'Bratensoße', öl: 'Öl', nüsse: 'Nüsse gemischt', kekse: 'Butterkekse', obst: 'Obstsalat', beeren: 'Beeren gemischt', tomaten: 'Tomaten', bohnen: 'Grüne Bohnen', pilze: 'Pilze gebraten', champignons: 'Pilze gebraten', zucchini: 'Zucchini gebraten', braten: 'Schweinebraten', schnitzel: 'Schnitzel', fondue: 'Käsefondue', auflauf: 'Nudelauflauf', shake: 'Protein-Shake', proteinshake: 'Protein-Shake', eiweißshake: 'Protein-Shake', möhren: 'Karotten', spezi: 'Limonade', fleischpflanzerl: 'Frikadelle', bulette: 'Frikadelle', eintopf: 'Linseneintopf', spiegelei: 'Spiegeleier', berliner: 'Krapfen', faschingskrapfen: 'Krapfen', tomatensoße: 'Tomatensoße', bolognese: 'Bolognese', wrap: 'Wrap mit Hähnchen', hack: 'Hackfleisch', hokkaido: 'Kürbis', sesam: 'Kerne', dill: 'Frische Kräuter', kräuter: 'Frische Kräuter', hackepeter: 'Mett', oats: 'Haferflocken', bacon: 'Speck gebraten', speck: 'Speck gebraten', sahnesoße: 'Rahmsoße', limo: 'Limonade', energy: 'Energydrink', 'chili sin carne': 'Chili con Carne', lamm: 'Lammfleisch', rind: 'Rindfleisch', rinder: 'Rindfleisch', kalb: 'Rindfleisch', schwein: 'Schweinefleisch', hühner: 'Hähnchenbrust', schorle: 'Apfelschorle', schnaps: 'Schnaps', keks: 'Butterkekse', nuggets: 'Chicken Nuggets', gulasch: 'Gulasch', filet: 'Schweinefilet', torte: 'Sahnetorte', saft: 'Orangensaft', riegel: 'Müsliriegel', brötchen: 'Brötchen', bällchen: 'Frikadelle', pfanne: 'Gemüsepfanne', stampf: 'Kartoffelpüree', püree: 'Kartoffelpüree', brei: 'Haferbrei', sirup: 'Ahornsirup', aufstrich: 'Frischkäse', dressing: 'Salatdressing', dip: 'Tzatziki', spieß: 'Schaschlik', aufschnitt: 'Schinken', bowl: 'Buddha Bowl', eiweißpulver: 'Whey Pulver' };
+/* Trocken gewogen: [kcal, Eiweiß] je 100 g */
+const ESS_TROCKEN = { Reis: [350, 7.5], Vollkornreis: [350, 7.5], Nudeln: [355, 12.5], Vollkornnudeln: [345, 14], Reisnudeln: [355, 6.5], Glasnudeln: [345, 0.3], Spätzle: [360, 13], Couscous: [355, 12.5], Bulgur: [345, 12], Quinoa: [365, 14], Hirse: [360, 11], Linsen: [330, 24], Kichererbsen: [350, 20], Polenta: [350, 8.5] };
+/* Übliche Packung in Gramm */
+const ESSEN_PACK = { Chips: 175, 'Tortilla Chips': 200, Erdnussflips: 200, Popcorn: 100, Salzstangen: 250, Cracker: 100, Schokolade: 100, Gummibärchen: 200, Butterkekse: 200, Doppelkekse: 180, Gnocchi: 500, Schupfnudeln: 500, Tortellini: 250, Maultaschen: 300, Spätzle: 500, Nudeln: 500, 'Nüsse gemischt': 200, Erdnüsse: 200, Cashews: 150, Mandeln: 200, Studentenfutter: 200, Quark: 250, Hackfleisch: 500, Hähnchenbrust: 400, Räucherlachs: 100, Tiefkühlgemüse: 750, Mozzarella: 125, Feta: 200, Frischkäse: 200, Tofu: 200, Instantnudeln: 65, Reis: 250 };
 /* Gramm je einzelnes Stück bei Sachen, die sonst als Portion zählen */
 const ESSEN_STK = { Salzkartoffeln: 80, Bratkartoffeln: 80, Garnelen: 12, Erdbeeren: 12, Weintrauben: 5, Blaubeeren: 1.5, Kirschen: 8, Himbeeren: 4, Mandeln: 1.2, Walnüsse: 5, Cashews: 1.5, Rosenkohl: 15, Spargel: 60, 'Pilze gebraten': 18, Wedges: 25, Lammkoteletts: 60, Schweinefilet: 60, Schweinebraten: 90, Kassler: 80, Spareribs: 60, Feta: 150, 'Grüne Bohnen': 6, Pommes: 5, Currywurst: 220, Räucherlachs: 25, Schokolade: 20, 'Bubble Tea': 450, Kohlrabi: 200, 'Rote Bete': 100, 'Zucchini gebraten': 200, Blumenkohl: 500, Brokkoli: 350 };
 </script>
@@ -4505,7 +4586,7 @@ function pruefungenGesamt(z, essen, training) {
 const klar = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, ' ').trim();
 function essenWert(x, n) { const f = (n == null ? x.n : n) * x.g / 100; return { kcal: Math.round(x.kcal * f), protein: Math.round(x.p * f) }; }
 const mengeZahl = n => String(Math.round(n * 100) / 100).replace('.', ',');
-function essenMenge(x) { const n = mengeZahl(x.n), mehr = { Scheibe: 'Scheiben', Schale: 'Schalen', Portion: 'Portionen', Schüssel: 'Schüsseln', Glas: 'Gläser', Tasse: 'Tassen', Dose: 'Dosen', Pizza: 'Pizzen', Kugel: 'Kugeln' }; return x.einheit === '100 g' ? `${mengeZahl(x.n * 100)} g` : `${n} ${x.n > 1 ? mehr[x.einheit] || x.einheit : x.einheit}`; }
+function essenMenge(x) { const n = mengeZahl(x.n), mehr = { Scheibe: 'Scheiben', Schale: 'Schalen', Portion: 'Portionen', Schüssel: 'Schüsseln', Glas: 'Gläser', Tasse: 'Tassen', Dose: 'Dosen', Pizza: 'Pizzen', Kugel: 'Kugeln', Ei: 'Eier' }; return x.einheit === '100 g' ? `${mengeZahl(x.n * 100)} g${ESS_TROCKEN[x.name] ? x.roh ? ' roh' : ' gekocht' : ''}` : `${n} ${x.n > 1 ? mehr[x.einheit] || x.einheit : x.einheit}`; }
 function eigenesEssen({ name, kcal, p, je, g }) { return je === '100' ? { name, kcal, p, einheit: '100 g', g: 100, n: Math.round((g || 100)) / 100, eigen: true } : { name, kcal, p, einheit: 'Portion', g: 100, n: 1, eigen: true }; }
 function rezeptAlsEssen(r) { return { name: r.name, kcal: Math.round(r.kcal), p: Math.round(r.protein), einheit: 'Portion', g: 100, n: 1, rezept: true }; }
 function essenListe(z) { return z.leben.essen.eigene.concat(ESSEN_DB, REZEPTE.map(rezeptAlsEssen)); }
@@ -4518,33 +4599,43 @@ function essenSuche(z, text, max) {
 const stamm = w => { w = w.replace(/sauce$/, 'sosse'); while (w.length > 3) { const k = w.replace(/(en|er|es|em|n|e|s)$/, ''); if (k === w || k.length < 3) break; w = k; } return w; };
 const ESS_ZAHL = { n: 1, ne: 1, nen: 1, ein: 1, eine: 1, einen: 1, einem: 1, einer: 1, eins: 1, zwei: 2, drei: 3, vier: 4, funf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, zwolf: 12, halb: .5, halbe: .5, halber: .5, halbes: .5, halben: .5, viertel: .25, dreiviertel: .75, eineinhalb: 1.5, anderthalb: 1.5, zweieinhalb: 2.5, paar: 3, doppelte: 2, doppelter: 2, doppeltes: 2 };
 /* Zahl = Gramm je Einheit, 'portion' = so viel wie üblich, 'stk' = einzelne Stücke */
-const ESS_MASS = { g: 1, gr: 1, gramm: 1, kg: 1000, ml: 1, cl: 10, l: 1000, liter: 1000, stuck: 'stk', stucke: 'stk', stucken: 'stk', stk: 'stk', teller: 'portion', tellern: 'portion', portion: 'portion', portionen: 'portion', schale: 'portion', schalen: 'portion', schussel: 'portion', schusseln: 'portion', scheibe: 25, scheiben: 25, glas: 250, glaser: 250, tasse: 200, tassen: 200, becher: 200, dose: 330, dosen: 330, flasche: 500, flaschen: 500, handvoll: 40, el: 12, essloffel: 12, tl: 5, teeloffel: 5, kugel: 60, kugeln: 60, riegel: 40 };
+const ESS_MASS = { g: 1, gr: 1, gramm: 1, kg: 1000, ml: 1, cl: 10, l: 1000, liter: 1000, stuck: 'stk', stucke: 'stk', stucken: 'stk', stk: 'stk', teller: 'portion', tellern: 'portion', portion: 'portion', portionen: 'portion', schale: 'portion', schalen: 'portion', schussel: 'portion', schusseln: 'portion', scheibe: 25, scheiben: 25, glas: 250, glaser: 250, tasse: 200, tassen: 200, becher: 200, dose: 330, dosen: 330, flasche: 500, flaschen: 500, handvoll: 40, packung: 'packung', packungen: 'packung', packerl: 'packung', tute: 'packung', tuten: 'packung', beutel: 'packung', schachtel: 'packung', tafel: 'packung', tafeln: 'packung', mass: 1000, seidel: 500, el: 12, essloffel: 12, tl: 5, teeloffel: 5, kugel: 60, kugeln: 60, riegel: 40 };
 const ESS_GROESSE = { klein: .75, winzig: .5, mini: .5, mittelgross: 1, gross: 1.35, riesig: 1.6 }, ESS_ETWAS = { viel: 1.5, viele: 1.5, wenig: .5, etwas: .5, bisschen: .5, bissl: .5 };
-const ESS_FUELL = new Set('heute heut gestern wars war waren gabs gab es ich hab habe hatte gegessen getrunken noch dann und mit dazu so ca circa ungefahr etwa rund der die das den dem des von vom zum zur im in am auf fruhstuck mittag mittags mittagessen abend abends abendessen morgens als beilage auch mal nur drauf dabei danach lecker leckere leckeren frisch frische frischer frisches frischen selbstgemacht selbstgemachte selbstgemachter selbstgemachtes selbstgemachten hausgemacht hausgemachte alles allem scharf salz pfeffer gewurze essig'.split(' '));
-const ESS_ART = new Set(['gebraten', 'gekocht', 'gegrillt', 'gedunstet', 'gedampft', 'gebacken', 'angebraten', 'geschmort', 'uberbacken', 'paniert', 'frittiert', 'roh', 'warm', 'kalt', 'heiss'].map(stamm));
+const ESS_FUELL = new Set('heute heut gestern wars war waren gabs gab es ich hab habe hatte gegessen getrunken noch dann und mit dazu so ca circa ungefahr etwa rund der die das den dem des von vom zum zur im in am auf fruhstuck mittag mittags mittagessen abend abends abendessen morgens als beilage teller auch mal nur drauf dabei danach lecker leckere leckeren frisch frische frischer frisches frischen selbstgemacht selbstgemachte selbstgemachter selbstgemachtes selbstgemachten hausgemacht hausgemachte alles allem scharf salz pfeffer gewurze essig'.split(' '));
+const ESS_ART = new Set(['gebraten', 'gekocht', 'gegrillt', 'gedunstet', 'gedampft', 'gebacken', 'angebraten', 'geschmort', 'uberbacken', 'paniert', 'frittiert', 'warm', 'kalt', 'heiss', 'vegan', 'vegetarisch', 'veggie', 'gesalzen', 'natur', 'gefroren'].map(stamm));
 const ESS_WORTE = new Map(), ESSEN_KURZ = {}; for (const k in ESSEN_KURZ_ROH) ESSEN_KURZ[klar(k).split(' ').map(stamm).join(' ')] = ESSEN_KURZ_ROH[k];
-function essWorte(x) { let w = ESS_WORTE.get(x.name + '|' + (x.such || '')); if (!w) { const l = s => klar(s).split(' ').filter(t => t && !ESS_FUELL.has(t)).map(stamm); w = { n: l(x.name), s: l(x.such) }; ESS_WORTE.set(x.name + '|' + (x.such || ''), w); } return w; }
+function essWorte(x) { let w = ESS_WORTE.get(x.name + '|' + (x.such || '')); if (!w) { const l = s => klar(s).split(' ').filter(t => t && !ESS_FUELL.has(t)).map(stamm); w = { n: l(x.name), s: l(String(x.such || '').split(' ').filter(q => !q.includes('_')).join(' ')), f: String(x.such || '').split(' ').filter(q => q.includes('_')).map(l) }; ESS_WORTE.set(x.name + '|' + (x.such || ''), w); } return w; }
 function tippfehler(a, b) { // höchstens ein Tippfehler, bei langen Wörtern zwei
-  const m = Math.min(a.length, b.length), max = m >= 9 ? 2 : m >= 5 ? 1 : 0; if (!max || Math.abs(a.length - b.length) > max) return false; let v = Array.from({ length: b.length + 1 }, (_, i) => i), vv = null;
+  const m = Math.min(a.length, b.length), max = m >= 11 && a.slice(-3) === b.slice(-3) ? 2 : m >= 6 ? 1 : 0; if (!max || a[0] !== b[0] || Math.abs(a.length - b.length) > max) return false; let v = Array.from({ length: b.length + 1 }, (_, i) => i), vv = null;
   for (let i = 1; i <= a.length; i++) { const z = [i]; for (let j = 1; j <= b.length; j++) { z[j] = Math.min(v[j] + 1, z[j - 1] + 1, v[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (vv && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) z[j] = Math.min(z[j], vv[j - 2] + 1); } vv = v; v = z; } return v[b.length] <= max;
 }
-const wortNah = (t, n) => t === n ? 1 : tippfehler(t, n) ? .85 : t.length > 3 && n.length > 3 ? (n.endsWith(t) ? .6 : n.startsWith(t) ? .5 : t.endsWith(n) ? .5 : 0) : t.length === 3 && n.length > 4 && n.startsWith(t) ? .45 : 0;
+const wortNah = (t, n) => t === n ? 1 : tippfehler(t, n) ? .75 : t.length > 3 && n.length > 3 ? (n.endsWith(t) ? .6 : n.startsWith(t) ? .5 : n.length > 4 && t.endsWith(n) ? .5 + n.length * .002 : 0) : t.length === 3 && n.length > 4 && n.startsWith(t) ? .45 : 0;
 /* Passende Lebensmittel zu Wortstämmen, bestes zuerst: [{ x, p Punkte, min schwächstes Wort, rest unbenutzte Namensteile }] */
 function essTreffer(z, worte) {
   const pflicht = worte.filter(t => !ESS_ART.has(t)), T = pflicht.length ? pflicht : worte, art = pflicht.length ? worte.filter(t => ESS_ART.has(t)) : [], l = []; let kurz = ESSEN_KURZ[T.join(' ')], genau = false;
   for (const x of essenListe(z)) {
     const w = essWorte(x), genutzt = new Set(); let summe = 0, min = 9, syn = false;
-    for (const t of T) { let b = 0, wo = -1; w.n.forEach((n, i) => { const v = wortNah(t, n); if (v > b) { b = v; wo = i; } }); for (const s of w.s) { const v = wortNah(t, s) * .8; if (v > b) { b = v; wo = -1; } } if (b === 1 || b === .8) genau = true; if (wo >= 0) genutzt.add(wo); else if (b >= .6) syn = true; summe += b; min = Math.min(min, b); }
+    for (const t of T) { let b = 0, wo = -1; w.n.forEach((n, i) => { const v = wortNah(t, n); if (v > b) { b = v; wo = i; } }); if (b < .95 && w.f.some(q => q.includes(t) && q.every(r => T.includes(r)))) { b = .95; wo = -1; } for (const s of w.s) { const v = wortNah(t, s) * .8; if (v > b) { b = v; wo = -1; } } if (b === 1 || b === .8) genau = true; if (wo >= 0) genutzt.add(wo); else if (b >= .6) syn = true; summe += b; min = Math.min(min, b); }
     if (!summe && x.name !== kurz) continue; const plus = art.filter(a => { const i = w.n.indexOf(a); if (i >= 0) genutzt.add(i); return i >= 0 || w.s.includes(a); }).length, rest = syn ? 0 : w.n.length - genutzt.size;
-    l.push({ x, min, rest, p: summe / T.length + plus * .15 - .15 * rest / w.n.length + (x.eigen ? .15 : x.rezept ? -.2 : 0) });
+    l.push({ x, min, rest, p: summe / T.length + plus * .15 - .15 * rest / w.n.length + (x.eigen ? .15 : x.rezept ? (genutzt.size * 2 < w.n.length ? -.5 : -.2) : 0) });
   }
   if (!kurz && !genau && T.length === 1) kurz = ESSEN_KURZ[Object.keys(ESSEN_KURZ).find(k => tippfehler(T[0], k))]; const q = kurz && l.find(e => e.x.name === kurz); if (q) { q.min = 1; q.rest = 0; q.p = Math.max(1.2, q.p + .6); }
   return l.sort((a, b) => b.p - a.p);
+}
+/* Unbekannte Zusammensetzungen grob einordnen: „Bergkäse“ zählt wie Käse, „Kartoffelstampf“ wie Kartoffelpüree. Hinten steht im Deutschen das Wichtige. */
+const ESS_BELAG = new Set(['Honig', 'Marmelade', 'Nutella', 'Butter', 'Leberwurst', 'Teewurst', 'Frischkäse', 'Erdnussbutter', 'Mett', 'Kräuterquark', 'Hummus', 'Avocado', 'Räucherlachs', 'Quark', 'Rohschinken', 'Salami', 'Schinken', 'Käse', 'Camembert']);
+let ESS_GROB = null;
+function essGrob(z, wort) {
+  if (!ESS_GROB) { ESS_GROB = new Map(); for (const x of ESSEN_DB) if (!/[\s-]/.test(x.name)) ESS_GROB.set(klar(x.name), x.name); for (const k in ESSEN_KURZ_ROH) if (!k.includes(' ')) ESS_GROB.set(klar(k), ESSEN_KURZ_ROH[k]); ESS_GROB = [...ESS_GROB].filter(e => e[0].length > 2).sort((a, b) => b[0].length - a[0].length); }
+  const w = klar(wort), formen = [w, w.replace(/n$/, ''), w.replace(/en$/, ''), w.replace(/s$/, ''), w + 'n']; if (w.length < 5) return null;
+  const h = ESS_GROB.find(([k]) => w.length > k.length + 1 && formen.some(q => q.endsWith(k))) || ESS_GROB.find(([k]) => (k.length > 4 || /^(pute|rind|kalb|lamm|huhn)$/.test(k)) && w.startsWith(k)); return h ? ESSEN_DB.find(x => x.name === h[1]) : null;
 }
 /* Menge auf ein Lebensmittel anwenden. mass aus ESS_MASS, zahl null = übliche Menge */
 function essMenge(x, m) {
   const y = { ...x }, f = m.groesse, allg = ['Portion', 'Teller', 'Schale', 'Schüssel'], eh = klar(x.einheit), r = n => Math.round(n * 100) / 100;
   if (m.mass === 'stk' && x.einheit === 'Pizza') { const s = ESSEN_DB.find(e => e.name === 'Pizzastück'); return { ...s, n: m.zahl || 1, g: Math.round(s.g * f) }; }
+  if (m.roh && ESS_TROCKEN[x.name]) { [y.kcal, y.p] = ESS_TROCKEN[x.name]; y.roh = true; if (m.zahl == null || typeof m.mass !== 'number') { y.einheit = '100 g'; y.g = 100; y.n = .8; return y; } }
+  if (m.mass === 'packung') { const g = ESSEN_PACK[x.name] || x.g * x.n; return { ...y, einheit: '100 g', g: 100, n: r((m.zahl == null ? 1 : m.zahl) * g / 100) }; }
   if (m.zahl == null && !m.mass) { y.g = Math.round(x.g * f * 100) / 100; if (m.etwas !== 1) y.n = r(x.n * m.etwas); return y; }
   const n = m.zahl == null ? 1 : m.zahl; if (m.mass && m.mass !== 'stk' && stamm(klar(m.wort)) === stamm(eh)) { y.n = n; y.g = Math.round(x.g * f); return y; }
   if (typeof m.mass === 'number') { const g = n * m.mass * (['g', 'gr', 'gramm', 'kg', 'ml', 'cl', 'l', 'liter'].includes(m.wort) ? 1 : f); return { ...y, einheit: '100 g', g: 100, n: r(g / 100) }; }
@@ -4557,6 +4648,9 @@ function essAtom(text) { // zerlegt „5.5 kleinen Kartoffeln“ in Menge und W�
   for (const t of text.split(/\s+/)) {
     const k = klar(t.replace('.', '_')).replace(' ', '.'), z = /^(\d+(?:\.\d+)?)(kg|gr|g|ml|cl|l|x)?$/.exec(k); if (!k) continue;
     if (z) { if (m.zahl == null || m.wortzahl) { m.zahl = +z[1]; m.wortzahl = false; } if (z[2] && z[2] !== 'x') { m.mass = ESS_MASS[z[2]]; m.wort = z[2]; } continue; }
+    if (/^(roh|rohe|roher|rohes|trocken|ungekocht|rohgewicht)$/.test(k)) { m.roh = true; continue; }
+    if (/^(aus|circa|cirka|knapp|gut)$/.test(k)) continue;
+    if (/^halbe?[rsn]?$/.test(k) && worte.length) { m.zahl = (m.zahl || 1) * .5; continue; }
     if (ESS_ZAHL[k] != null && !worte.length) { if (m.zahl == null || (m.wortzahl && m.zahl === 1)) { m.zahl = ESS_ZAHL[k]; m.wortzahl = true; } else if (ESS_ZAHL[k] === .5 && !m.wortzahl) m.zahl *= .5; roh.push(t); continue; }
     if (ESS_MASS[k] != null && !m.mass && !(/^(g|gr|l|ml|cl|kg|el|tl)$/.test(k) && m.zahl == null)) { m.mass = ESS_MASS[k]; m.wort = k; continue; }
     if (ESS_ETWAS[k] != null) { m.etwas = ESS_ETWAS[k]; continue; } const s = stamm(k), gr = Object.keys(ESS_GROESSE).find(q => stamm(q) === s); if (gr) { m.groesse = ESS_GROESSE[gr]; continue; }
@@ -4566,21 +4660,26 @@ function essAtom(text) { // zerlegt „5.5 kleinen Kartoffeln“ in Menge und W�
 }
 /* Ergebnis: [{ text, menge (genannt?), x fertig mit Menge oder null, statt }] */
 function essenText(z, text) {
-  const s = String(text || '').toLowerCase().slice(0, 400).replace(/(\d),(\d)/g, '$1.$2').replace(/(\d)\s*½/g, '$1.5').replace(/½/g, '0.5').replace(/¼/g, '0.25').replace(/¾/g, '0.75').replace(/(\d+)\s+1\/2/g, '$1.5').replace(/\b1\/2/g, '0.5').replace(/\b1\/4/g, '0.25').replace(/\b3\/4/g, '0.75')
-    .replace(/(\d+(?:\.\d+)?)\s*(?:-|–|bis|oder)\s*(\d+(?:\.\d+)?)/g, (_, a, b) => String((+a + +b) / 2)).replace(/(\d)\s*[x×]\s+/g, '$1 ').replace(/([a-zäöüß])\s+(?=\d[\d.]*\s*(?!(?:g|gr|gramm|kg|ml|cl|l|liter|stück|scheiben?|el|tl)\s*(?:$|[,;\n+]| und | mit ))[a-zäöü])/g, '$1, ');
-  const aus = [], fertig = (a, w, t) => { const b = t[0]; aus.push({ text: a.roh || w.join(' '), menge: a.m.zahl != null || !!a.m.mass || a.m.groesse !== 1 || a.m.etwas !== 1, x: essMenge(b.x, a.m), statt: t.slice(1, 7).filter(q => q.p > .4).map(q => q.x.name) }); };
+  const s = String(text || '').toLowerCase().slice(0, 400).replace(/m\s*&\s*m'?s?/g, 'schokolinsen').replace(/ (aus|von) (?=\d)/g, ' mit ').replace(/(\d),(\d)/g, '$1.$2').replace(/(\d)\s*½/g, '$1.5').replace(/½/g, '0.5').replace(/¼/g, '0.25').replace(/¾/g, '0.75').replace(/(\d+)\s+1\/2/g, '$1.5').replace(/\b1\/2/g, '0.5').replace(/\b1\/4/g, '0.25').replace(/\b3\/4/g, '0.75')
+    .replace(/(\d+(?:\.\d+)?)\s*(?:-|–|bis|oder)\s*(\d+(?:\.\d+)?)/g, (_, a, b) => String((+a + +b) / 2)).replace(/(\d)\s*[x×]\s+/g, '$1 ').replace(/([a-zäöüß])\s+(?=\d[\d.]*\s*(?!(?:g|gr|gramm|kg|ml|cl|l|liter|stück|scheiben?|el|tl)\s*(?:$|[,;\n+]| und | mit | roh| trocken| ungekocht| gekocht))[a-zäöü])/g, '$1, ');
+  const aus = [], fertig = (a, w, t) => { const b = t[0]; aus.push({ text: a.roh || w.join(' '), menge: a.m.zahl != null || !!a.m.mass || a.m.groesse !== 1 || a.m.etwas !== 1, x: essMenge(b.x, a.m), grob: b.p < .6, statt: t.slice(1, 7).filter(q => q.p > .4).map(q => q.x.name) }); };
   const zusammen = new Set(essenListe(z).flatMap(x => klar(x.name + ' ' + (x.such || '')).split(' '))), einzeln = eingabe => {
     const w = eingabe.split(/\s+/); for (let i = 0; i < w.length - 1; i++) if (klar(w[i]).length > 3 && klar(w[i + 1]).length > 3 && zusammen.has(klar(w[i]) + klar(w[i + 1]))) w.splice(i, 2, w[i] + w[i + 1]); // „Gurken Salat“
     const roh = w.join(' '), a = essAtom(roh); if (!a.worte.length) return; const ganz = essenListe(z).find(x => klar(x.name) === klar(roh) || klar(x.name) === klar(roh.replace(/^\s*(eine[nmr]?|ein|1)\s+/, ''))); if (ganz) { aus.push({ text: roh, menge: false, x: { ...ganz }, statt: essTreffer(z, a.worte).filter(q => q.x.name !== ganz.name).slice(0, 6).map(q => q.x.name) }); return; }
-    const t = essTreffer(z, a.worte); if (t[0] && t[0].min > 0 && t[0].p >= (a.worte.length > 1 ? .62 : .42)) { fertig(a, a.worte, t); return; }
+    const t = essTreffer(z, a.worte);
+    const belegt = a.worte.length === 1 && !(t[0] && t[0].p >= .7) && /^(.{3,}?)n?(brote?|toasts?|semmeln?|brotchen)$/.exec(klar(a.roh)), auf = belegt && essTreffer(z, [stamm(belegt[1])])[0]; if (auf && auf.p > .7 && ESS_BELAG.has(auf.x.name)) { const n = a.m.zahl || 1, b = ESSEN_DB.find(x => x.name === (belegt[2].startsWith('brot') && !belegt[2].startsWith('brotch') ? 'Vollkornbrot' : belegt[2].startsWith('toast') ? 'Toastbrot' : 'Brötchen')); aus.push({ text: a.roh, menge: true, x: { ...b, n }, statt: [] }, { text: a.roh, menge: true, x: { ...auf.x, n }, statt: [] }); return; }
+    if (t[0] && t[0].min > 0 && t[0].p >= (a.worte.length > 1 ? .62 : .42)) { fertig(a, a.worte, t); return; }
+    const ein = a.worte.length === 1 && essGrob(z, a.roh.split(' ').pop()); if (ein) { fertig(a, a.worte, [{ x: ein, p: .5, min: .5 }].concat(t.filter(q => q.x.name !== ein.name))); return; }
     // Mehrere Speisen ohne Komma: von links die längsten passenden Stücke nehmen
-    const teile = []; let i = 0, frei = []; while (i < a.worte.length) { let k = a.worte.length - i, tr = null; for (; k > 0; k--) { tr = essTreffer(z, a.worte.slice(i, i + k)); if (tr[0] && tr[0].min > .45 && tr[0].p >= (k > 1 ? .75 : .42)) break; } if (k > 0) { teile.push({ w: a.worte.slice(i, i + k), tr }); i += k; } else { frei.push(a.worte[i]); i++; } }
+    const teile = []; let i = 0; while (i < a.worte.length) { let k = a.worte.length - i, tr = null; for (; k > 0; k--) { tr = essTreffer(z, a.worte.slice(i, i + k)); if (tr[0] && tr[0].min > .45 && tr[0].p >= (k > 1 ? .75 : .42) && (k === a.worte.length || tr[0].rest === 0)) break; } if (k > 0) { teile.push({ w: a.worte.slice(i, i + k), tr }); i += k; } else { const g = essGrob(z, a.worte[i]); if (g) teile.push({ w: [a.worte[i]], tr: [{ x: g, p: .5, min: .5 }] }); i++; } }
     if (!teile.length) { aus.push({ text: a.roh, menge: a.m.zahl != null, x: null, statt: [] }); return; } teile.forEach((q, n) => fertig(n ? { m: { zahl: null, mass: null, wort: '', groesse: 1, etwas: 1 }, roh: '' } : a, q.w, q.tr));
   };
   for (const teil of s.split(/[,;\n+&]|\.(?:\s|$)/)) {
     const atome = teil.split(/\s(?:mit|und|dazu|sowie|plus|u\.?)\s/).map(t => t.trim()).filter(Boolean);
-    for (let i = 0; i < atome.length;) { let k = Math.min(3, atome.length - i); for (; k > 1; k--) { const g = atome.slice(i, i + k); if (g.slice(1).some(t => essAtom(t).m.zahl != null)) continue; const a = essAtom(g.join(' ')), t = essTreffer(z, a.worte)[0]; if (t && a.worte.length > 1 && (ESSEN_KURZ[a.worte.join(' ')] || (t.min >= .85 && (t.rest === 0 || (t.min === 1 && !t.x.rezept))))) { einzeln(g.join(' mit ')); break; } } if (k > 1) i += k; else { einzeln(atome[i]); i++; } }
+    for (let i = 0; i < atome.length;) { let k = Math.min(3, atome.length - i); for (; k > 1; k--) { const g = atome.slice(i, i + k); if (g.some((t, n) => { const m = essAtom(t).m; return (n && m.zahl != null) || typeof m.mass === 'number'; })) continue; const a = essAtom(g.join(' ')), t = essTreffer(z, a.worte)[0]; if (t && a.worte.length > 1 && (ESSEN_KURZ[a.worte.join(' ')] || (t.min >= .85 && (t.rest === 0 || (t.min === 1 && !t.x.rezept))))) { einzeln(g.join(' mit ')); break; } } if (k > 1) i += k; else { einzeln(atome[i]); i++; } }
   }
+  // „Rührei aus 3 Eiern“ sind drei Eier, nicht Rührei und dazu drei Eier
+  for (let i = 0; i < aus.length - 1; i++) if (aus[i].x && aus[i + 1].x && /^(Rührei|Omelett|Spiegeleier)$/.test(aus[i].x.name) && aus[i + 1].x.name === 'Gekochtes Ei' && aus[i + 1].menge) { aus[i].x = { ...aus[i].x, einheit: 'Ei', g: 60, n: aus[i + 1].x.n }; aus[i].menge = true; aus.splice(i + 1, 1); }
   return aus.slice(0, 14);
 }
 /* Fremde oder beschädigte Daten (Backup) auf das Nötige zurückstutzen */
@@ -7176,16 +7275,18 @@ function essenTreffer() {
 /* Ganze Mahlzeit eingetippt: jede Zeile mit Kalorien, darunter die Summe */
 function essenVorschau(P) {
   const M = UI.mahl, da = P.filter(q => q.x), fehlt = P.filter(q => !q.x), sum = da.reduce((a, q) => { const w = essenWert(q.x); return { kcal: a.kcal + w.kcal, protein: a.protein + w.protein }; }, { kcal: 0, protein: 0 });
-  return `<ul class="es-treffer es-vorschau">${P.map(q => q.x ? `<li><span><b>${esc(q.x.name)}</b><small>${esc(essenMenge(q.x))}, ${essenWert(q.x).protein} g Protein</small></span><em>${fmtZahl(essenWert(q.x).kcal)} kcal</em></li>` : `<li><button class="neu" data-a="es-neu" data-name="${esc(q.text.slice(0, 40))}"><span><b>„${esc(q.text.slice(0, 40))}“</b><small>Kenne ich noch nicht. Antippen und anlegen</small></span><em>+</em></button></li>`).join('')}</ul>
+  return `<ul class="es-treffer es-vorschau">${P.map(q => q.x ? `<li><button data-a="es-text" data-name="${esc(q.x.name)}" aria-label="${esc(q.x.name)} ändern"><span><b>${esc(q.x.name)}</b><small>${q.grob ? `Mein Tipp für „${esc(q.text.slice(0, 30))}“, ` : ''}${esc(essenMenge(q.x))}, ${essenWert(q.x).protein} g Protein</small></span><em>${fmtZahl(essenWert(q.x).kcal)} kcal</em></button></li>` : `<li><button class="neu" data-a="es-neu" data-name="${esc(q.text.slice(0, 40))}"><span><b>„${esc(q.text.slice(0, 40))}“</b><small>Kenne ich noch nicht. Antippen, dann kannst du grob schätzen</small></span><em>+</em></button></li>`).join('')}</ul>
     ${da.length ? `<div class="es-ergebnis"><p><b>Etwa ${fmtZahl(sum.kcal)} kcal</b> ${sum.protein} g Protein</p><div class="es-start">${M.liste.length || M.fotos.length || fehlt.length ? '<button class="btn btn-essen es-breit" data-a="es-text">Übernehmen</button>' : '<button class="btn btn-ghost" data-a="es-text">Anpassen</button><button class="btn btn-essen" data-a="es-text" data-wert="fertig">Eintragen</button>'}</div></div>` : ''}`;
 }
-function essenTextRein(fertig) {
+function essenTextRein(fertig, offen) {
   const M = UI.mahl, P = essenText(Z, M.suche); if (!P.some(q => q.x)) return false;
   for (const q of P) if (q.x) { const da = M.liste.find(y => y.name === q.x.name); if (da) Object.assign(da, { einheit: q.x.einheit, g: q.x.g, n: q.x.n }); else mahlDazu({ ...q.x, statt: q.statt }, true); }
-  M.suche = P.filter(q => !q.x).map(q => q.text).join(', '); M.neu = null; M.offen = -1; if (fertig && !M.suche) HANDLER['es-fertig'](); else essenZeigen(); return true;
+  M.suche = P.filter(q => !q.x).map(q => q.text).join(', '); M.neu = null; M.offen = offen ? M.liste.findIndex(x => x.name === offen) : -1; if (fertig && !M.suche) HANDLER['es-fertig'](); else essenZeigen(); return true;
 }
+/* Grobe Werte je Portion: [Name, kcal, Eiweiß] */
+const ESSEN_GROB_WAHL = [['Gemüse', 80, 4], ['Fleisch, Fisch', 300, 32], ['Beilage', 270, 6], ['Ganzes Gericht', 650, 30], ['Soße', 100, 2], ['Süßes', 300, 4], ['Snack', 200, 4], ['Getränk', 110, 1]];
 function neuesEssenForm() {
-  const n = UI.mahl.neu; return `<form class="es-neu" data-form="esneu"><h3 class="titel-klein">Eigenes Essen</h3><label class="feld"><span>Name</span><input type="text" name="name" maxlength="40" required value="${esc(n.name)}" autocomplete="off"></label>${WAEHLE([['portion', 'Pro Portion'], ['100', 'Pro 100 g']], n.je, 'es-je', 'aria-label="Angaben gelten"')}<div class="es-zahlen"><label class="feld"><span>kcal</span><input type="text" inputmode="decimal" name="kcal" required value="${esc(n.kcal)}"></label><label class="feld"><span>Protein (g)</span><input type="text" inputmode="decimal" name="p" value="${esc(n.p)}" placeholder="0"></label>${n.je === '100' ? `<label class="feld"><span>Gegessen (g)</span><input type="text" inputmode="decimal" name="g" value="${esc(n.g)}" placeholder="100"></label>` : ''}</div><p class="leise">Steht auf der Packung. Beim nächsten Mal findest du es über die Suche${inClaude() ? '' : ', und der Scanner merkt sich das Foto'}.</p><div class="knopf-reihe"><button class="btn btn-ghost" type="button" data-a="es-neu-zu">Abbrechen</button><button class="btn" type="submit">Anlegen</button></div></form>`;
+  const n = UI.mahl.neu; return `<form class="es-neu" data-form="esneu"><h3 class="titel-klein">Eigenes Essen</h3><label class="feld"><span>Name</span><input type="text" name="name" maxlength="40" required value="${esc(n.name)}" autocomplete="off"></label>${WAEHLE([['portion', 'Pro Portion'], ['100', 'Pro 100 g']], n.je, 'es-je', 'aria-label="Angaben gelten"')}<div class="es-zahlen"><label class="feld"><span>kcal</span><input type="text" inputmode="decimal" name="kcal" required value="${esc(n.kcal)}"></label><label class="feld"><span>Protein (g)</span><input type="text" inputmode="decimal" name="p" value="${esc(n.p)}" placeholder="0"></label>${n.je === '100' ? `<label class="feld"><span>Gegessen (g)</span><input type="text" inputmode="decimal" name="g" value="${esc(n.g)}" placeholder="100"></label>` : ''}</div><p class="es-grob-titel">Keine Packung da? Nimm einen groben Wert:</p><div class="wahl-reihe umbruch">${ESSEN_GROB_WAHL.map((w, i) => `<button type="button" class="wahl" data-a="es-grob" data-i="${i}">${w[0]}</button>`).join('')}</div><p class="leise">Genaue Werte stehen auf der Packung. Beim nächsten Mal findest du es über die Suche${inClaude() ? '' : ', und der Scanner merkt sich das Foto'}.</p><div class="knopf-reihe"><button class="btn btn-ghost" type="button" data-a="es-neu-zu">Abbrechen</button><button class="btn" type="submit">Anlegen</button></div></form>`;
 }
 function essenZeigen() { const s = $('#sheet-root .sheet'), y = s ? s.scrollTop : 0; if (UI.sheet !== 'essen' || !s) { oeffneSheet(essenSheet(), 'es-sheet'); UI.sheet = 'essen'; } else { aktualisiereSheet(essenSheet()); s.scrollTop = y; } }
 function essenAuf() { UI.mahl = mahlLeer(); scanDa().then(d => { SCAN.schonDa = d; }); essenZeigen(); }
@@ -7220,7 +7321,8 @@ Object.assign(HANDLER, {
   'es-weg': el => { UI.mahl.hand.push(''); UI.mahl.liste.splice(+el.dataset.i, 1); UI.mahl.offen = -1; essenZeigen(); },
   'es-statt': el => { const M = UI.mahl, i = +el.dataset.i, alt = M.liste[i], x = findeEssen(Z, el.dataset.name); if (!x) return; M.liste[i] = { ...x, statt: [alt.name].concat(alt.statt.filter(n => n !== x.name)).slice(0, 6) }; M.vor = M.vor.filter(n => n !== x.name); M.hand.push(x.name); M.offen = -1; essenZeigen(); },
   'es-dazu': el => { const x = findeEssen(Z, el.dataset.name), M = UI.mahl; if (!x) return; mahlDazu(x, !M.vor.includes(x.name) || !M.liste.length); M.suche = ''; M.neu = null; essenZeigen(); },
-  'es-text': el => { essenTextRein(el.dataset.wert === 'fertig'); vibriere(10); },
+  'es-text': el => { essenTextRein(el.dataset.wert === 'fertig', el.dataset.name); vibriere(10); },
+  'es-grob': el => { const n = UI.mahl.neu, f = $('.es-neu'), [, kcal, p] = ESSEN_GROB_WAHL[+el.dataset.i]; n.name = f.name.value; n.je = 'portion'; n.kcal = String(kcal); n.p = String(p); essenTrefferNeu(); },
   'es-neu': el => { const M = UI.mahl; if (el.dataset.name) essenTextRein(); M.neu = { name: (el.dataset.name || M.suche).trim().slice(0, 40), je: 'portion', kcal: '', p: '', g: '' }; essenTrefferNeu(); const f = $('.es-neu'); f[M.neu.name ? 'kcal' : 'name'].focus(); }, 'es-neu-zu': () => { UI.mahl.neu = null; essenTrefferNeu(); },
   'es-je': el => { const f = $('.es-neu'), n = UI.mahl.neu; for (const k of ['name', 'kcal', 'p', 'g']) if (f[k]) n[k] = f[k].value; n.je = el.dataset.wert; essenTrefferNeu(); },
   'es-fertig': () => {
