@@ -2,7 +2,7 @@
    - index.html: network-first (neue Version sofort, offline aus dem Cache)
    - alles andere: cache-first
    - VERSION bei JEDER Änderung erhöhen (gleich wie APP_VERSION in index.html)! */
-const VERSION = '2.10.0';
+const VERSION = '2.11.0';
 const CACHE = 'mampf-dojo-' + VERSION;
 const ZEICHNUNGEN = 'dojo-scroll-1'; // bleibt bei Updates erhalten, sonst lädt jedes Update 4 MB Bilder neu. Ändert sich ein Bild, hochzählen
 const DATEIEN = [

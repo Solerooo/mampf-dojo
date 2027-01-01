@@ -756,9 +756,15 @@ input[type=text], input[type=number], input[type=search], input[type=date], inpu
 .prog-neu { margin: 22px 0; } .prog-neu ol { list-style: none; margin: 12px 0; padding: 0; } .prog-neu li { display: grid; grid-template-columns: 42px 1fr; padding: 7px 0; border-top: 1px solid rgba(255, 255, 255, .25); font-size: 17px; } .prog-neu li b { font: 400 19px/1.3 var(--font-display); } .prog-wahl { display: grid; gap: 8px; margin: 10px 0 14px; } .prog-wahl .wahl { display: block; text-align: left; padding: 12px 14px; white-space: normal; } .prog-wahl b { display: block; font-size: 17px; } .prog-wahl small { font-size: 14px; opacity: 1; line-height: 1.35; }
 .hy-text { margin: 10px 0 4px; } .hyrox { list-style: none; margin: 0; padding: 0; } .hyrox li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--strich); font-size: 15px; } .hyrox span { color: var(--grau); white-space: nowrap; }
 .form-karte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 8px; padding: 16px 16px 0; background: var(--blatt); clip-path: var(--ecke); overflow: hidden; } .form-karte b { display: block; font: 400 32px/1 var(--font-display); } .form-karte small { font-size: 14px; color: var(--grau); } .form-karte.hoch div:nth-child(2) b { color: var(--text); } .form-karte.runter div:nth-child(2) b { color: var(--rot-t); } .form-karte svg { grid-column: 1 / -1; display: block; width: calc(100% + 32px); margin: 14px -16px 0; height: 74px; } .form-karte polyline { fill: none; stroke: var(--rot-a); stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linejoin: round; } .form-karte polygon { fill: var(--rot-a); opacity: .14; } .form-block .waage-form { margin: 12px 0 0; } .form-bald { margin: 12px 0 0; font-weight: 600; }
+.fig { display: block; width: 100%; height: 100%; } .fig-knopf { flex: none; width: 64px; height: 58px; padding: 0; border: 0; background: #ECE8E3; clip-path: var(--ecke-k); cursor: pointer; overflow: hidden; } .plan-liste li.mit-fig { padding: 0; } .plan-liste li.mit-fig button { width: 100%; display: grid; grid-template-columns: 64px 1fr auto; gap: 4px 12px; align-items: center; padding: 7px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .plan-liste .fig { width: 64px; height: 54px; background: #ECE8E3; clip-path: var(--ecke-k); }
+.wo-zeig { display: grid; grid-template-columns: 124px 1fr; gap: 14px; align-items: start; margin-bottom: 12px; } .wo-zeig .fig-knopf { width: 124px; height: 112px; } .wo-zeig > div > p:last-child { margin-bottom: 0; } .es-tausch .wo-zeig .fig-knopf { background: #FBF9F6; } .uw-liste li.mit-fig { gap: 12px; } .sk-zeig { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; }
+.ueb .voll-kopf { padding-bottom: 10px; } .ueb .voll-kopf .titel { margin: 0; overflow-wrap: anywhere; } .ueb-inhalt { padding: 0 18px calc(28px + env(safe-area-inset-bottom)); } .ueb-buehne { position: relative; display: block; width: 100%; height: min(82vw, 350px); padding: 0 0 34px; border: 0; cursor: pointer; clip-path: var(--ecke); background: radial-gradient(circle, rgba(13, 11, 11, .13) 1.1px, transparent 1.3px) 0 0 / 8px 8px, linear-gradient(#F5F4F2, #E6E1DB); } .ueb-takt { position: absolute; right: 16px; bottom: 10px; font: 600 14px/1 var(--font); color: #0D0B0B; text-decoration: underline; text-decoration-color: #B5121B; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.ueb-tipp { font-size: 19px; line-height: 1.45; font-weight: 600; margin: 18px 0; } .ueb-werte { margin: 0 0 20px; } .ueb-werte div { display: grid; grid-template-columns: 116px 1fr; gap: 12px; padding: 11px 0; border-top: 1px solid var(--strich); } .ueb-werte dt { color: var(--grau); font-size: 15px; } .ueb-werte dd { margin: 0; font-weight: 600; } .ueb-rot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #C8141E; margin-right: 7px; } .ueb-rot.hell { opacity: .5; }
+.ueb-stufen { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; } .ueb-stufen button { display: block; padding: 0 0 12px; border: 0; background: var(--blatt); color: inherit; text-align: left; font: inherit; cursor: pointer; clip-path: var(--ecke-k); } .ueb-stufen .fig { height: 120px; background: #ECE8E3; } .ueb-stufen small { display: block; margin: 10px 12px 2px; color: var(--rot-t); font-size: 14px; font-weight: 600; } .ueb-stufen b { display: block; margin: 0 12px; font-size: 16px; line-height: 1.25; } .ueb-stufen button:only-child { grid-column: 1 / -1; }
+:root[data-nacht] .fig-knopf, :root[data-nacht] .plan-liste .fig, :root[data-nacht] .ueb-stufen .fig { background: #D9D4CE; }
 .tr-naechstes { margin: 18px 0 0; font-weight: 600; } .tr-plus { display: block; margin-top: 2px; } .tr-frage { font: 600 16px/1.3 var(--font); margin: 16px 0 8px; } .tr-weh .wahl { padding: 10px 13px; } .tr-raus { margin: 14px 0 0; } .tr-heute .plan-liste { margin-top: 14px; } .tr-heute .plan-liste li { flex-wrap: wrap; gap: 2px 12px; } .plan-liste li.neu b { text-decoration: underline; text-decoration-color: var(--rot-a); text-decoration-thickness: 2px; text-underline-offset: 4px; } .warum { margin: 8px 0 0; padding: 0; list-style: none; } .warum li { padding: 8px 0; font-size: 15px; line-height: 1.45; }
 .uw-sheet input[type=search] { width: 100%; margin: 6px 0 12px; } .uw-filter .wahl { padding: 10px 13px; } .uw-koerper { margin: 10px 0 4px; width: 100%; } .sheet.uw-sheet h4, .sheet.pl-sheet h4 { font: 400 21px/1.2 var(--font-display); margin: 22px 0 4px; }
-.uw-liste, .pl-wahl, .pl-liste { list-style: none; margin: 0; padding: 0; } .uw-liste li, .pl-wahl li { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--strich); } .uw-liste li > button:first-child, .pl-wahl li > button:first-child { flex: 1; min-width: 0; min-height: 56px; padding: 11px 0; border: 0; background: none; color: var(--text); text-align: left; font: inherit; cursor: pointer; } .uw-liste b, .pl-wahl b { display: block; font-size: 17px; line-height: 1.25; } .uw-liste small, .pl-wahl small { display: block; font-size: 14px; line-height: 1.4; color: var(--grau); margin-top: 2px; } .uw-liste .uw-weh, .pl-wahl .uw-weh { color: var(--rot-t); font-weight: 600; } .uw-liste button:disabled b { color: var(--grau); } .uw-neu { margin-top: 20px; }
+.uw-liste, .pl-wahl, .pl-liste { list-style: none; margin: 0; padding: 0; } .uw-liste li, .pl-wahl li { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--strich); } .uw-liste li > button[data-a="uebung-wahl"], .pl-wahl li > button:first-child { flex: 1; min-width: 0; min-height: 56px; padding: 11px 0; border: 0; background: none; color: var(--text); text-align: left; font: inherit; cursor: pointer; } .uw-liste b, .pl-wahl b { display: block; font-size: 17px; line-height: 1.25; } .uw-liste small, .pl-wahl small { display: block; font-size: 14px; line-height: 1.4; color: var(--grau); margin-top: 2px; } .uw-liste .uw-weh, .pl-wahl .uw-weh { color: var(--rot-t); font-weight: 600; } .uw-liste button:disabled b { color: var(--grau); } .uw-neu { margin-top: 20px; }
 .pl-wahl li.an b { text-decoration: underline; text-decoration-color: var(--rot-a); text-decoration-thickness: 3px; text-underline-offset: 4px; } .pl-wahl + .btn { margin-top: 20px; } .pl-liste { margin: 12px 0 16px; } .pl-liste > li { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--strich); } .pl-liste output { display: block; height: 52px; padding-bottom: 16px; display: grid; place-items: center; font: 400 22px/1 var(--font-display); } .pl-liste .es-menge > button:disabled { color: var(--grau); background: var(--blatt-2); } .pl-bereich { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .pl-bereich input { background: var(--blatt); } .pl-bereich .feld { margin: 4px 0 10px; } .es-tausch p.pl-tipp { font-weight: 400; } .pl-knoepfe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .pl-knoepfe .wahl { padding: 10px 4px; font-size: 15px; } .pl-sheet .haken { margin: 16px 0; }
 .satz-ok { height: 54px; border: 2px solid var(--tinte-a); background: none; color: #fff; font: 400 25px/1 var(--font-sfx); cursor: pointer; touch-action: manipulation; } .satz.ok .satz-ok { background: var(--rot-a); border-color: var(--rot-a); } .satz.ok input { border-color: var(--rot-a); }
 .wo-fuss { padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--grund); border-top: 2px solid var(--tinte-a); } .wo-pause { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 8px; } .wo-pause[hidden] { display: none; } .wo-pause b { font: 400 40px/1 var(--font-display); }
@@ -948,7 +954,7 @@ textarea { width: 100%; border: 0; border-bottom: 2px solid var(--tinte-a); bord
 /* ---------------------------------------------------------------------
    App-Version: Bei JEDER Änderung hier UND in sw.js (VERSION) erhöhen!
    --------------------------------------------------------------------- */
-const APP_VERSION = '2.10.0';
+const APP_VERSION = '2.11.0';
 
 /* Supermarkt-Abteilungen in Lauf-Reihenfolge (Einkaufsliste wird so sortiert) */
 const ABTEILUNGEN = [
@@ -5387,6 +5393,334 @@ function scanAuswerten(vektoren, woerter, gelernt) {
 <!-- =====================================================================
      3. UI – Rendering, Events, Overlays, PWA
      ===================================================================== -->
+<script data-teil="figur">
+'use strict';
+/* ---------- Figur (AB 2.11.0): ein gezeichneter Kämpfer mit Gelenken, der jede Übung vormacht. Alles per Code, ohne Videos ----------
+   Maße in eigenen Einheiten: Boden y = 0, y nach oben, die Figur schaut nach rechts. v: 1 = von vorn.
+   Haltung P(hx, hy, neigung, arm, bein, mehr): Hüfte, Oberkörper-Neigung in Grad (oder [x, y] der Schulter), Arm und Bein als Ziel T(x, y) oder Winkel W (zum Körper) / V (zum Raum) */
+const FIGUR = (() => {
+  const RU = 52, OA = 30, UA = 28, OS = 44, US = 42, FU = 17, G = Math.PI / 180, TINTE = '#15110F', HAUT = '#FBF8F4', HAUT2 = '#D5CFC8', HOSE2 = '#625B56', ROT = '#C8141E', GRAU = '#8B847E', HELL = '#CCC6BF', PAPIER = '#F5F4F2';
+  const W = (o, u, s) => ({ w: [o, u || 0], s }), V = (o, u, s) => ({ v: [o, u || 0], s }), T = (x, y, o) => Object.assign({ z: [x, y] }, o), R = (x, y, o) => Object.assign({ r: [x, y] }, o);
+  const P = (x, y, t, a, f, o) => Object.assign({ h: [x, y], t, a, f }, o);
+  const dreh = (v, w) => { const c = Math.cos(w), s = Math.sin(w); return [v[0] * c - v[1] * s, v[0] * s + v[1] * c]; }, plus = (p, v, n) => [p[0] + v[0] * n, p[1] + v[1] * n], win = (a, b) => Math.atan2(a[0] * b[1] - a[1] * b[0], a[0] * b[0] + a[1] * b[1]), len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), mix = (a, b, u) => a + (b - a) * u;
+  /* Zwei Knochen zum Ziel: liefert das Gelenk dazwischen */
+  function beuge(w, z, l1, l2, seite) { const d = clamp(len(w, z), Math.abs(l1 - l2) + .5, l1 + l2 - .05), r = Math.atan2(z[1] - w[1], z[0] - w[0]), a = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1)) * seite, k = plus(w, [Math.cos(r + a), Math.sin(r + a)], l1), e = plus(w, [Math.cos(r), Math.sin(r)], d); return [k, e]; }
+  const wurzeln = (h, t, v, q, rs) => { const u = [Math.sin(t * G), Math.cos(t * G)], n = [u[1], -u[0]], S = plus(h, u, RU * (rs || 1)); return { u, n, S, a: v ? plus(plus(S, n, 15), u, -4 + (q || 0)) : plus(S, u, -2 + (q || 0)), A: v ? plus(plus(S, n, -15), u, -4 + (q || 0)) : plus(plus(S, u, -2 + (q || 0)), [4, 2], 1), f: v ? plus(h, n, 8) : h, F: v ? plus(h, n, -8) : plus(h, [4, 2], 1) }; };
+  const K = (x, y, o) => Object.assign({ ko: [x, y] }, o);
+  function kopfPunkt(p, t, w, o) { const m = plus([(p.h[0] + w.S[0]) / 2, (p.h[1] + w.S[1]) / 2], w.n, -(p.r || 0) * 2), e = [w.S[0] - m[0], w.S[1] - m[1]], l = Math.hypot(e[0], e[1]) || 1, d = dreh([e[0] / l, e[1] / l], -(p.k || 0) * G); return plus(plus(plus(w.S, d, 20), d, o[1]), [d[1], -d[0]], o[0]); }
+  /* Haltung ausrechnen: jedes Glied als Winkel und als Ziel */
+  function fertig(p, v) {
+    const t = Array.isArray(p.t) ? Math.atan2(p.t[0] - p.h[0], p.t[1] - p.h[1]) / G : p.t, w = wurzeln(p.h, t, v, p.q, p.rs), ab = [-w.u[0], -w.u[1]], r = { h: p.h, t, k: p.k || 0, r: p.r || 0, q: p.q || 0, al: p.al == null ? 1 : p.al, rs: p.rs || 1, g: {} };
+    for (const g of ['a', 'A', 'f', 'F']) {
+      const fern = g === 'A' || g === 'F', bein = g === 'f' || g === 'F', sg = v && fern ? -1 : 1, l = bein ? [OS, US] : [OA, UA]; let x = p[g];
+      if (!x) { x = Object.assign({}, p[g.toLowerCase()]); if (x.z) x.z = v ? [2 * p.h[0] - x.z[0], x.z[1]] : [x.z[0] + 4, x.z[1] + 2]; if (x.r && v) x.r = [-x.r[0], x.r[1]]; }
+      let s = x.s || [1, 1]; const e = (x.e || 1) * (bein ? 1 : v ? 1 : -1) * sg; let o, u, ziel = null;
+      if (x.w || x.v) { o = x.w ? x.w[0] : x.v[0] + t * sg; u = (x.w || x.v)[1]; } else if (x.kn) {
+        const v1 = [x.kn[0] - w[g][0], x.kn[1] - w[g][1]], v2 = [x.z[0] - x.kn[0], x.z[1] - x.kn[1]]; s = [Math.hypot(v1[0], v1[1]) / l[0], Math.hypot(v2[0], v2[1]) / l[1]]; o = win(ab, v1) / G * sg; u = win(v1, v2) / G * sg * (bein ? -1 : 1); if (o < -100) o += 360;
+      } else {
+        ziel = x.z || (x.ko ? kopfPunkt(p, t, w, x.ko) : plus(w[g], x.r, 1)); const [k, en] = beuge(w[g], ziel, l[0] * s[0], l[1] * s[1], e), v1 = [k[0] - w[g][0], k[1] - w[g][1]], v2 = [en[0] - k[0], en[1] - k[1]];
+        o = win(ab, v1) / G * sg; u = win(v1, v2) / G * sg * (bein ? -1 : 1); if (o < (bein ? -130 : -100)) o += 360;
+      }
+      const fu = bein ? (g === 'f' ? p.z : p.Z === undefined && !p.F ? p.z : p.Z) : null; r.g[g] = { o, u, s, e, ziel, kn: x.kn ? [x.kn, x.z] : null, fuss: fu === undefined ? null : fu };
+    }
+    return r;
+  }
+  const naheW = (a, b) => { while (b - a > 180) b -= 360; while (b - a < -180) b += 360; return b; };
+  function zwischen(a, b, u) {
+    const r = { h: [mix(a.h[0], b.h[0], u), mix(a.h[1], b.h[1], u)], t: mix(a.t, naheW(a.t, b.t), u), k: mix(a.k, b.k, u), r: mix(a.r, b.r, u), q: mix(a.q, b.q, u), al: mix(a.al, b.al, u), rs: mix(a.rs, b.rs, u), g: {} };
+    for (const g of ['a', 'A', 'f', 'F']) { const x = a.g[g], y = b.g[g], s = [mix(x.s[0], y.s[0], u), mix(x.s[1], y.s[1], u)]; r.g[g] = { kn: x.kn && y.kn ? x.kn.map((p, i) => [mix(p[0], y.kn[i][0], u), mix(p[1], y.kn[i][1], u)]) : null, o: mix(x.o, y.o, u), u: mix(x.u, y.u, u), s, e: x.e, ziel: x.ziel && y.ziel && x.e === y.e ? [mix(x.ziel[0], y.ziel[0], u), mix(x.ziel[1], y.ziel[1], u)] : null, fuss: x.fuss == null && y.fuss == null ? null : mix(x.fuss == null ? y.fuss : x.fuss, naheW(x.fuss == null ? y.fuss : x.fuss, y.fuss == null ? x.fuss : y.fuss), u) }; }
+    return r;
+  }
+  /* Haltung → Punkte im Raum */
+  function punkte(p, v) {
+    const w = wurzeln(p.h, p.t, v, p.q, p.rs), ab = [-w.u[0], -w.u[1]], g = { H: p.h, S: w.S, u: w.u, n: w.n, k: p.k, r: p.r, v, al: p.al };
+    for (const x of ['a', 'A', 'f', 'F']) {
+      const q = p.g[x], bein = x === 'f' || x === 'F', sg = v && (x === 'A' || x === 'F') ? -1 : 1, l = bein ? [OS, US] : [OA, UA], W0 = w[x]; let K, E;
+      if (q.kn) [K, E] = q.kn; else if (q.ziel) [K, E] = beuge(W0, q.ziel, l[0] * q.s[0], l[1] * q.s[1], q.e); else { const d1 = dreh(ab, q.o * G * sg), d2 = dreh(ab, (q.o + (bein ? -q.u : q.u)) * G * sg); K = plus(W0, d1, l[0] * q.s[0]); E = plus(K, d2, l[1] * q.s[1]); }
+      g[x] = [W0, K, E]; if (bein) { const sd = [(E[0] - K[0]), (E[1] - K[1])], m = Math.hypot(sd[0], sd[1]) || 1; g['z' + x] = v ? [sg * .9, -.3] : q.fuss != null ? [Math.cos(q.fuss * G), Math.sin(q.fuss * G)] : E[1] < 9 ? [1, 0] : dreh([sd[0] / m, sd[1] / m], 62 * G); }
+    }
+    return g;
+  }
+  const verschieb = (g, dx, dy) => { for (const k of ['H', 'S']) g[k] = [g[k][0] + dx, g[k][1] + dy]; for (const k of ['a', 'A', 'f', 'F']) g[k] = g[k].map(p => [p[0] + dx, p[1] + dy]); return g; };
+  const KURVE = { s: u => (1 - Math.cos(Math.PI * u)) / 2, l: u => u, a: u => 1 - (1 - u) * (1 - u), i: u => u * u };
+  /* Szene zur Zeit ms: entweder f(phase) oder eine Kette von Haltungen p mit Dauer d, Halten h, Kurve e */
+  function lage(S, ms) {
+    if (S.f) { const ph = (ms / S.ms) % 1, g = punkte(fertig(S.f(ph), S.v), S.v); g.ph = ph; if (S.boden) { const tief = Math.min(...['f', 'F'].map(k => Math.min(g[k][2][1] - 6, g[k][2][1] + g['z' + k][1] * FU - 2))); verschieb(g, 0, S.boden(ph) - tief); } return g; }
+    if (!S.fertig) S.fertig = S.p.map(p => fertig(p, S.v)); const n = S.p.length, d = i => (S.d || [1000, 850])[i % (S.d || [0, 0]).length], h = i => (S.h || [220])[i % (S.h || [0]).length]; let ges = 0; for (let i = 0; i < n; i++) ges += d(i) + h(i); let t = ms % ges, i = 0; while (t >= h(i) + d(i)) { t -= h(i) + d(i); i++; }
+    const roh = t < h(i) ? 0 : (t - h(i)) / d(i), u = KURVE[(S.e || 's')[i % (S.e || 's').length]](roh), q = zwischen(S.fertig[i], S.fertig[(i + 1) % n], S.schnitt && i === n - 1 ? 0 : u); if (S.schnitt && i === n - 1) q.al = 1 - roh; if (S.knie) { const d = len(q.h, S.knie); q.h = plus(S.knie, [(q.h[0] - S.knie[0]) / d, (q.h[1] - S.knie[1]) / d], OS); }
+    const g = punkte(q, S.v); g.i = i; g.ge = u; g.ph = roh; if (n === 1 || S.atem) verschiebAtem(g, ms); return g;
+  }
+  function verschiebAtem(g, ms) { const a = Math.sin(ms / 620) * .9; g.S = plus(g.S, g.n, a * .5); g.r += a; }
+  const dauer = S => S.f ? S.ms : S.p.reduce((n, _, i) => n + (S.d || [1000, 850])[i % (S.d || [0, 0]).length] + (S.h || [220])[i % (S.h || [0]).length], 0);
+
+  /* ---------- Zeichnen ---------- */
+  function werkzeug(c) {
+    const z = { c, linie: (pk, b, f, kappe) => { c.beginPath(); pk.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.lineWidth = b; c.strokeStyle = f || TINTE; c.lineCap = kappe || 'round'; c.lineJoin = 'round'; c.stroke(); },
+      kreis: (p, r, f, rand, rb) => { c.beginPath(); c.arc(p[0], p[1], Math.max(.1, r), 0, 7); if (f) { c.fillStyle = f; c.fill(); } if (rand) { c.lineWidth = rb || 2; c.strokeStyle = rand; c.stroke(); } },
+      form: (pk, f, rand, rb) => { c.beginPath(); pk.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); if (rand) { c.lineWidth = rb || 2; c.strokeStyle = rand; c.lineJoin = 'round'; c.stroke(); } if (f) { c.fillStyle = f; c.fill(); } },
+      oval: (p, a, b, w, f) => { c.beginPath(); c.ellipse(p[0], p[1], Math.max(.1, a), Math.max(.1, b), w, 0, 7); c.fillStyle = f; c.fill(); },
+      kasten: (x, y, b, h, f, rand) => { c.beginPath(); c.rect(x, y, b, h); if (f) { c.fillStyle = f; c.fill(); } if (rand) { c.lineWidth = 2; c.strokeStyle = rand; c.stroke(); } } };
+    /* Geräte */
+    z.scheibe = (p, r) => { r = r || 17; z.kreis(p, r, 'rgba(21,17,15,.13)', TINTE, 4.4); z.kreis(p, r * .52, null, TINTE, 1.4); z.kreis(p, 3.2, TINTE); };
+    z.hantel = (p, w, l) => { const d = [Math.cos(w * G), Math.sin(w * G)], n = [-d[1], d[0]], L = l || 9; z.linie([plus(p, d, -L), plus(p, d, L)], 3, TINTE); for (const s of [-1, 1]) z.linie([plus(plus(p, d, s * L), n, -5.5), plus(plus(p, d, s * L), n, 5.5)], 6, TINTE, 'butt'); };
+    z.hantelEnde = p => { z.kreis(p, 7.5, TINTE, PAPIER, 1.4); z.kreis(p, 2.6, GRAU); };
+    z.kugelhantel = (p, w) => { const d = [Math.sin(w * G), -Math.cos(w * G)]; z.kreis(plus(p, d, 3), 5.5, null, TINTE, 3.2); z.kreis(plus(p, d, 15), 9.5, TINTE, PAPIER, 1.4); };
+    z.ball = (p, r) => { z.kreis(p, r || 11, '#3A3431', PAPIER, 1.4); c.beginPath(); c.arc(p[0], p[1], (r || 11) * .6, .5, 2.4); c.lineWidth = 1.6; c.strokeStyle = HELL; c.stroke(); };
+    z.bank = (x1, x2, y) => { z.linie([[x1 + 8, y - 6], [x1 + 8, 1]], 4, GRAU, 'butt'); z.linie([[x2 - 8, y - 6], [x2 - 8, 1]], 4, GRAU, 'butt'); z.kasten(x1, y - 7, x2 - x1, 7, TINTE); };
+    z.polster = (a, b, d) => z.linie([a, b], d || 8, TINTE); z.klotz = (x, b, h) => { z.kasten(x, 0, b, h, HELL, TINTE); };
+    z.wand = x => { const s = x < 0 ? -1 : 1; z.linie([[x, 0], [x, 215]], 3, TINTE, 'butt'); for (let y = 6; y < 210; y += 16) z.linie([[x + s * 1, y], [x + s * 9, y + 9]], 1.4, GRAU, 'butt'); };
+    z.kabel = (a, b) => z.linie([a, b], 1.7, GRAU); z.turm = (x, h) => { z.linie([[x, 0], [x, h]], 7, HELL, 'butt'); z.linie([[x - 13, 1.5], [x + 13, 1.5]], 4, GRAU, 'butt'); z.kreis([x, h], 5, TINTE); z.kasten(x - 6, 14, 12, 34, GRAU); };
+    z.reck = (x, y, l) => { z.linie([[x - (l || 46), 0], [x - (l || 46), y], [x, y]], 4, HELL, 'butt'); z.kreis([x, y], 4.2, TINTE); }; z.barren = (x1, x2, y) => { z.linie([[x1 + 6, 0], [x1 + 6, y]], 4, HELL, 'butt'); z.linie([[x2 - 6, 0], [x2 - 6, y]], 4, HELL, 'butt'); z.linie([[x1, y], [x2, y]], 5, TINTE); };
+    z.ringe = (p, y) => { z.linie([[p[0], y], p], 2, GRAU); z.kreis([p[0], p[1]], 7.5, null, TINTE, 3); }; z.sack = (p, w) => { c.save(); c.translate(p[0], p[1]); c.rotate(w * G); z.oval([0, 0], 21, 8.5, 0, '#6E6459'); z.linie([[-9, -6], [-9, 6]], 1.6, TINTE, 'butt'); z.linie([[9, -6], [9, 6]], 1.6, TINTE, 'butt'); c.restore(); };
+    return z;
+  }
+  function glied(z, a, b, r1, r2, f, rand, rb, wade) {
+    const c = z.c, d = len(a, b) || 1, w = Math.atan2(b[1] - a[1], b[0] - a[0]); c.save(); c.translate(a[0], a[1]); c.rotate(w); c.beginPath(); c.arc(0, 0, r1, Math.PI / 2, Math.PI * 1.5); const o = wade || 0;
+    c.quadraticCurveTo(d * .38, -(r1 + r2) / 2 - 1.4 - (o < 0 ? -o : 0), d, -r2); c.arc(d, 0, r2, -Math.PI / 2, Math.PI / 2); c.quadraticCurveTo(d * .38, (r1 + r2) / 2 + 1.4 + (o > 0 ? o : 0), 0, r1); c.closePath(); if (rand) { c.lineWidth = rb; c.strokeStyle = rand; c.lineJoin = 'round'; c.stroke(); } c.fillStyle = f; c.fill(); c.restore();
+  }
+  /* Muskel als rote Fläche im Glied: längs (Anteil), quer (Anteil von r, minus = hinten) */
+  function muskel(z, a, b, r, laengs, quer, gr, dick, st) { const d = len(a, b), u = [(b[0] - a[0]) / (d || 1), (b[1] - a[1]) / (d || 1)], n = [-u[1], u[0]], m = plus(plus(a, u, d * laengs), n, quer * r); z.c.globalAlpha *= st >= .6 ? 1 : .5; z.oval(m, d * gr, r * dick, Math.atan2(u[1], u[0]), ROT); z.c.globalAlpha /= st >= .6 ? 1 : .5; }
+  function bein(z, g, k, M) {
+    const fern = k === 'F', v = g.v, [a, b, c] = g[k], dunkel = fern && !v, f = dunkel ? HOSE2 : TINTE, zf = g['z' + k], m = (id, ...r) => { if (M[id] >= .35 && !dunkel) muskel(z, ...r, M[id]); };
+    const spitze = plus(c, zf, v ? 6.5 : FU - 3), sohle = plus(c, dreh(zf, -90 * G), v ? 0 : 3.2);
+    if (v) { glied(z, c, spitze, 5, 4.6, TINTE, PAPIER, 2); z.linie([plus(c, [0, -1], 4.6), plus(spitze, [0, -1], 4)], 1.6, ROT, 'butt'); } else { const n = dreh(zf, -90 * G), fe = plus(plus(c, zf, -5), n, 3); z.form([plus(c, zf, -5.5), plus(c, zf, 3), plus(plus(c, zf, FU - 4), n, 1.5), plus(plus(c, zf, FU), n, 4.4), plus(plus(c, zf, -5.5), n, 4.6)], f, PAPIER, 2.4); z.linie([fe, plus(plus(c, zf, FU - .5), n, 4)], 1.8, dunkel ? GRAU : ROT, 'butt'); }
+    glied(z, b, c, 8, 5, f, PAPIER, 2, v ? 0 : -3); m('waden', b, c, 8, .32, v ? 0 : -.55, .27, v ? .62 : .5); glied(z, a, b, 11.5, 8, f, PAPIER, 2); m('quads', a, b, 11, .5, v ? 0 : .42, .33, v ? .6 : .42); if (!v) m('beinbeuger', a, b, 11, .55, -.5, .3, .36);
+  }
+  function arm(z, g, k, M) {
+    const fern = k === 'A', v = g.v, [a, b, c] = g[k], dunkel = fern && !v, f = dunkel ? HAUT2 : HAUT, rand = dunkel ? GRAU : TINTE, m = (id, ...r) => { if (M[id] >= .35 && !dunkel) muskel(z, ...r, M[id]); }, sg = v && fern ? -1 : 1;
+    glied(z, b, c, 5.6, 4, f, rand, 3.4); glied(z, a, b, 7.6, 5.4, f, rand, 3.4); z.kreis(b, 4.4, f); glied(z, b, c, 5.4, 3.8, f); m('bizeps', a, b, 7, .56, .42 * sg, .27, .42); m('trizeps', a, b, 7, .52, -.45 * sg, .3, .4); m('unterarme', b, c, 5.4, .36, 0, .28, .6);
+    if (M.schultern >= .35 && !dunkel) { z.c.globalAlpha *= M.schultern >= .6 ? 1 : .5; z.kreis(plus(a, [b[0] - a[0], b[1] - a[1]], .1), 6, ROT); z.c.globalAlpha /= M.schultern >= .6 ? 1 : .5; }
+    const u = [(c[0] - b[0]) / (len(b, c) || 1), (c[1] - b[1]) / (len(b, c) || 1)]; for (const q of [.5, .66, .82]) { const p = [mix(b[0], c[0], q), mix(b[1], c[1], q)], n = [-u[1], u[0]]; z.linie([plus(p, n, -3.4), plus(plus(p, n, 3.4), u, 1.5)], 1.1, dunkel ? GRAU : TINTE, 'butt'); }
+    z.kreis(plus(c, u, 1.5), 4.8, f, rand, 1.8);
+  }
+  function rumpf(z, g, M) {
+    const v = g.v, mi = plus([(g.H[0] + g.S[0]) / 2, (g.H[1] + g.S[1]) / 2], g.n, v ? 0 : -g.r * 2), st = [], N = 10, br = v ? [[13, 13], [11, 11], [15, 15], [18, 18], [14, 14]] : [[12, 9], [9, 9], [10, 11.5], [11, 13], [7.5, 8]];
+    for (let i = 0; i <= N; i++) { const q = i / N, p = [(1 - q) * (1 - q) * g.H[0] + 2 * q * (1 - q) * mi[0] + q * q * g.S[0], (1 - q) * (1 - q) * g.H[1] + 2 * q * (1 - q) * mi[1] + q * q * g.S[1]], d = [(1 - q) * (mi[0] - g.H[0]) + q * (g.S[0] - mi[0]), (1 - q) * (mi[1] - g.H[1]) + q * (g.S[1] - mi[1])], l = Math.hypot(d[0], d[1]) || 1, n = [d[1] / l, -d[0] / l], x = q * 4, j = Math.min(3, Math.floor(x)), y = (1 - Math.cos(Math.PI * (x - j))) / 2; st.push({ p, n, u: [d[0] / l, d[1] / l], hi: mix(br[j][0], br[j + 1][0], y), vo: mix(br[j][1], br[j + 1][1], y) }); }
+    const E = st[N], HD = dreh(E.u, -g.k * G), hals = plus(E.p, HD, 9), kopf = plus(E.p, HD, v ? 21 : 20); g.K = kopf; g.kd = HD;
+    glied(z, plus(E.p, E.u, -3), hals, 6, 5, HAUT, TINTE, 3.4); if (M.nacken >= .35) muskel(z, plus(E.p, E.u, -4), hals, 7, .4, v ? 0 : -.5, .4, v ? .8 : .6, M.nacken);
+    const re = st.map(s => plus(s.p, s.n, s.vo)), li = st.map(s => plus(s.p, s.n, -s.hi)).reverse(), c = z.c; c.beginPath(); const um = re.concat([plus(E.p, E.u, 3)], li, [plus(g.H, st[0].u, -8)]); for (let i = 0; i < um.length; i++) { const a = um[i], b = um[(i + 1) % um.length], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; i ? c.quadraticCurveTo(a[0], a[1], m[0], m[1]) : c.moveTo(m[0], m[1]); } c.closePath(); c.lineWidth = 2.2; c.strokeStyle = PAPIER; c.stroke(); c.fillStyle = TINTE; c.fill();
+    const fl = (id, i, quer, gr, dick) => { if (!(M[id] >= .35)) return; const s = st[i], q = plus(s.p, s.n, quer); c.globalAlpha *= M[id] >= .6 ? 1 : .5; z.oval(q, gr, dick, Math.atan2(s.u[1], s.u[0]), ROT); c.globalAlpha /= M[id] >= .6 ? 1 : .5; };
+    if (v) { for (const s of [-1, 1]) { fl('brust', 7, s * 7.5, 6, 6.2); fl('latissimus', 6, s * 14, 11, 3); fl('seite', 3, s * 9, 8, 2.6); fl('gesaess', 0, s * 7, 5, 5); } fl('bauch', 3, 0, 11, 4.6); fl('ruecken', 2, 0, 10, 3); }
+    else { fl('brust', 7, 8, 7.5, 4); fl('bauch', 3, 5.5, 11, 3.2); fl('latissimus', 6, -6.5, 10, 4.2); fl('ruecken', 3, -6, 10, 3); fl('seite', 3, 0, 9, 3.2); fl('gesaess', 0, -6.5, 7, 5.5); }
+    const g1 = st[1], ga = plus(g1.p, g1.n, g1.vo + .5), gb = plus(g1.p, g1.n, -g1.hi - .5); z.linie([ga, gb], 3.6, ROT, 'butt'); const kn = v ? plus(g1.p, g1.n, -4) : gb; const ty = y => Math.max(2.5, kn[1] - y); z.linie([kn, [kn[0] - 4, ty(7)], [kn[0] - (kn[1] < 16 ? 9 : 3), ty(14)]], 2.6, ROT); z.linie([kn, [kn[0] - 7, ty(5)], [kn[0] - (kn[1] < 13 ? 14 : 9), ty(11)]], 2.4, ROT);
+  }
+  function kopf(z, g) {
+    const c = z.c, d = g.kd; c.save(); c.translate(g.K[0], g.K[1]); c.rotate(Math.atan2(d[1], d[0]) - Math.PI / 2); const weg = (l, f, rand, rb) => { c.beginPath(); l.forEach((p, i) => i ? (p.length === 4 ? c.quadraticCurveTo(p[0], p[1], p[2], p[3]) : c.lineTo(p[0], p[1])) : c.moveTo(p[0], p[1])); c.closePath(); if (rand) { c.lineWidth = rb || 2; c.strokeStyle = rand; c.lineJoin = 'round'; c.stroke(); } c.fillStyle = f; c.fill(); };
+    if (g.v) {
+      weg([[-10.5, 3], [-14, 9], [-9, 8.5], [-9, 15], [-4, 11.5], [0, 17], [4, 11.5], [9, 15], [9, 8.5], [14, 9], [10.5, 3]], TINTE, PAPIER, 1.6); weg([[-9.5, 5], [-10, -4, -4, -11], [0, -12.5, 4, -11], [10, -4, 9.5, 5], [0, 12, -9.5, 5]], HAUT, TINTE, 2); weg([[-10, 6.5], [-9.5, -2, -4.5, -2.5], [0, 0, 4.5, -2.5], [9.5, -2, 10, 6.5], [0, 10, -10, 6.5]], ROT, TINTE, 1); weg([[-6.6, 1.8], [-2, .6], [-3, 2.8]], '#fff'); weg([[6.6, 1.8], [2, .6], [3, 2.8]], '#fff');
+      for (const s of [-1, 1]) weg([[s * 3.5, 7.5], [s * 10, 11, s * 9, 20], [s * 13.5, 11, s * 8, 6]], ROT, TINTE, 1.3);
+    } else {
+      weg([[-3, -8], [-14, -6], [-10.5, -1], [-16, 2], [-11, 5], [-14, 11], [-7, 10.5], [-6, 16], [0, 12.5], [6, 15], [7, 9], [9, 5], [0, 0]], TINTE, PAPIER, 1.6); weg([[-5, 2], [-5, -7, -1, -10], [3, -12.5, 7, -10.5], [9, -7, 9, -3], [11.5, -1.5, 9.4, 1], [10, 8, 4, 8.5], [-3, 8, -5, 2]], HAUT, TINTE, 2); weg([[-4, 7.5], [-2, 0, 2, -1.5], [6, -3.5, 11, -2], [11.5, 1, 10, 6], [6, 11, -4, 7.5]], ROT, TINTE, 1); weg([[4, 1.6], [9, .2], [8.4, 2.8]], '#fff'); weg([[3.5, 8], [9, 12, 5.5, 21], [13.5, 14, 9, 5.5]], ROT, TINTE, 1.3);
+    }
+    c.restore();
+  }
+  function male(c, g, S, M) {
+    const z = werkzeug(c); c.globalAlpha = g.al; if (S.hinten) S.hinten(z, g); const m = M || {};
+    if (g.v) { bein(z, g, 'F', m); bein(z, g, 'f', m); if (S.armhinten) { arm(z, g, 'A', m); arm(z, g, 'a', m); } rumpf(z, g, m); kopf(z, g); if (S.mitte) S.mitte(z, g); if (!S.armhinten) { arm(z, g, 'A', m); arm(z, g, 'a', m); } }
+    else { arm(z, g, 'A', m); bein(z, g, 'F', m); if (S.beinvorn === false) { bein(z, g, 'f', m); rumpf(z, g, m); } else { rumpf(z, g, m); bein(z, g, 'f', m); } kopf(z, g); if (S.mitte) S.mitte(z, g); arm(z, g, 'a', m); }
+    if (S.vorn) S.vorn(z, g); c.globalAlpha = 1;
+  }
+  /* Ausschnitt so wählen, dass die ganze Bewegung hineinpasst */
+  function rahmen(S) {
+    if (S.rahmen) return S.rahmen; let a = 1e9, b = -1e9, u = 0, o = -1e9; S.tief = 1e9; const nimm = (p, r) => { a = Math.min(a, p[0] - r); b = Math.max(b, p[0] + r); u = Math.min(u, p[1] - r); S.tief = Math.min(S.tief, p[1] - r); o = Math.max(o, p[1] + r); }, D = dauer(S);
+    for (let i = 0; i < 24; i++) { const g = lage(S, D * i / 24); for (const k of ['a', 'A', 'f', 'F']) g[k].forEach(p => nimm(p, 9)); nimm(g.H, 13); nimm(g.S, 14); nimm(plus(g.S, dreh(g.u, -g.k * G), 20), 17); for (const k of ['f', 'F']) nimm(plus(g[k][2], g['z' + k], FU), 2); }
+    for (const q of S.box || []) nimm(q, 0); if (S.schweb) return S.rahmen = [a - 4, S.tief - 16, b + 4, o + 4]; return S.rahmen = [a - 4, Math.max(-7, u - 4), b + 4, o + 4];
+  }
+  /* ---------- Bausteine ---------- */
+  const STEH = T(0, 6), MITTE = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], hd = g => g.a[2], ps = u => Math.sin(u * 2 * Math.PI), TIEF = { d: [1150, 850], h: [200, 260] }, RUHE = { d: [1000], h: [3000], atem: 1 };
+  const nacken = g => plus(plus(g.S, g.n, -9), g.u, 3);
+  const hocke = (oben, unten, o) => Object.assign({ p: [P(0, 91, 3, oben, STEH), P(-26, 36, 36, unten, STEH)] }, TIEF, o);
+  const klimm = (o, u) => Object.assign({ p: [P(-4, 96, 2, T(0, 205), W(-4, 14)), P(-5, 144, -5, T(0, 205), W(-4, 24), { k: -8 })], d: [900, 1200], h: [250, 250], hinten: z => z.reck(0, 205) }, o || {}, u || {});
+  const BANK0 = { f: T(36, 6), A: undefined }, bankP = (a, t, hy, o) => P(0, hy || 52, t || -90, a, T(36, 6), Object.assign({ k: -4 }, o));
+  const LIEGE = { o: [-47, 43, [2, 60]], u: [-43, 20, [8, 19]] }, FUSSR = { z: -62 };
+  const stuetz = (hand, o, fy) => { fy = fy || 0; const k = (sx, sy) => { const ax = -130, ay = 14 + fy, l = Math.hypot(sx - ax, sy - ay); return [sx + (ax - sx) * RU / l, sy + (ay - sy) * RU / l]; }, a = k(2, 60), b = k(8, 19); return Object.assign({ p: [P(a[0], a[1], [2, 60], hand, T(-130, 14 + fy), { z: -62, k: -22 }), P(b[0], b[1], [8, 19], hand, T(-130, 14 + fy), { z: -62, k: -22 })], d: [1100, 750], h: [200, 180] }, o); };
+  const HAENGE = (bein, m) => P(-4, 96, 2, T(0, 205), bein, m), reck = { hinten: z => z.reck(0, 205) };
+  const VORN = { v: 1 }, standV = (a, o) => P(0, 91, 0, a, T(11, 6), o);
+  /* Laufen: Oberschenkel und Knie über einen Schrittzyklus, weich verbunden */
+  const TAB = (l, u) => { const n = l.length, x = ((u % 1) + 1) % 1 * n, i = Math.floor(x), t = x - i, p = k => l[(i + k + n) % n], a = p(-1), b = p(0), c = p(1), d = p(2); return .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t); };
+  const laufe = (ob, kn, o) => { o = o || {}; const sw = o.arm == null ? 42 : o.arm, be = o.ellbogen == null ? 88 : o.ellbogen; return ph => P(0, 90, o.t == null ? 8 : o.t, o.a || V(-sw * Math.cos(2 * Math.PI * ph) + 5, be), V(TAB(ob, ph), TAB(kn, ph)), { A: o.A || o.a || V(sw * Math.cos(2 * Math.PI * ph) + 5, be), F: V(TAB(ob, ph + .5), TAB(kn, ph + .5)), k: o.k || 0 }); };
+  const SPRINT = [[34, 2, -26, -14, 38, 66], [14, 20, 12, 92, 112, 66]], JOG = [[26, 4, -20, -10, 26, 40], [12, 22, 14, 68, 84, 44]], GEH = [[24, 6, -16, -14, 14, 30], [4, 10, 8, 40, 52, 20]];
+  const spuren = (z, g, n, v) => { for (let i = 0; i < 4; i++) { const x = 78 - ((g.ph * n + i / 4) % 1) * 170; z.linie([[x, 0], [x + 14, 0]], 2.4, GRAU); } if (v) for (const [y, l, q] of [[118, 26, .1], [92, 34, .5], [66, 22, .8]]) { const x = -52 - ((g.ph * 2 + q) % 1) * 26; z.linie([[x, y], [x - l, y]], 2, HELL); } };
+  const boden = { breit: 1 };
+  const SITZ = (x1, x2, y, lehne) => z => { z.bank(x1, x2, y); if (lehne) z.polster(lehne[0], lehne[1]); };
+  const KNIE = (hx, hy) => T(-42 + hx, 8), rad = (g, r) => [30 + Math.cos(g) * r, 44 + Math.sin(g) * r];
+  const wurf = (g, von, nach, i1, i2) => g.i === i1 ? MITTE(von, von).map((q, k) => mix(q, nach[k], g.ph)) : null;
+  const GRIFF = (x, y) => z => z.linie([[x, 0], [x, y - 2]], 3, HELL, 'butt');
+
+  /* ---------- Alle Übungen ---------- */
+  const SZ = {
+    // Beine
+    kniebeuge: hocke(R(-9, 2, { s: [.8, .8] }), R(-9, 2, { s: [.8, .8] }), { vorn: (z, g) => z.scheibe(nacken(g)) }),
+    frontkniebeuge: hocke(V(86, 158), V(80, 160), { mitte: (z, g) => z.scheibe(plus(plus(g.S, g.n, 10), g.u, 2)) }),
+    goblet: hocke(R(15, -14), R(17, -12), { mitte: (z, g) => z.hantel(plus(hd(g), [0, 1], -4), 90, 8) }),
+    hackenschmidt: { p: [P(-12, 84, -18, V(30, 130), T(26, 8), { z: 12 }), P(0, 47, -18, V(30, 130), T(26, 8), { z: 12 })], ...TIEF, hinten: (z, g) => { z.linie([[-52, 150], [-4, 2]], 5, HELL, 'butt'); z.polster(plus(plus(g.H, g.n, -14), g.u, -6), plus(plus(g.S, g.n, -14), g.u, 8), 7); z.klotz(14, 34, 3); } },
+    beinpresse: { p: [P(-10, 34, -52, T(-4, 14), T(53, 86), { z: 130, k: 16 }), P(-10, 34, -52, T(-4, 14), T(24, 62), { z: 130, k: 16 })], ...TIEF, hinten: z => { z.polster([-20, 24], [-66, 62], 8); z.polster([-22, 20], [6, 18], 7); z.linie([[-20, 2], [96, 122]], 4, HELL, 'butt'); }, vorn: (z, g) => { const f = plus(g.f[2], [.77, .64], 7), q = [-.64, .77]; z.linie([plus(f, q, -14), plus(f, q, 24)], 6, TINTE, 'butt'); z.scheibe(plus(plus(f, q, 6), [.77, .64], 15), 13); }, box: [[92, 118]] },
+    beinstrecker: { p: [P(0, 52, -10, T(-4, 42), V(84, 84)), P(0, 52, -10, T(-4, 42), V(84, 6))], d: [800, 1100], hinten: SITZ(-16, 36, 42, [[-16, 46], [-28, 96]]), vorn: (z, g) => z.kreis(plus(MITTE(g.f[2], g.f[2]), dreh([(g.f[2][0] - g.f[1][0]) / 42, (g.f[2][1] - g.f[1][1]) / 42], 90 * G), 9), 6, GRAU, TINTE) },
+    beinbeuger: { p: [P(0, 54, 90, T(62, 34), W(0, 4), { k: -20 }), P(0, 54, 90, T(62, 34), W(0, 112), { k: -20 })], d: [800, 1200], hinten: z => z.bank(-46, 64, 44), vorn: (z, g) => z.kreis(plus(g.f[2], dreh([(g.f[2][0] - g.f[1][0]) / 42, (g.f[2][1] - g.f[1][1]) / 42], -90 * G), 9), 6, GRAU, TINTE) },
+    rdl: { p: [P(0, 91, 0, T(9, 86), STEH), P(-24, 82, 74, T(12, 44), STEH, { k: -18 })], ...TIEF, vorn: (z, g) => z.scheibe(hd(g)) },
+    kreuzheben: { p: [P(-24, 54, 56, T(11, 20), STEH, { k: -14 }), P(0, 91, -2, T(9, 86), STEH)], d: [900, 1000], h: [350, 250], vorn: (z, g) => z.scheibe(hd(g), 19) },
+    einbein_rdl: { p: [P(0, 91, 0, V(4, 2), STEH, { F: V(-6, 10), Z: -30 }), P(-10, 88, 82, V(2, 2), STEH, { F: V(-86, 6), k: -14 })], ...TIEF, vorn: (z, g) => z.hantel(plus(hd(g), [0, 1], -2), 0) },
+    hipthrust: { p: [P(-12, 16, [-52, 46], R(36, -20), T(40, 6), { k: 10 }), P(0, 43, [-52, 46], R(44, 0), T(40, 6), { k: 24 })], d: [800, 1000], h: [200, 500], hinten: z => z.klotz(-84, 30, 38), vorn: (z, g) => z.scheibe(plus(plus(g.H, g.n, 14), g.u, -3), 15) },
+    bruecke: { p: [P(0, 12, -90, T(7, 4, { e: -1 }), T(36, 6)), P(-4, 38, [-50, 12], T(7, 4, { e: -1 }), T(36, 6), { k: 24 })], d: [700, 900], h: [200, 900] },
+    bruecke_ein: { p: [P(0, 12, -90, T(7, 4, { e: -1 }), T(36, 6), { F: V(110, 4), Z: 130 }), P(-4, 38, [-50, 12], T(7, 4, { e: -1 }), T(36, 6), { k: 24, F: V(122, 4), Z: 140 })], d: [700, 900], h: [200, 600] },
+    ausfallschritte: { p: [P(-3, 79, 2, V(0, 4), T(38, 6), { F: T(-46, 17), Z: -62 }), P(-2, 48, 4, V(0, 4), T(38, 6), { F: T(-46, 17), Z: -62 })], ...TIEF, vorn: (z, g) => z.hantel(plus(hd(g), [0, 1], -2), 0) },
+    bulgarisch: { p: [P(2, 84, 6, V(0, 4), T(26, 6), { F: T(-48, 50), Z: 200 }), P(-4, 50, 16, V(0, 4), T(26, 6), { F: T(-48, 50), Z: 200 })], ...TIEF, hinten: z => z.bank(-78, -40, 42), vorn: (z, g) => z.hantel(plus(hd(g), [0, 1], -2), 0) },
+    stepups: { p: [P(6, 84, 14, V(0, 6), T(36, 46), { F: T(-12, 10), Z: -30 }), P(32, 130, 2, V(0, 4), T(36, 46), { F: T(28, 48) })], d: [900, 1000], hinten: z => z.klotz(14, 46, 40), vorn: (z, g) => z.hantel(plus(hd(g), [0, 1], -2), 0) },
+    waden: { p: [P(2, 93, 0, V(0, 3), T(0, 11), { z: 18 }), P(8, 117, 0, V(0, 3), T(8, 31), { z: -52 })], d: [900, 1300], h: [500, 500], hinten: z => z.klotz(8, 30, 12), vorn: (z, g) => z.hantel(plus(hd(g), [0, 1], -2), 0) },
+    wadensitz: { p: [P(0, 52, 2, T(30, 62), T(40, 9), { z: 14 }), P(0, 52, 2, T(32, 72), T(45, 24), { z: -50 })], d: [900, 1300], h: [500, 500], hinten: z => { z.bank(-22, 22, 41); z.klotz(46, 26, 10); }, vorn: (z, g) => z.scheibe(plus(g.f[1], [0, 1], 14), 11) },
+    kniebeugen: hocke(W(8, 12), V(86, 4)),
+    kosaken: { v: 1, p: [P(-6, 79, 0, W(40, -125, [.8, .8]), T(46, 6), { F: T(-58, 6) }), P(28, 36, 12, W(52, 118, [.8, .8]), T(46, 6, { s: [.74, .8] }), { F: T(-58, 6) })], ...TIEF },
+    pistol_box: { p: [P(0, 90, 2, V(70, 6), STEH, { F: V(22, 6) }), P(-34, 52, 30, V(88, 4), STEH, { F: V(84, 6) })], ...TIEF, hinten: z => z.bank(-62, -18, 41) },
+    pistol: { p: [P(0, 90, 2, V(70, 6), STEH, { F: V(22, 6) }), P(-26, 32, 40, V(92, 4), STEH, { F: V(88, 2) })], ...TIEF },
+    nordic: { knie: [0, 7], p: [P(0, 50, 2, V(50, 125), T(-42, 9), { z: 200 }), P(34, 34, 58, V(64, 110), T(-42, 9), { z: 200, k: -16 })], d: [2600, 1100], h: [250, 150], e: 'ls', hinten: z => z.polster([-52, 18], [-34, 18], 9) },
+    wandsitz: { p: [P(0, 50, 0, V(6, 6), T(43, 6))], ...RUHE, hinten: z => z.wand(-13) },
+    // Brust
+    bankdruecken: { p: [bankP(T(-50, 109)), bankP(T(-38, 69))], ...TIEF, hinten: z => z.bank(-78, 12, 41), vorn: (z, g) => z.scheibe(hd(g)) },
+    schraegbank: { p: [bankP(R(8, 56), -56, 50), bankP(R(18, 15), -56, 50)], ...TIEF, hinten: z => { z.bank(-14, 18, 39); z.polster([-12, 40], [-64, 74], 8); z.linie([[-44, 58], [-44, 0]], 4, GRAU, 'butt'); }, vorn: (z, g) => z.scheibe(hd(g)) },
+    kh_bank: { p: [bankP(T(-52, 109)), bankP(T(-44, 62))], ...TIEF, hinten: z => z.bank(-78, 12, 41), vorn: (z, g) => z.hantelEnde(hd(g)) },
+    kh_schraeg: { p: [bankP(R(8, 56), -56, 50), bankP(R(14, 10), -56, 50)], ...TIEF, hinten: z => { z.bank(-14, 18, 39); z.polster([-12, 40], [-64, 74], 8); z.linie([[-44, 58], [-44, 0]], 4, GRAU, 'butt'); }, vorn: (z, g) => z.hantelEnde(hd(g)) },
+    brustpresse: { box: [[-52, 150]], p: [P(0, 52, -8, R(16, -8), T(38, 6)), P(0, 52, -8, R(55, -4), T(38, 6))], d: [850, 1100], hinten: (z, g) => { z.bank(-18, 26, 41); z.polster([-18, 46], [-28, 110], 8); z.linie([[6, 148], plus(hd(g), [0, 1], 8)], 5, HELL); z.turm(-46, 148); z.linie([[-46, 148], [6, 148]], 5, HELL); }, vorn: (z, g) => z.linie([plus(hd(g), [0, 1], 10), plus(hd(g), [0, 1], -9)], 4.5, TINTE) },
+    fliegende: { v: 1, box: [[0, 192]], p: [P(0, 90, 0, W(84, 16), T(20, 6)), P(0, 90, 0, T(5, 98, { s: [.9, .95] }), T(20, 6))], d: [1000, 1200], hinten: (z, g) => { for (const [s, k] of [[1, 'a'], [-1, 'A']]) { z.turm(s * 104, 186); z.kabel([s * 104, 186], g[k][2]); } } },
+    butterfly: { v: 1, p: [P(0, 52, 0, W(88, 78, [.95, .9]), T(26, 6, { s: [.5, 1] })), P(0, 52, 0, W(88, 84, [-.3, .95]), T(26, 6, { s: [.5, 1] }))], d: [1000, 1300], hinten: z => { z.kasten(-15, 40, 30, 82, HELL); z.bank(-24, 24, 42); }, vorn: (z, g) => { for (const k of ['a', 'A']) z.linie([g[k][1], g[k][2]], 3.2, TINTE); } },
+    liegestuetze: stuetz(T(0, 4)), liegestuetz_fuss: stuetz(T(0, 4), { hinten: z => z.bank(-156, -104, 42) }, 36),
+    liegestuetz_knie: { p: [P(-36, 36, [2, 60], T(0, 4), T(-111, 24), { z: 130, k: -18 }), P(-34, 25, [12, 20], T(0, 4), T(-116, 27), { z: 130, k: -18 })], d: [1100, 750] },
+    liegestuetz_ring: { p: [P(-47, 53, [2, 76], T(0, 19), T(-130, 14), { z: -62, k: -20 }), P(-43, 29, [8, 34], T(0, 19), T(-130, 14), { z: -62, k: -20 })], d: [1200, 850], vorn: (z, g) => z.ringe(hd(g), 150), box: [[0, 130]] },
+    liegestuetz_archer: { v: 1, p: [P(0, 36, 0, T(44, 4), T(9, 7, { s: [.38, .4] }), { A: T(-44, 4), rs: .42 }), P(22, 16, 0, T(46, 4), T(24, 7, { s: [.3, .3] }), { A: T(-44, 4), F: T(4, 7, { s: [.38, .4] }), rs: .3 })], d: [1100, 850] },
+    liegestuetz_klatsch: { p: [P(-43, 20, [8, 19], T(0, 4), T(-130, 14), { z: -62, k: -20 }), P(-47, 45, [2, 62], T(0, 5), T(-130, 14), { z: -62, k: -20 }), P(-46, 54, [1, 78], T(3, 27), T(-130, 14), { z: -62, k: -20 }), P(-47, 45, [2, 62], T(0, 5), T(-130, 14), { z: -62, k: -20 })], d: [260, 200, 200, 620], h: [120, 0, 40, 0], e: 'iaisi' },
+    diamond: stuetz(T(3, 4)),
+    dips: { p: [P(-6, 99, [4, 150], T(0, 95), V(-6, 92), { k: 4 }), P(-16, 62, [10, 108], T(0, 95), V(-16, 82), { k: -4 })], ...TIEF, hinten: z => z.barren(-44, 44, 92) },
+    // Rücken
+    rudern: { p: [P(-20, 80, 62, T(20, 46), STEH, { k: -16 }), P(-20, 80, 60, T(4, 82), STEH, { k: -16 })], d: [750, 1000], vorn: (z, g) => z.scheibe(hd(g)) },
+    tbar: { p: [P(-22, 78, 58, T(20, 44), STEH, { k: -16 }), P(-22, 78, 54, T(8, 76), STEH, { k: -16 })], d: [750, 1000], vorn: (z, g) => { const h = hd(g), q = plus(h, [(h[0] + 84) / len(h, [-84, 4]), (h[1] - 4) / len(h, [-84, 4])], 22); z.linie([[-84, 4], q], 3.6, TINTE); z.scheibe(plus(h, [(h[0] + 84) / len(h, [-84, 4]), (h[1] - 4) / len(h, [-84, 4])], 14), 13); } },
+    kabelrudern: { p: [P(0, 28, 20, R(56, -4), T(76, 24), { z: 74 }), P(0, 28, -8, R(18, -30), T(76, 24), { z: 74 })], d: [850, 1100], hinten: (z, g) => { z.bank(-20, 30, 17); z.turm(128, 120); z.kabel([128, 58], hd(g)); z.linie([[84, 10], [90, 44]], 5, TINTE); } },
+    kh_rudern: { p: [P(-16, 84, 78, T(34, 40), T(-20, 6), { A: T(44, 52), F: T(-58, 56), Z: 190, k: -14 }), P(-16, 84, 78, T(6, 78), T(-20, 6), { A: T(44, 52), F: T(-58, 56), Z: 190, k: -14 })], d: [750, 1000], hinten: z => z.bank(-64, 62, 48), vorn: (z, g) => z.hantel(hd(g), 0) },
+    latzug: { box: [[74, 212]], p: [P(0, 52, -6, T(14, 158), T(36, 6)), P(0, 52, -14, T(10, 108), T(36, 6), { k: -6 })], d: [850, 1200], hinten: (z, g) => { z.bank(-16, 20, 41); z.kabel([14, 208], hd(g)); z.linie([[70, 0], [70, 208], [14, 208]], 5, HELL, 'butt'); z.linie([[70, 66], [34, 66]], 5, HELL); z.kreis([30, 66], 6, TINTE); z.kreis([14, 208], 5, TINTE); z.kasten(63, 14, 14, 34, GRAU); }, vorn: (z, g) => z.kreis(hd(g), 4, TINTE) },
+    latzug_eng: null,
+    klimmzuege: klimm(), chinups: klimm({ p: [P(-4, 96, 2, T(0, 205), W(-4, 14)), P(-8, 145, -3, T(0, 205), W(2, 30), { k: -8 })] }), klimm_negativ: klimm({ d: [450, 4200], h: [150, 300], e: 'al' }),
+    klimm_band: klimm({ p: [P(-4, 96, 2, T(0, 205), W(2, 20), { F: W(4, 24) }), P(-5, 144, -5, T(0, 205), W(8, 34), { F: W(10, 38), k: -8 })], vorn: (z, g) => { const s = plus(g.f[2], [0, -1], 6); z.linie([[2, 203], s], 3.4, ROT); } }),
+    klimm_l: klimm({ p: [P(-6, 97, 0, T(0, 205), W(88, 2), { z: 78 }), P(-8, 144, -4, T(0, 205), W(90, 2), { z: 78, k: -8 })] }),
+    klimm_hoch: klimm({ p: [P(-4, 96, 2, T(0, 205), W(-4, 14)), P(-20, 152, -10, T(0, 205), W(4, 30), { k: -6 })], d: [480, 1200], e: 'as' }),
+    austral: { p: [P(47.7, 27, [-3, 38], T(12, 95), T(132, 8), { z: 82, k: 8 }), P(63, 53, [15, 79], T(12, 95), T(132, 8), { z: 82, k: 8 })], d: [850, 1200], hinten: z => z.reck(12, 95, 74) },
+    ueberzuege: { box: [[98, 202]], p: [P(-14, 86, 24, V(128, 8), STEH), P(-10, 89, 12, V(22, 8), STEH)], d: [900, 1200], hinten: (z, g) => { z.turm(92, 196); z.kabel([92, 196], hd(g)); }, vorn: (z, g) => z.kreis(hd(g), 4, TINTE) },
+    hyperext: { p: [P(0, 66, 48, W(64, 128), T(-64, 9), { z: -38 }), P(0, 66, 122, W(64, 128), T(-64, 9), { z: -38 })], d: [1100, 1000], hinten: z => { z.linie([[-70, 2], [6, 56]], 5, HELL, 'butt'); z.linie([[6, 56], [6, 0]], 5, HELL, 'butt'); z.polster([-14, 44], [4, 60], 9); z.kreis([-62, 22], 5, TINTE); } },
+    superman: { p: [P(0, 12, 90, W(172, 2), W(0, 2), { z: 170, k: -8 }), P(0, 12, 78, W(178, 2), W(-16, 2), { z: 150, r: -8, k: -14 })], d: [700, 900], h: [250, 1500] },
+    haengen: { p: [HAENGE(W(-4, 12))], ...RUHE, hinten: z => z.reck(0, 205) },
+    shrugs: { v: 1, p: [standV(W(8, 2), { q: 0 }), standV(W(6, 4), { q: 9 })], d: [600, 900], h: [200, 400], vorn: (z, g) => { for (const k of ['a', 'A']) z.hantelEnde(plus(g[k][2], [0, 1], -3)); } },
+    muscle_up: null, muscle_band: null,
+    fl_hock: { p: [P(18, 160, [-34, 160], T(0, 205), W(128, 140), { k: 10 })], ...RUHE, schweb: 1, hinten: z => z.reck(0, 205, 84) }, fl_weit: { p: [P(18, 160, [-34, 160], T(0, 205), W(90, 92), { k: 10 })], ...RUHE, schweb: 1, hinten: z => z.reck(0, 205, 84) },
+    fl_ein: { p: [P(18, 160, [-34, 160], T(0, 205), W(0, 0), { F: W(124, 138), k: 10 })], ...RUHE, schweb: 1, hinten: z => z.reck(0, 205, 84) }, front_lever: { p: [P(18, 160, [-34, 160], T(0, 205), W(0, 0), { k: 10 })], ...RUHE, schweb: 1, hinten: z => z.reck(0, 205, 84) },
+    // Schultern
+    schulterdruecken: { p: [P(0, 91, -4, T(11, 148), STEH), P(0, 91, 0, T(3, 199), STEH)], d: [900, 1100], vorn: (z, g) => z.scheibe(hd(g), 15) },
+    kh_schulter: { v: 1, p: [standV(W(78, 98)), standV(W(166, 12))], d: [900, 1100], vorn: (z, g) => { for (const k of ['a', 'A']) z.hantel(g[k][2], 0); } },
+    arnold: { v: 1, p: [standV(W(30, 138, [.55, 1])), standV(W(82, 96)), standV(W(166, 12)), standV(W(82, 96))], d: [650, 650, 750, 750], h: [200, 0, 200, 0], e: 'iaia', vorn: (z, g) => { for (const k of ['a', 'A']) z.hantel(g[k][2], 0); } },
+    seitheben: { v: 1, p: [standV(W(8, 6)), standV(W(88, 10))], d: [850, 1200], vorn: (z, g) => { for (const k of ['a', 'A']) z.hantelEnde(g[k][2]); } },
+    seit_kabel: { v: 1, p: [standV(W(-10, 4), { A: W(44, -98) }), standV(W(86, 10), { A: W(44, -98) })], d: [850, 1200], hinten: z => z.turm(-74, 120), vorn: (z, g) => { z.kabel([-74, 12], hd(g)); z.kreis([-74, 12], 4, TINTE); } },
+    reverse_fly: { v: 1, p: [P(0, 52, 0, W(84, 6, [-.12, -.25]), T(26, 6, { s: [.5, 1] })), P(0, 52, 0, W(86, 6), T(26, 6, { s: [.5, 1] }))], d: [850, 1200], h: [200, 300], hinten: z => z.bank(-24, 24, 42), vorn: (z, g) => { for (const k of ['a', 'A']) z.linie([plus(g[k][2], [0, 1], 8), plus(g[k][2], [0, 1], -8)], 4, TINTE); } },
+    facepulls: { box: [[118, 176]], p: [P(-6, 90, -2, T(42, 158), STEH), P(-6, 90, -6, T(8, 166, { s: [.7, .8] }), STEH)], d: [800, 1100], h: [200, 400], hinten: (z, g) => { z.turm(112, 172); z.kabel([112, 172], hd(g)); } },
+    pike: { p: [P(-14, 90, [27, 59], T(44, 4), T(-50, 12), { z: -40, k: 4 }), P(15, 68, [53, 34], T(44, 4), T(-50, 12), { z: -52, k: -6 })], d: [1100, 850] },
+    pike_hoch: { p: [P(0, 114, [20, 62], T(24, 4), T(-58, 54), { z: -46, k: 4 }), P(20, 88, [35, 41], T(24, 4), T(-58, 54), { z: -50, k: -6 })], d: [1100, 850], hinten: z => z.klotz(-86, 40, 40) },
+    handstand: { p: [P(1, 113, 180, T(4, 4), T(-3, 199), { z: 100, k: -22 })], ...RUHE, hinten: z => z.wand(-14) }, handstand_druck: { p: [P(1, 113, 180, T(4, 4), T(-3, 199), { z: 100, k: -22 }), P(1, 90, [-7, 39], T(4, 4), T(-3, 175), { z: 100, k: -6 })], d: [1300, 950], hinten: z => z.wand(-14) },
+    hs_frei: { f: ph => P(1 + ps(ph) * 2, 113, 180 + ps(ph) * 2, T(0, 4), T(ps(ph + .1) * 5, 199), { z: 95, k: -20 }), ms: 2600 }, hs_tippen: { v: 1, p: [0, 1, 0, 2].map(i => P(i === 1 ? 6 : i === 2 ? -6 : 0, 116, 180, i === 1 ? W(62, 150, [.8, .9]) : T(-17, 4), W(4, 0), { A: i === 2 ? W(62, 150, [.8, .9]) : T(17, 4), k: 0 })), d: [380, 380, 380, 380], h: [200, 160, 200, 160] },
+    planche_lehne: { p: [P(-27, 42, [24, 54], T(0, 4), T(-112, 14), { z: -62, k: -14 })], ...RUHE }, planche_hock: { p: [P(-28, 60, [22, 56], T(0, 4), W(132, 138), { k: -18 })], ...RUHE },
+    kraehe: { p: [P(-24, 62, [18, 42], T(6, 4), T(-44, 12), { k: -24, z: -60 }), P(-22, 74, [22, 47], T(6, 4), W(128, 140), { k: -26 })], d: [1200, 1000], h: [400, 2200] },
+    // Bizeps und Trizeps
+    bizeps: { p: [P(0, 91, 0, W(2, 6), STEH), P(0, 91, -3, W(12, 132), STEH)], d: [800, 1200], vorn: (z, g) => z.scheibe(hd(g), 14) },
+    szcurls: null, reversecurls: null,
+    hammer: { p: [P(0, 91, 0, W(2, 6), STEH), P(0, 91, -2, W(10, 130), STEH)], d: [800, 1200], vorn: (z, g) => { const [, e, h] = g.a; z.hantel(h, Math.atan2(h[1] - e[1], h[0] - e[0]) / G + 90); } },
+    kabelcurls: { p: [P(0, 91, 0, W(4, 8), STEH), P(0, 91, -3, W(12, 128), STEH)], d: [800, 1200], hinten: (z, g) => { z.turm(78, 120); z.kabel([72, 8], hd(g)); }, vorn: (z, g) => z.kreis(hd(g), 4, TINTE) },
+    schraegcurls: { p: [P(0, 50, -42, V(-6, 4), T(40, 6)), P(0, 50, -42, V(0, 128), T(40, 6))], d: [800, 1300], hinten: z => { z.bank(-14, 20, 39); z.polster([-12, 42], [-52, 88], 8); z.linie([[-34, 66], [-34, 0]], 4, GRAU, 'butt'); }, vorn: (z, g) => z.hantel(hd(g), 0) },
+    scott: { p: [P(-16, 52, 14, V(44, 8), T(14, 6)), P(-16, 52, 10, V(44, 122), T(14, 6))], d: [800, 1300], hinten: z => { z.bank(-34, 4, 41); z.polster([8, 96], [36, 66], 9); z.linie([[26, 74], [26, 0]], 5, GRAU, 'butt'); }, vorn: (z, g) => z.scheibe(hd(g), 12) },
+    konzentration: { p: [P(-10, 52, 42, V(8, 4), T(34, 6), { F: T(20, 8), A: T(28, 52) }), P(-10, 52, 40, V(10, 122), T(34, 6), { F: T(20, 8), A: T(28, 52) })], d: [800, 1200], hinten: z => z.bank(-34, 10, 41), vorn: (z, g) => z.hantel(hd(g), 0) },
+    trizeps: { box: [[70, 200]], p: [P(-4, 90, 8, W(8, 104), STEH), P(-4, 90, 8, W(6, 6), STEH)], d: [700, 1000], h: [200, 300], hinten: (z, g) => { z.turm(64, 196); z.linie([[64, 196], [30, 196]], 5, HELL); z.kabel([30, 196], hd(g)); }, vorn: (z, g) => z.kreis(hd(g), 4, TINTE) },
+    ueberkopf: { p: [P(0, 91, 4, W(172, 116), STEH), P(0, 91, 2, W(174, 8), STEH)], d: [900, 1200], vorn: (z, g) => z.hantelEnde(hd(g)) },
+    stirndruecken: { p: [bankP(W(96, 4)), bankP(W(100, 98))], ...TIEF, hinten: z => z.bank(-78, 12, 41), vorn: (z, g) => z.scheibe(hd(g), 12) },
+    engesbank: null,
+    bankdips: { p: [P(8, 52, [-8, 103], T(-16, 48), T(90, 8), { z: 74 }), P(8, 24, [-10, 72], T(-16, 48), T(90, 8), { z: 74 })], ...TIEF, hinten: z => z.bank(-52, -8, 44) },
+    ringdips: { p: [P(-4, 99, [3, 150], T(0, 95), V(-6, 70)), P(-14, 64, [8, 110], T(0, 95), V(-16, 70))], ...TIEF, vorn: (z, g) => z.ringe(hd(g), 214), box: [[0, 200]] },
+    // Bauch
+    bauch: { box: [[44, 206]], p: [P(-10, 48, 14, K(6, 12), T(-52, 9), { z: 200, r: 2 }), P(-16, 46, 76, K(6, 12), T(-52, 9), { z: 200, r: 13, k: 20 })], d: [900, 1100], h: [200, 350], hinten: (z, g) => { z.turm(84, 200); z.linie([[84, 200], [44, 200]], 5, HELL); z.kabel([44, 200], hd(g)); } },
+    plank: { p: [P(-50, 31, [0, 37], T(28, 5), T(-134, 14), { z: -62, k: -14 })], ...RUHE },
+    hollow: { p: [P(0, 11, -80, W(168, 2), V(103, 2), { r: 6, k: 14, z: 130 })], ...RUHE },
+    crunches: { p: [P(0, 12, -90, K(-9, 3, { s: [.85, .85] }), T(40, 6), { k: 6 }), P(0, 12, -64, K(-9, 3, { s: [.85, .85] }), T(40, 6), { k: 16, r: 10 })], d: [800, 1000], h: [200, 350] },
+    deadbug: { p: [P(0, 12, -90, W(90, 2), W(90, 88)), P(0, 12, -90, W(168, 2), W(90, 88), { A: W(90, 2), F: W(8, 4) }), P(0, 12, -90, W(90, 2), W(90, 88)), P(0, 12, -90, W(90, 2), W(8, 4), { A: W(168, 2), F: W(90, 88) })], d: [1100, 900, 1100, 900], h: [150, 250, 150, 250] },
+    knieheben: { p: [HAENGE(W(-2, 6)), P(4, 97, -8, T(0, 205), W(112, 112), { r: 7, k: 10 })], d: [800, 1100], hinten: z => z.reck(0, 205) }, beinheben: { p: [HAENGE(W(-2, 2), { z: -60 }), P(4, 97, -6, T(0, 205), W(94, 2), { r: 6, z: 60 })], d: [900, 1300], hinten: z => z.reck(0, 205) },
+    lsitz_hock: { p: [P(-4, 42, [0, 94], T(2, 38), W(122, 130))], ...RUHE, hinten: z => z.barren(-20, 24, 34) }, lsitz: { p: [P(-4, 42, [-2, 94], T(2, 38), V(91, 0), { z: 60 })], ...RUHE, hinten: z => z.barren(-20, 24, 34) }, vsitz: { p: [P(6, 44, [-12, 92], T(2, 38), V(138, 0), { z: 110 })], ...RUHE, hinten: z => z.barren(-20, 24, 34) },
+    abroller: { knie: [0, 7], p: [P(-2, 50, [42, 60], T(48, 12), T(-42, 9), { z: 200, r: 5, k: 4 }), P(33, 34, [84, 27], T(133, 12), T(-42, 9), { z: 200, r: 1, k: -6 })], d: [1700, 1300], h: [250, 200], vorn: (z, g) => { z.kreis(plus(hd(g), [0, 1], -2), 9, null, TINTE, 4); z.kreis(plus(hd(g), [0, 1], -2), 3, TINTE); } },
+    radfahrer: { f: ph => { const q = Math.cos(2 * Math.PI * ph); return P(0, 13, -68 + Math.abs(q) * 4, K(-9, 3, { s: [.85, .85] }), W(71 + q * 38, 64 + q * 48), { F: W(71 - q * 38, 64 - q * 48), r: 9, k: 14 }); }, ms: 2200 },
+    bergsteiger: { f: ph => { const q = Math.max(0, ps(ph)), w = Math.max(0, -ps(ph)); return P(-47, 46, [3, 60], T(0, 4), q > .01 ? T(-130 + q * 88, 14 + Math.sin(Math.PI * Math.min(1, q)) * 6 + q * 8) : T(-130, 14), { F: w > .01 ? T(-126 + w * 88, 16 + w * 8) : T(-126, 16), z: -62, Z: -62, k: -18 }); }, ms: 1000 },
+    seitstuetz: { v: 1, p: [P(-52, 42, 75, T(25, 6, { e: -1 }), W(1, 0), { A: W(90, 2), k: -6 })], ...RUHE },
+    // Golf
+    medball_rot: { v: 1, box: [[122, 0]], p: [P(-10, 78, -6, T(-36, 84), T(24, 6), { A: T(-44, 84), F: T(-30, 6) }), P(10, 84, 6, T(66, 114, { e: -1 }), T(24, 6), { A: T(54, 110), F: T(-30, 8) }), P(10, 84, 4, T(60, 106, { e: -1 }), T(24, 6), { A: T(50, 102), F: T(-30, 8) })], d: [300, 420, 900], h: [380, 0, 300], e: 'ias', hinten: z => z.wand(112), vorn: (z, g) => { const m = MITTE(g.a[2], g.A[2]); z.ball(g.i === 1 ? [mix(m[0], 98, Math.min(1, g.ph * 1.15)), mix(m[1], 122, g.ph)] : g.i === 2 && g.ph < .35 ? [mix(98, m[0], g.ph / .35), mix(122, m[1], g.ph / .35)] : m, 11); } },
+    medball_brust: { box: [[142, 0]], p: [P(0, 52, 4, R(17, -12), T(40, 6)), P(0, 52, 10, R(54, 2), T(40, 6)), P(0, 52, 6, R(46, -2), T(40, 6))], d: [240, 420, 800], h: [420, 0, 250], e: 'ias', hinten: z => { z.bank(-24, 22, 41); z.wand(132); }, vorn: (z, g) => { const m = plus(hd(g), [1, 0], 9); z.ball(g.i === 1 ? [mix(m[0], 118, g.ph), mix(m[1], 110, g.ph)] : g.i === 2 && g.ph < .4 ? [mix(118, m[0], g.ph / .4), mix(110, m[1], g.ph / .4)] : m, 11); } },
+    medball_slam: { p: [P(0, 92, -6, V(176, 10), STEH, { k: -10 }), P(-22, 62, 58, V(26, 8), STEH), P(-30, 42, 56, T(20, 24), STEH, { k: -12 })], d: [330, 420, 900], h: [320, 60, 200], e: 'iss', vorn: (z, g) => { const m = plus(hd(g), [.6, -.6], 9), b = [26, 11]; z.ball(g.i === 1 ? [mix(m[0], b[0], Math.min(1, g.ph * 2.4)), mix(m[1], b[1], Math.min(1, g.ph * 2.4))] : g.i === 2 && g.ph < .02 ? b : m, 11); } },
+    holzhacker: { v: 1, box: [[-104, 202]], p: [P(-6, 90, -8, T(-46, 158), T(24, 6), { A: T(-54, 158), F: T(-24, 6) }), P(8, 82, 10, T(44, 66), T(24, 6), { A: T(36, 62), F: T(-24, 6) })], d: [750, 1100], h: [250, 250], hinten: z => z.turm(-96, 196), vorn: (z, g) => { const m = MITTE(g.a[2], g.A[2]); z.kabel([-96, 196], m); z.kreis(m, 4, TINTE); } },
+    pallof: { p: [P(0, 89, 4, R(15, -18), STEH), P(0, 89, 4, R(56, -14), STEH)], d: [900, 1000], h: [250, 900], hinten: (z, g) => { z.turm(-66, 140); z.kabel([-66, 116], hd(g)); }, vorn: (z, g) => z.kreis(hd(g), 4, TINTE) },
+    landmine: { v: 1, p: [P(-6, 84, -6, T(-40, 82), T(24, 6), { A: T(-46, 88), F: T(-24, 6) }), P(0, 90, 0, T(3, 158), T(24, 6), { A: T(-3, 158), F: T(-24, 6) }), P(6, 84, 6, T(46, 88), T(24, 6), { A: T(40, 82), F: T(-24, 6) }), P(0, 90, 0, T(3, 158), T(24, 6), { A: T(-3, 158), F: T(-24, 6) })], d: [520, 520, 520, 520], h: [140, 0, 140, 0], e: 'iaia', vorn: (z, g) => { const m = MITTE(g.a[2], g.A[2]); z.linie([[0, 3], m], 3.4, GRAU); z.scheibe(plus(m, [m[0] / 160, (m[1] - 3) / 160], -16), 10); z.kreis([0, 3], 5, TINTE); z.kreis(m, 4, TINTE); } },
+    kbswing: { p: [P(-28, 74, 66, T(-16, 54), STEH, { k: -16 }), P(0, 91, -3, V(86, 4), STEH)], d: [560, 620], h: [40, 40], vorn: (z, g) => { const a = Math.atan2(hd(g)[0] - g.S[0], -(hd(g)[1] - g.S[1])) / G; z.kugelhantel(hd(g), a); } },
+    kastensprung: { p: [P(0, 90, 2, V(10, 10), STEH), P(-20, 58, 44, V(-52, 8), STEH), P(26, 128, 22, V(120, 20), W(92, 104), { z: 10 }), P(54, 92, 36, V(72, 20), T(68, 51)), P(66, 135, 2, V(8, 8), T(68, 51))], d: [420, 260, 300, 420, 500], h: [250, 60, 0, 250, 500], e: 'siass', schnitt: 1, hinten: z => z.klotz(46, 52, 45) },
+    weitsprung: { p: [P(-46, 90, 4, V(150, 12), T(-46, 6)), P(-62, 58, 46, V(-56, 6), T(-46, 6)), P(4, 104, 26, V(130, 10), V(20, 50)), P(44, 70, 30, V(74, 16), V(64, 30), { z: 40 }), P(46, 52, 36, V(66, 20), T(66, 6)), P(66, 90, 2, V(8, 8), T(66, 6))], d: [420, 260, 280, 200, 480, 450], h: [200, 80, 0, 0, 250, 500], e: 'siaiss', schnitt: 1 },
+    skater: { v: 1, p: [P(-46, 66, -10, W(50, 30), T(-20, 24, { s: [.8, .8] }), { A: W(30, 70), F: T(-60, 6) }), P(0, 92, 0, W(40, 40), W(24, 30), { A: W(40, 40), F: W(24, 30) }), P(46, 66, 10, W(30, 70), T(60, 6), { A: W(50, 30), F: T(20, 24, { s: [.8, .8] }) }), P(0, 92, 0, W(40, 40), W(24, 30), { A: W(40, 40), F: W(24, 30) })], d: [300, 300, 300, 300], h: [260, 0, 260, 0], e: 'aiai' },
+    farmers: { f: laufe(...GEH, { t: 2, a: V(0, 4) }), ms: 1150, boden: () => 0, hinten: (z, g) => { spuren(z, g, 1); z.hantel(plus(g.A[2], [0, 1], -2), 0); }, vorn: (z, g) => z.hantel(plus(hd(g), [0, 1], -2), 0, 11) }, farmers_ein: { f: ph => Object.assign(laufe(...GEH, { t: 2, arm: 16, ellbogen: 14 })(ph), { a: V(0, 4) }), ms: 1150, boden: () => 0, hinten: (z, g) => spuren(z, g, 1), vorn: (z, g) => z.kugelhantel(hd(g), 0) },
+    handgelenk: { p: [P(-8, 52, 30, T(50, 60), T(32, 6)), P(-8, 52, 30, T(50, 60.5), T(32, 6))], d: [800, 900], h: [200, 250], hinten: z => z.bank(-32, 12, 41), vorn: (z, g) => { const u = g.i ? 1 - g.ge : g.ge, w = mix(-52, 46, u) * G, q = plus(hd(g), [Math.cos(w), Math.sin(w)], 9); z.linie([hd(g), q], 8, TINTE); z.linie([hd(g), q], 5, HAUT); z.scheibe(q, 11); } },
+    // Beweglich
+    katzekuh: { p: [P(-34, 50, [18, 54], T(22, 4), T(-76, 8), { z: 188, r: 10, k: 46 }), P(-34, 50, [18, 54], T(22, 4), T(-76, 8), { z: 188, r: -7, k: -34 })], d: [1700, 1700], h: [300, 300] },
+    brustwirbel: { oben: 1, box: [[-102, 4], [78, 160]], p: [P(0, 78, -90, W(90, 2), W(88, 88), { A: W(92, 2), F: W(92, 88), k: 0 }), P(0, 78, -90, W(86, 2, [-1, -1]), W(88, 88), { A: W(92, 2), F: W(92, 88), k: -12 })], d: [1800, 1700], h: [300, 1200], hinten: z => z.kasten(-98, 8, 172, 148, '#E2DDD7') },
+    weltdehnung: { p: [P(-4, 42, 62, V(0, 4), T(40, 6), { F: T(-76, 16), Z: -62, A: T(46, 8), k: -10 }), P(-4, 42, 62, V(178, 4), T(40, 6), { F: T(-76, 16), Z: -62, A: T(46, 8), k: -30 })], d: [1400, 1300], h: [300, 900] },
+    hueft90: (() => { const J = (x, y, a, b) => ({ kn: [x, y], z: [a, b] }), m = P(0, 15, 0, W(30, -14), J(24, 46, 34, 6), { F: J(-24, 46, -34, 6) }), q = s => P(0, 15, s * 3, W(30, -14), s > 0 ? J(50, 10, 32, 6) : J(-14, 13, 34, 6), { F: s > 0 ? J(14, 13, -34, 6) : J(-50, 10, -32, 6) }); return { v: 1, p: [q(1), m, q(-1), m], d: [650, 650, 650, 650], h: [450, 0, 450, 0], e: 'iaia' }; })(),
+    hueftbeuger: { p: [P(-8, 50, 0, T(30, 54), T(36, 6), { F: T(-56, 9), Z: 200 }), P(10, 44, -6, T(38, 54), T(36, 6), { F: T(-56, 9), Z: 200, k: -6 })], d: [1400, 1400], h: [300, 2400] },
+    taube: { p: [P(-10, 22, 8, T(34, 6), { kn: [30, 10], z: [17, 6] }, { F: V(-82, 2), Z: 190, z: -10 }), P(-10, 20, 72, T(74, 8), { kn: [30, 10], z: [17, 6] }, { F: V(-82, 2), Z: 190, z: -10, k: 10, r: 4 })], d: [1800, 1500], h: [300, 2400] },
+    tiefhocke: { p: [P(-22, 30, 26, T(26, 62), STEH)], ...RUHE },
+    stab: { v: 1, p: [standV(W(36, 2)), standV(W(96, 2, [.8, .8])), standV(W(152, 2)), standV(W(96, 2, [.8, .8]))], d: [900, 900, 900, 900], h: [200, 0, 300, 0], e: 'iaia', hinten: (z, g) => { if (g.i >= 1 && g.i <= 2 && (g.i === 2 || g.ph > .9)) z.linie([plus(g.A[2], [1, 0], -14), plus(g.a[2], [1, 0], 14)], 4, '#6E6459'); }, vorn: (z, g) => { if (!(g.i >= 1 && g.i <= 2 && (g.i === 2 || g.ph > .9))) z.linie([plus(g.A[2], [1, 0], -14), plus(g.a[2], [1, 0], 14)], 4, '#6E6459'); } },
+    herabhund: { p: [P(-10, 88, [25, 50], T(68, 4), T(-54, 16), { z: -34, k: 8 }), P(-12, 92, [20, 51], T(68, 4), T(-54, 9), { z: -8, k: 10 })], d: [1300, 1300], h: [700, 1600] },
+    beinschwung: { f: ph => P(0, 91, -ps(ph) * 5, T(34, 104), V(20 + ps(ph) * 46, 14 - ps(ph) * 8), { F: T(0, 6), A: V(-ps(ph) * 24, 10) }), ms: 1700, hinten: z => { z.linie([[36, 0], [36, 104]], 5, HELL, 'butt'); z.kreis([36, 104], 4, TINTE); } },
+    sprunggelenk: { p: [P(-8, 88, 2, T(38, 128), T(8, 6), { F: T(-34, 10), Z: -20 }), P(8, 78, 6, T(38, 122), T(8, 6), { F: T(-34, 14), Z: -46 })], d: [800, 800], h: [200, 400], hinten: z => z.wand(42) },
+    brustdehnung: { v: 1, p: [P(6, 90, 0, T(52, 170, { e: -1 }), T(16, 6), { A: W(8, 4), F: T(-4, 6) }), P(-10, 89, -4, T(52, 170, { e: -1 }), T(8, 6), { A: W(10, 4), F: T(-26, 6) })], d: [1500, 1500], h: [300, 2400], hinten: z => z.linie([[60, 0], [60, 208]], 10, HELL, 'butt'), box: [[66, 210]] },
+    nackendehnung: { v: 1, p: [standV(W(6, 4), { k: 0, A: W(6, 4) }), standV(W(122, 124, [1, .95]), { k: 30, A: W(4, 2) })], d: [1300, 1300], h: [300, 2400] },
+    // Tempo
+    lauf_abc: { f: laufe([10, 2, -8, 6, 62, 84], [6, 12, 10, 66, 100, 84], { t: 2, arm: 46 }), ms: 800, boden: ph => Math.abs(ps(ph)) * 5, hinten: (z, g) => spuren(z, g, 1) },
+    pogo: { f: ph => { const j = Math.max(0, ps(ph)) * 22; return P(0, 92 + j, 2, V(8 - Math.max(0, ps(ph)) * 10, 40), T(0, 9 + j), { z: j > 2 ? -58 : -14 }); }, ms: 620 },
+    antritt: { f: laufe([62, 30, -18, -30, 20, 74], [60, 40, 10, 70, 112, 100], { t: 38, arm: 56, k: -14 }), ms: 560, boden: ph => Math.abs(ps(ph)) * 3, hinten: (z, g) => spuren(z, g, 2, 1) },
+    sprint: { f: laufe(...SPRINT, { t: 12, arm: 58 }), ms: 500, boden: ph => Math.abs(ps(ph + .06)) * 8, hinten: (z, g) => spuren(z, g, 2, 1) },
+    bergsprint: { f: laufe([56, 26, -14, -12, 40, 78], [44, 34, 12, 84, 112, 84], { t: 26, arm: 52, k: -8 }), ms: 560, kipp: 14, boden: ph => Math.abs(ps(ph)) * 4, hinten: (z, g) => spuren(z, g, 2) },
+    pendel: { p: [P(-34, 80, 24, V(40, 90), T(-52, 10), { F: V(66, 92), A: V(-46, 90), z: -40 }), P(36, 44, 40, T(70, 12), T(64, 6), { F: T(8, 14), Z: -40, A: V(-30, 50), k: -10 }), P(-4, 74, -14, V(-40, 90), T(40, 10), { F: V(-20, 40), A: V(40, 90), z: 0 })], d: [420, 420, 420], h: [60, 260, 60], e: 'aia', schnitt: 1, hinten: z => { z.linie([[74, 0], [74, 14]], 5, ROT, 'butt'); } },
+    seitgalopp: { v: 1, f: ph => { const q = ps(ph), m = Math.max(0, Math.cos(2 * Math.PI * ph)); return P(q * 7, 66 + m * 8, 4, W(34, 56), T(30 + q * 15, 6 + Math.max(0, q) * 8, { s: [.92, .92] }), { F: T(-32 + q * 13, 6 + Math.max(0, -q) * 8, { s: [.92, .92] }) }); }, ms: 560, hinten: (z, g) => { for (let i = 0; i < 4; i++) { const x = 78 - ((g.ph + i / 4) % 1) * 170; z.linie([[x, 0], [x + 14, 0]], 2.4, GRAU); } } },
+    hocksprung: { p: [P(0, 90, 2, V(20, 10), STEH), P(-20, 56, 38, V(-46, 8), STEH), P(0, 128, 0, V(158, 8), T(0, 43), { z: -62 }), P(-16, 62, 34, V(60, 20), STEH)], d: [420, 260, 320, 420], h: [200, 60, 40, 120], e: 'siis' },
+    // Ausdauer
+    lauf_kurz: { f: laufe(...JOG, { t: 7 }), ms: 700, boden: ph => Math.abs(ps(ph + .06)) * 5, hinten: (z, g) => spuren(z, g, 1) },
+    steil_gehen: { f: laufe([34, 14, -12, -12, 20, 42], [22, 20, 8, 44, 60, 40], { t: 12, arm: 26, ellbogen: 60 }), ms: 1100, kipp: 10, boden: () => 0, band: 1, hinten: (z, g) => spuren(z, g, 1) },
+    rudern_erg: { box: [[142, 60]], p: [P(26, 34, 20, T(98, 66), T(62, 26), { z: 64 }), P(-20, 34, 8, T(44, 72), T(62, 26), { z: 52 }), P(-20, 34, -22, T(-8, 66), T(62, 26), { z: 52, k: 6 }), P(-20, 34, 10, T(44, 72), T(62, 26), { z: 52 })], d: [520, 330, 360, 820], h: [120, 0, 160, 0], e: 'iaia', hinten: (z, g) => { z.linie([[-62, 16], [100, 20]], 5, HELL, 'butt'); z.linie([[-56, 16], [-56, 0]], 4, GRAU, 'butt'); z.linie([[92, 20], [92, 0]], 4, GRAU, 'butt'); z.kreis([116, 34], 24, HELL, TINTE, 3); z.kreis([116, 34], 5, TINTE); z.kabel([112, 62], hd(g)); z.kasten(g.H[0] - 13, 19, 26, 5, TINTE); z.linie([[62, 14], [76, 40]], 5, TINTE); }, vorn: (z, g) => z.kreis(hd(g), 4, TINTE) },
+    skierg: { p: [P(0, 91, 2, T(24, 190), STEH), P(-16, 74, 48, T(18, 74), STEH, { k: -8 }), P(-18, 72, 52, V(-34, 8), STEH, { k: -8 })], d: [420, 260, 720], h: [160, 0, 120], e: 'ias', hinten: (z, g) => { z.linie([[58, 0], [58, 212], [34, 212]], 8, HELL, 'butt'); z.kreis([58, 186], 16, HELL, TINTE, 3); z.linie([[36, 1.5], [84, 1.5]], 4, GRAU, 'butt'); z.kabel([34, 212], hd(g)); }, vorn: (z, g) => z.linie([plus(hd(g), [-.3, 1], -5), plus(hd(g), [-.3, 1], 7)], 3.4, TINTE) },
+    airbike: { f: ph => { const w = -2 * Math.PI * ph, a = rad(w, 14), b = rad(w + Math.PI, 14), q = Math.cos(w); return P(-14, 88, 12, T(44 + q * 10, 124), T(a[0] - 4, a[1] + 6), { A: T(44 - q * 10, 124), F: T(b[0], b[1] + 8), z: 0, Z: 0 }); }, ms: 800, hinten: (z, g) => { z.linie([[-16, 72], [-6, 10]], 5, HELL, 'butt'); z.linie([[-36, 2], [96, 2]], 5, GRAU, 'butt'); z.kreis([82, 40], 34, HELL, TINTE, 3); for (let i = 0; i < 6; i++) { const w = -2 * Math.PI * g.ph * 2 + i * Math.PI / 3; z.linie([[82, 40], [82 + Math.cos(w) * 29, 40 + Math.sin(w) * 29]], 1.6, GRAU); } z.kreis([30, 44], 8, GRAU, TINTE); z.polster([-28, 77], [-4, 77], 8); z.linie([[44, 44], g.A[2]], 4, GRAU); }, vorn: (z, g) => z.linie([[44, 44], hd(g)], 4, TINTE) },
+    seil: { v: 1, f: ph => { const j = Math.max(0, Math.sin(2 * Math.PI * ph)) * 11; return P(0, 92 + j, 0, W(22, 28), T(6, 9 + j)); }, ms: 560, seil: 1, box: [[0, 214]] }, doubleunder: { v: 1, f: ph => { const j = Math.max(0, Math.sin(2 * Math.PI * ph)) * 22; return P(0, 92 + j, 0, W(20, 26), T(6, 9 + j)); }, ms: 700, seil: 2, box: [[0, 222]] },
+    // Hyrox
+    schlitten: { f: laufe([78, 52, 10, -8, 40, 86], [72, 62, 20, 44, 96, 104], { t: 58, a: T(58, 78), k: -18 }), ms: 760, boden: () => 0, hinten: (z, g) => { spuren(z, g, 1); z.linie([[62, 8], [62, 92]], 5, TINTE); z.linie([[104, 8], [104, 60]], 5, GRAU); }, vorn: z => { z.linie([[52, 4], [128, 4]], 7, TINTE); z.kasten(74, 9, 42, 9, GRAU, TINTE); z.kasten(74, 19, 42, 9, GRAU, TINTE); }, box: [[130, 60]] },
+    schlitten_zug: { p: [P(-16, 66, 22, T(52, 74), T(8, 6), { A: T(18, 66), F: T(-26, 8) }), P(-22, 68, -6, T(-4, 70), T(8, 6), { A: T(44, 72), F: T(-26, 8) }), P(-16, 66, 20, T(14, 66), T(8, 6), { A: T(54, 76), F: T(-26, 8) }), P(-22, 68, -6, T(42, 70), T(8, 6), { A: T(0, 72), F: T(-26, 8) })], d: [520, 480, 520, 480], h: [60, 60, 60, 60], hinten: (z, g) => { const v = g.a[2][0] > g.A[2][0] ? g.a[2] : g.A[2]; z.linie([[136, 22], v, [-30, 40], [-44, 3], [-70, 3]], 3.2, '#6E6459'); z.linie([[128, 4], [184, 4]], 7, TINTE); z.kasten(138, 9, 38, 9, GRAU, TINTE); z.kasten(138, 19, 38, 9, GRAU, TINTE); z.linie([[132, 6], [132, 46]], 5, TINTE); }, box: [[186, 50]] },
+    burpee_weit: { p: [P(-40, 90, 2, V(4, 8), T(-40, 6)), P(-58, 44, 62, T(-10, 4), T(-44, 9), { z: -30 }), P(-56, 58, [-9, 61], T(-10, 4), T(-102, 24), { z: -62, k: -18 }), P(-58, 43, [-9, 60], T(-10, 4), T(-140, 14), { z: -62, k: -18 }), P(-54, 16, [-3, 16], T(-10, 4), T(-140, 14), { z: -62, k: -18 }), P(-58, 54, [-9, 60], T(-10, 4), T(-112, 22), { z: -62, k: -18 }), P(-50, 46, 60, T(-6, 5), T(-36, 8), { z: -20 }), P(2, 108, 18, V(130, 12), V(30, 54)), P(34, 58, 34, V(60, 20), T(52, 6)), P(52, 90, 2, V(6, 8), T(52, 6))], d: [520, 200, 190, 460, 380, 260, 420, 320, 420, 400], h: [150, 40, 0, 0, 120, 0, 60, 0, 120, 350], e: 'siassasiss', schnitt: 1 },
+    farmers_weit: null,
+    sandsack: { p: [P(-3, 79, 4, T(6, 140), T(38, 6), { F: T(-46, 17), Z: -62 }), P(-2, 48, 6, T(8, 108), T(38, 6), { F: T(-46, 17), Z: -62 })], ...TIEF, mitte: (z, g) => z.sack(plus(plus(g.S, g.n, -5), g.u, 10), -8) },
+    wallballs: { p: [P(-26, 36, 32, R(16, -6), STEH, { k: -12 }), P(0, 92, 0, V(160, 8), T(0, 8), { k: -12 }), P(0, 91, 0, V(150, 20), STEH, { k: -20 }), P(0, 90, 2, R(16, 0), STEH, { k: -6 })], d: [520, 560, 420, 620], h: [60, 60, 0, 0], e: 'iais', hinten: z => { z.wand(66); z.kreis([63, 208], 5, ROT); }, vorn: (z, g) => { const m = plus(hd(g), [.7, .5], 9); z.ball(g.i === 1 ? [mix(m[0], 52, g.ph), mix(m[1], 212, Math.sin(g.ph * 1.57))] : g.i === 2 ? [mix(52, m[0], g.ph), mix(212, m[1], g.ph * g.ph)] : m, 12); }, box: [[76, 226]] },
+    thruster: { p: [P(-26, 36, 34, R(8, 0), STEH), P(0, 91, 0, V(176, 4), STEH)], d: [800, 1000], h: [120, 250], vorn: (z, g) => z.hantelEnde(hd(g)) },
+  };
+  Object.assign(SZ, { engesbank: Object.assign({}, SZ.bankdruecken), latzug_eng: SZ.latzug, farmers_weit: Object.assign({}, SZ.farmers, { ms: 820, hinten: (z, g) => { spuren(z, g, 2); z.kugelhantel(g.A[2], 0); }, vorn: (z, g) => z.kugelhantel(hd(g), 0) }), szcurls: SZ.bizeps, reversecurls: SZ.bizeps });
+  const MU = { p: [HAENGE(W(8, 14)), P(-26, 150, -14, T(0, 205), W(18, 24), { k: 4 }), P(-24, 170, [14, 205], T(0, 205), W(36, 30), { k: 10 }), P(-8, 212, [4, 262], T(0, 205), W(6, 14)), P(-24, 170, [14, 205], T(0, 205), W(30, 30), { k: 6 }), P(-12, 140, -6, T(0, 205), W(8, 20))], d: [620, 360, 520, 620, 420, 700], h: [250, 0, 60, 500, 0, 0], e: 'iaasas', hinten: z => z.reck(0, 205, 74) };
+  SZ.muscle_up = MU; SZ.muscle_band = Object.assign({}, MU, { vorn: (z, g) => z.linie([[2, 203], plus(g.f[2], [0, -1], 6)], 3.4, ROT) });
+  /* Seil und schräger Boden gehören zur ganzen Szene */
+  function seilKurve(z, g, n, vorn) {
+    const p = g.ph, w = n === 1 ? 2 * Math.PI * p - Math.PI : -Math.PI / 2 + 2 * Math.PI * (p >= .15 && p < .35 ? (p - .15) / .2 : ((p < .15 ? p + 1 : p) - .35) / .8), tief = Math.sin(w); if (Math.cos(w) > 0 !== vorn) return;
+    const a = g.a[2], b = g.A[2], y = MITTE(a, b)[1] + tief * (tief < 0 ? 122 : 150); z.c.beginPath(); z.c.moveTo(a[0], a[1]); z.c.bezierCurveTo(a[0] + 20, y, b[0] - 20, y, b[0], b[1]); z.c.lineWidth = 2.6; z.c.strokeStyle = ROT; z.c.stroke();
+  }
+  /* id zeichnen: c = Canvas-Kontext, b × h in CSS-Pixeln, ms = Zeit, M = Muskelanteile, o = { rand, boden } */
+  function zeichne(c, b, h, id, ms, M, o) {
+    const S = SZ[id]; if (!S) return false; const [x1, y1, x2, y2] = rahmen(S), ra = (o && o.rand) == null ? 8 : o.rand, sk = Math.min((b - 2 * ra) / (x2 - x1), (h - 2 * ra) / (y2 - y1), (o && o.max) || 9), g = lage(S, ms); c.save(); c.clearRect(0, 0, b, h);
+    const gx = b / 2 - (x1 + x2) / 2 * sk, gy = h - ra - Math.max(0, (h - 2 * ra - (y2 - y1) * sk) / 2) + y1 * sk; c.translate(gx, gy); c.scale(sk, -sk); const z = werkzeug(c);
+    if (!S.oben) z.oval([(g.f[2][0] + g.F[2][0] + g.H[0]) / 3, -1], Math.max(34, Math.abs(g.f[2][0] - g.F[2][0]) / 2 + 24), 3.4, 0, 'rgba(21,17,15,.14)');
+    if (S.kipp) { c.rotate(S.kipp * G); } if (!S.oben) z.linie([[-900, 0], [900, 0]], 2.2, TINTE, 'butt'); if (S.band) z.linie([[-70, -3], [70, -3]], 7, TINTE, 'butt');
+    if (S.seil) seilKurve(z, g, S.seil, false); male(c, g, S, M); if (S.seil) seilKurve(z, g, S.seil, true); c.restore(); return true;
+  }
+  return { zeichne, hat: id => !!SZ[id], dauer: id => SZ[id] ? dauer(SZ[id]) : 0, ids: () => Object.keys(SZ), lage: (id, ms) => lage(SZ[id], ms), steht: id => !!(SZ[id] && SZ[id].p && SZ[id].p.length === 1), schritte: id => SZ[id] && SZ[id].p ? SZ[id].p.length : 0 };
+})();
+</script>
+
 <script data-teil="ui">
 'use strict';
 /* =====================================================================
@@ -6638,7 +6972,7 @@ document.addEventListener('toggle', ev => {
 }, true);
 document.addEventListener('keydown', ev => {
   if (ev.key !== 'Escape') return;
-  if (UI.hypeEnde) UI.hypeEnde();
+  if (UI.hypeEnde) UI.hypeEnde(); else if ($('#ueb')) vollZu('ueb');
   else if (UI.koch) HANDLER['koch-ende']();
   else if ($('#overlay-root .overlay:not(.lade)')) $('#overlay-root .overlay:not(.lade)').remove();
   else if ($('#sheet-root .sheet')) schliesseSheet();
@@ -7329,7 +7663,7 @@ function einheitPanel() {
     return `<section class="panel"><h3 class="titel">${esc(planName(Z, l))} läuft</h3><p>${fertig} von ${alle} Sätzen geschafft.</p>
       <button class="btn btn-gross btn-essen voll" data-a="workout-auf">Weiterkämpfen</button></section>`;
   }
-  if (g.einheit && !(Z.training.wahl && Z.training.wahl.datum === heute())) { const n = planVon(Z, naechsterPlan(Z, true)); return `<section class="panel"><h3 class="titel">Für heute stark genug</h3><p>Einheit erledigt. Jetzt wachsen die Muskeln: essen, trinken, schlafen.</p><button class="btn btn-gross btn-essen voll" data-a="einheit-plus">Noch eine Übung dazu</button><p class="tr-naechstes">Als Nächstes kommt ${esc(n.name)}:</p><ul class="plan-liste">${n.uebungen.map(u => `<li><b>${esc(UEBUNGEN[u.id].name)}</b><span>${satzText(u)}</span></li>`).join('')}</ul><button class="btn-text" data-a="plaene-auf">Alle Trainings ansehen</button></section>`; }
+  if (g.einheit && !(Z.training.wahl && Z.training.wahl.datum === heute())) { const n = planVon(Z, naechsterPlan(Z, true)); return `<section class="panel"><h3 class="titel">Für heute stark genug</h3><p>Einheit erledigt. Jetzt wachsen die Muskeln: essen, trinken, schlafen.</p><button class="btn btn-gross btn-essen voll" data-a="einheit-plus">Noch eine Übung dazu</button><p class="tr-naechstes">Als Nächstes kommt ${esc(n.name)}:</p><ul class="plan-liste">${n.uebungen.map(u => planZeile(u)).join('')}</ul><button class="btn-text" data-a="plaene-auf">Alle Trainings ansehen</button></section>`; }
   const plan = heutePlan(Z), P = planVon(Z, plan), dran = istTrainingstag(heute()), E = einheitHeute(Z, plan), weh = wehHeute(Z), mued = muede(Z), nr = zaehlendeEinheiten(Z) + 1, comeback = istComeback(Z), leer = !E.uebungen.length, saetze = E.uebungen.reduce((n, u) => n + satzZahl(Z, u), 0);
   return `<section class="panel tr-heute"><h3 class="titel">${dran ? 'Heute: ' : ''}${esc(P.name)}</h3>
     <p>${dran ? '' : 'Eigentlich Ruhetag. Wenn du Lust hast, passt das hier. '}${esc(P.text)}. ${comeback && plan !== 'MO' ? `Comeback ${nr} von ${TXP.comebackEinheiten}: je Übung ein Satz weniger, 60–70 % von früher.` : ''}</p>
@@ -7338,7 +7672,7 @@ function einheitPanel() {
     <div class="wahl-reihe umbruch tr-weh">${Object.keys(GRUPPEN).map(q => { const d = mued.includes(q) ? zuletztGruppe(Z, q) : null; return `<button class="wahl ${weh.includes(q) ? 'an' : ''}" data-a="tr-weh" data-id="${q}" aria-pressed="${weh.includes(q)}">${q}${d ? ` <small>${vorTagen(tageZwischen(d, heute()))}</small>` : ''}</button>`; }).join('')}</div>
     ${leer ? '<p class="tr-raus">Dann ist heute Pause für die Kraft. Ein paar Minuten Beweglichkeit tun trotzdem gut.</p><button class="btn btn-gross btn-essen voll" data-a="workout-start" data-plan="MO">Beweglich bleiben</button>' : `
     ${E.raus.length ? `<p class="tr-raus">Heute ohne ${E.raus.map(u => esc(UEBUNGEN[u].name)).join(', ')}.${E.dazu.length ? ` Neu dafür: ${E.dazu.map(u => esc(UEBUNGEN[u].name)).join(', ')}.` : ''}</p>` : ''}
-    <ul class="plan-liste">${E.uebungen.map(u => `<li class="${E.dazu.includes(u.id) ? 'neu' : ''}"><b>${esc(UEBUNGEN[u.id].name)}${u.skill ? ' <small class="tr-skill">Skill</small>' : ''}</b><span>${satzText(u)}</span></li>`).join('')}</ul>
+    <ul class="plan-liste">${E.uebungen.map(u => planZeile(u, E.dazu.includes(u.id))).join('')}</ul>
     <button class="btn btn-gross voll ${dran ? 'btn-essen' : 'btn-ghost'}" data-a="workout-start" data-plan="${plan}">Training starten <small>bis +${(saetze >= TXP.minSaetze && plan !== 'MO' ? TXP.einheit : 0) + Math.min(saetze, TXP.saetzeMax) * TXP.satz / (plan === 'MO' ? 2 : 1)} XP</small></button>`}
     <div class="knopf-reihe"><button class="btn btn-ghost" data-a="plaene-auf">Anderes Training</button><button class="btn btn-ghost" data-a="plan-auf" data-plan="${plan}">Bearbeiten</button></div></section>`;
 }
@@ -7414,14 +7748,45 @@ const skillText = s => { if (s.fertig) return 'Geschafft. Halte ihn frisch oder 
 function skillPanel() {
   const st = skillStand(Z);
   return `<section class="panel skills"><header class="block-kopf"><h3 class="titel">Deine Skills</h3><button class="btn-text" data-a="skills-auf">Alle ansehen</button></header>
-    ${Z.training.skills.fokus.map(id => { const s = st[id]; return `<div class="skill"><p><b>${s.name}</b><small>${s.fertig ? 'geschafft' : `Stufe ${s.stufe + 1} von ${s.st.length}`}</small></p>${skillPunkte(s)}<p class="sk-ziel">${skillText(s)}</p></div>`; }).join('')}
+    ${Z.training.skills.fokus.map(id => { const s = st[id]; return `<div class="skill"><p><b>${s.name}</b><small>${s.fertig ? 'geschafft' : `Stufe ${s.stufe + 1} von ${s.st.length}`}</small></p>${skillPunkte(s)}<div class="sk-zeig">${figKnopf(s.st[Math.min(s.stufe, s.st.length - 1)].u)}<p class="sk-ziel">${skillText(s)}</p></div></div>`; }).join('')}
     <p class="leise">Die Übung für deine aktuelle Stufe steht automatisch im Training „${esc(planVon(Z, 'SK').name)}“. Jede geschaffte Stufe gibt ${TXP.skill} XP.</p></section>`;
 }
 function skillSheet() {
   const st = skillStand(Z), fo = Z.training.skills.fokus, kann = Z.training.skills.kann;
-  return `<h2 class="titel">Skills</h2><p>Zwei stehen im Fokus und kommen in dein Training. Die Stufe steigt von allein, wenn du das Ziel in einem Satz schaffst.</p><ul class="sk-liste">${SKILLS.map(S => { const s = st[S.id], an = fo.includes(S.id); return `<li class="${an ? 'an' : ''}"><p><b>${s.name}</b><small>${s.fertig ? 'geschafft' : `Stufe ${s.stufe + 1} von ${s.st.length}`}</small></p>${skillPunkte(s)}<p class="sk-ziel">${s.text}. ${skillText(s)}</p>
+  return `<h2 class="titel">Skills</h2><p>Zwei stehen im Fokus und kommen in dein Training. Die Stufe steigt von allein, wenn du das Ziel in einem Satz schaffst.</p><ul class="sk-liste">${SKILLS.map(S => { const s = st[S.id], an = fo.includes(S.id); return `<li class="${an ? 'an' : ''}"><p><b>${s.name}</b><small>${s.fertig ? 'geschafft' : `Stufe ${s.stufe + 1} von ${s.st.length}`}</small></p>${skillPunkte(s)}<div class="sk-zeig">${figKnopf(s.st[Math.min(s.stufe, s.st.length - 1)].u)}<p class="sk-ziel">${s.text}. ${skillText(s)}</p></div>
       <div class="pl-knoepfe"><button class="wahl ${an ? 'an' : ''}" data-a="skill-fokus" data-id="${S.id}" aria-pressed="${an}">${an ? 'Im Fokus' : 'In den Fokus'}</button>${s.fertig ? '' : `<button class="wahl" data-a="skill-kann" data-id="${S.id}" data-wert="1">Kann ich schon</button>`}${kann[S.id] ? `<button class="wahl" data-a="skill-kann" data-id="${S.id}" data-wert="0">Zurücknehmen</button>` : ''}</div></li>`; }).join('')}</ul>`;
 }
+/* ---------- Übungen vormachen (AB 2.11.0): kleine Zeichenflächen, bewegt nur, was gerade zu sehen ist ---------- */
+const FIG = { sicht: new Set(), io: null, an: 0 };
+const fig = (id, lauf, klasse) => FIGUR.hat(id) ? `<canvas class="fig ${klasse || ''}" data-fig="${id}" ${lauf ? 'data-lauf="1"' : ''} aria-hidden="true"></canvas>` : '';
+const figKnopf = (id, lauf, klasse) => FIGUR.hat(id) ? `<button class="fig-knopf ${klasse || ''}" data-a="ueb-zeig" data-id="${id}" aria-label="${esc(UEBUNGEN[id].name)} ansehen">${fig(id, lauf)}</button>` : '';
+function figStill(id) { const n = FIGUR.schritte(id), D = FIGUR.dauer(id); if (n < 2) return n ? 0 : D * .12; for (let t = 0; t < D; t += 10) if (FIGUR.lage(id, t).i === 1) return t + 4; return 0; }
+function figMale(c, ms) {
+  const b = c.clientWidth, h = c.clientHeight, d = Math.min(3, devicePixelRatio || 1); if (!b || !h) return; if (c.width !== Math.round(b * d) || c.height !== Math.round(h * d)) { c.width = Math.round(b * d); c.height = Math.round(h * d); }
+  const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); FIGUR.zeichne(x, b, h, c.dataset.fig, ms, MUSKEL_ANTEIL[c.dataset.fig], { rand: Math.max(3, Math.min(16, b * .05)) });
+}
+function figTakt(jetzt) {
+  FIG.an = 0; if (document.hidden) return; let weiter = false;
+  for (const c of FIG.sicht) { if (!c.isConnected) { FIG.sicht.delete(c); continue; } if (c.dataset.halt) continue; weiter = true; if (jetzt - (c._zuletzt || 0) < 30) continue; if (c._t == null) c._t = 0; else c._t += Math.min(80, jetzt - c._zuletzt); c._zuletzt = jetzt; figMale(c, c._t); }
+  if (weiter) figStart();
+}
+function figStart() { if (!FIG.an) FIG.an = requestAnimationFrame(figTakt); }
+function figSicht(l) { for (const e of l) { const c = e.target; if (!e.isIntersecting) { FIG.sicht.delete(c); continue; } if (c.dataset.lauf && !c.dataset.halt) { c._zuletzt = 0; c._t = c._t == null ? null : c._t; FIG.sicht.add(c); figStart(); } else figMale(c, c._t || figStill(c.dataset.fig)); } }
+function figSuche() { FIG.wartet = 0; for (const c of document.querySelectorAll('canvas.fig:not([data-da])')) { c.dataset.da = '1'; if (c.dataset.lauf && reduzierteBewegung()) c.dataset.halt = '1'; if (FIG.io) FIG.io.observe(c); else figMale(c, figStill(c.dataset.fig)); } }
+if (typeof IntersectionObserver !== 'undefined') FIG.io = new IntersectionObserver(figSicht, { rootMargin: '60px' });
+new MutationObserver(() => { if (!FIG.wartet) FIG.wartet = requestAnimationFrame(figSuche); }).observe(document.body, { childList: true, subtree: true });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && FIG.sicht.size) { for (const c of FIG.sicht) c._zuletzt = performance.now(); figStart(); } });
+/* Große Ansicht einer Übung: vormachen, Technik, Muskeln, leichter und schwerer */
+function uebungZeigen(id) {
+  const U = UEBUNGEN[id], b = bereichVon(Z, id), l = letzteLeistung(Z, id), M = Object.entries(MUSKEL_ANTEIL[id] || {}).sort((x, y) => y[1] - x[1]), name = m => MUSKELN.find(x => x.id === m).name, voll1 = M.filter(x => x[1] >= .6).map(x => name(x[0])), auch = M.filter(x => x[1] < .6 && x[1] >= .3).map(x => name(x[0])), st = [[stufe(id, -1), 'Leichter'], [stufe(id, 1), 'Schwerer']].filter(x => x[0]), still = reduzierteBewegung();
+  const waehlen = !!(UI.uw && $('#sheet-root #uw-liste') && !UI.uw.drin.includes(id));
+  voll('ueb', 'ueb', `<header class="voll-kopf"><h2 class="titel">${esc(U.name)}</h2><button class="btn-x" data-a="ueb-zu" aria-label="Schließen">✕</button></header><div class="ueb-inhalt"><button class="ueb-buehne" data-a="ueb-halt" aria-label="Bewegung anhalten oder abspielen">${fig(id, true, 'gross')}<span class="ueb-takt">${still ? 'Abspielen' : 'Anhalten'}</span></button>
+    ${U.tipp ? `<p class="ueb-tipp">${esc(U.tipp)}</p>` : ''}
+    <dl class="ueb-werte">${voll1.length ? `<div><dt><i class="ueb-rot"></i>Vor allem</dt><dd>${voll1.join(', ')}</dd></div>` : ''}${auch.length ? `<div><dt><i class="ueb-rot hell"></i>Hilft mit</dt><dd>${auch.join(', ')}</dd></div>` : ''}<div><dt>Je Satz</dt><dd>${fmtZahl(b.von)} bis ${fmtZahl(b.bis)} ${U.sek ? 'Sekunden' : U.meter ? 'Meter' : 'Wiederholungen'}${U.seite ? ' je Seite' : ''}</dd></div>${l ? `<div><dt>Letztes Mal</dt><dd>${l.saetze.map(s => (s.kg ? kgKurz(s.kg) + ' × ' : '') + fmtZahl(s.wdh)).join(', ')}${U.sek ? ' Sek.' : U.meter ? ' m' : ''}</dd></div>` : ''}</dl>
+    ${waehlen ? `<button class="btn btn-gross btn-essen voll" data-a="ueb-nimm" data-id="${id}">Diese nehmen</button>` : ''}
+    ${st.length ? `<div class="ueb-stufen">${st.map(([x, t]) => `<button data-a="ueb-zeig" data-id="${x}">${fig(x)}<small>${t}</small><b>${esc(UEBUNGEN[x].name)}</b></button>`).join('')}</div>` : ''}</div>`);
+}
+const planZeile = (u, neu) => { const U = UEBUNGEN[u.id], f = fig(u.id), i = `<b>${esc(U.name)}${u.skill ? ' <small class="tr-skill">Skill</small>' : ''}</b><span>${satzText(u)}</span>`; return `<li class="${neu ? 'neu' : ''} ${f ? 'mit-fig' : ''}">${f ? `<button data-a="ueb-zeig" data-id="${u.id}" aria-label="${esc(U.name)}, ${satzText(u)}, ansehen">${f}${i}</button>` : i}</li>`; };
 function renderTraining() { return trainingKopf() + programmNeuPanel() + einheitPanel() + athletPanel() + skillPanel() + mobilPanel() + repsPanel() + sportPanel() + verlaufPanel(); }
 function waagePanel() {
   const g = gewichteSortiert(Z), letzte = g[g.length - 1];
@@ -7468,7 +7833,7 @@ function satzZeile(ui, si, s, U) {
 function workoutUebung(u, ui) {
   const U = UEBUNGEN[u.id], l = letzteLeistung(Z, u.id), v = vorschlag(Z, u.id), voll = u.saetze.length && u.saetze.every(istFertig);
   return `<section class="wo-uebung ${voll ? 'voll' : ''}"><header><h3>${esc(U.name)}</h3><button class="btn-text" data-a="uebung-tauschen" data-u="${ui}">Tauschen</button></header>
-    ${U.tipp ? `<p class="wo-tipp">${esc(U.tipp)}</p>` : ''}<p>${U.seite ? 'Je Seite. ' : ''}${l ? `Letztes Mal: ${l.saetze.map(s => (s.kg ? kgKurz(s.kg) + ' × ' : '') + fmtZahl(s.wdh)).join(', ')}${U.sek ? ' Sek.' : U.meter ? ' m' : ''}. ` : ''}${esc(v.text)}.</p>
+    <div class="${FIGUR.hat(u.id) ? 'wo-zeig' : ''}">${figKnopf(u.id, !voll)}<div>${U.tipp ? `<p class="wo-tipp">${esc(U.tipp)}</p>` : ''}<p>${U.seite ? 'Je Seite. ' : ''}${l ? `Letztes Mal: ${l.saetze.map(s => (s.kg ? kgKurz(s.kg) + ' × ' : '') + fmtZahl(s.wdh)).join(', ')}${U.sek ? ' Sek.' : U.meter ? ' m' : ''}. ` : ''}${esc(v.text)}.</p></div></div>
     <ul>${u.saetze.map((s, si) => satzZeile(ui, si, s, U)).join('')}</ul>
     <div class="wo-mehr"><button class="btn-text" data-a="satz-plus" data-u="${ui}">+ Satz</button><button class="btn-text" data-a="satz-minus" data-u="${ui}">${u.saetze.length > 1 ? '− Satz' : 'Übung entfernen'}</button></div></section>`;
 }
@@ -7526,7 +7891,7 @@ function uwSheet() {
 }
 function uwListe() {
   const W = UI.uw, t = klar(W.suche), passt = id => { const u = UEBUNGEN[id]; return !u.weg && (t ? klar(u.name).includes(t) || klar(u.gruppe).includes(t) : W.gruppe === 'Alle' || u.gruppe === W.gruppe) && (!W.koerper || u.koerper); }, weh = wehHeute(Z);
-  const reihe = (id, vorn) => { const u = UEBUNGEN[id], drin = W.drin.includes(id), w = weh.find(g => trifft(id, g)); return `<li><button data-a="uebung-wahl" data-id="${id}" ${drin ? 'disabled' : ''}><b>${vorn ? vorn + ': ' : ''}${esc(u.name)}</b><small>${drin ? 'Schon dabei' : esc(u.tipp || (u.eigen ? 'Von dir angelegt' : ''))}</small>${w && !drin ? `<small class="uw-weh">${w} schonst du heute</small>` : ''}</button>${u.eigen ? `<button class="btn-x" data-a="uw-del" data-id="${id}" aria-label="${esc(u.name)} löschen">✕</button>` : ''}</li>`; };
+  const reihe = (id, vorn) => { const u = UEBUNGEN[id], drin = W.drin.includes(id), w = weh.find(g => trifft(id, g)); return `<li class="${FIGUR.hat(id) ? 'mit-fig' : ''}">${figKnopf(id)}<button data-a="uebung-wahl" data-id="${id}" ${drin ? 'disabled' : ''}><b>${vorn ? vorn + ': ' : ''}${esc(u.name)}</b><small>${drin ? 'Schon dabei' : esc(u.tipp || (u.eigen ? 'Von dir angelegt' : ''))}</small>${w && !drin ? `<small class="uw-weh">${w} schonst du heute</small>` : ''}</button>${u.eigen ? `<button class="btn-x" data-a="uw-del" data-id="${id}" aria-label="${esc(u.name)} löschen">✕</button>` : ''}</li>`; };
   const stufen = !t && W.alt ? [[stufe(W.alt, -1), 'Leichter'], [stufe(W.alt, 1), 'Schwerer']].filter(x => x[0]) : [], ids = Object.keys(UEBUNGEN).filter(passt).filter(id => !stufen.some(x => x[0] === id)).sort((a, b) => !!UEBUNGEN[b].eigen - !!UEBUNGEN[a].eigen);
   const gr = W.gruppe === 'Alle' || t ? UEB_GRUPPEN.map(g => [g, ids.filter(id => UEBUNGEN[id].gruppe === g)]).filter(x => x[1].length) : [['', ids]];
   return `${stufen.length ? `<h4>Gleiche Bewegung</h4><ul class="uw-liste">${stufen.map(x => reihe(x[0], x[1])).join('')}</ul>` : ''}${gr.map(([g, l]) => `${g ? `<h4>${g}</h4>` : stufen.length ? '<h4>Alle für ' + W.gruppe + '</h4>' : ''}<ul class="uw-liste">${l.map(id => reihe(id)).join('')}</ul>`).join('')}${ids.length || stufen.length ? '' : '<p>Dazu finde ich nichts.</p>'}<button class="btn voll uw-neu" data-a="uw-neu">${t ? `„${esc(W.suche.trim().slice(0, 30))}“ selbst anlegen` : 'Eigene Übung anlegen'}</button>`;
@@ -7562,7 +7927,7 @@ function planSheet() {
   return `<h2 class="titel">${p.eigen ? 'Dein Training' : esc(p.name)}</h2>${p.eigen ? `<label class="feld"><span>Name</span><input type="text" id="pl-name" maxlength="40" value="${esc(p.name)}" autocomplete="off"></label>` : `<p>${esc(p.text)}.</p>`}
     <ul class="pl-liste">${p.uebungen.map((u, i) => { const U = UEBUNGEN[u.id], b = bereichVon(Z, u.id), n = satzZahl(Z, u), e = zaehltIn(U); return `<li><button class="es-name" data-a="pl-offen" data-i="${i}" aria-expanded="${offen === i}"><b>${esc(U.name)}</b><small>${u.skill ? `Skill ${esc(SKILLS.find(S => S.id === Z.training.skills.fokus[u.skill - 1]).name)}, ` : ''}${b.von}–${b.bis} ${e}${U.seite ? ' je Seite' : ''}</small></button>
       <div class="es-menge"><button data-a="pl-saetze" data-i="${i}" data-wert="-1" aria-label="${esc(U.name)}: ein Satz weniger" ${n <= 1 ? 'disabled' : ''}>−</button><span><output>${n}</output><small>${n === 1 ? 'Satz' : 'Sätze'}</small></span><button data-a="pl-saetze" data-i="${i}" data-wert="1" aria-label="${esc(U.name)}: ein Satz mehr" ${n >= 10 ? 'disabled' : ''}>+</button></div>
-      ${offen === i ? `<div class="es-tausch">${U.tipp ? `<p class="pl-tipp">${esc(U.tipp)}</p>` : ''}<div class="pl-bereich"><label class="feld"><span>${e} von</span><input type="number" inputmode="numeric" min="1" max="${hoechstens(U)}" value="${b.von}" data-pl="von" data-id="${u.id}"></label><label class="feld"><span>bis</span><input type="number" inputmode="numeric" min="1" max="${hoechstens(U)}" value="${b.bis}" data-pl="bis" data-id="${u.id}"></label></div>
+      ${offen === i ? `<div class="es-tausch"><div class="${FIGUR.hat(u.id) ? 'wo-zeig' : ''}">${figKnopf(u.id, true)}${U.tipp ? `<p class="pl-tipp">${esc(U.tipp)}</p>` : ''}</div><div class="pl-bereich"><label class="feld"><span>${e} von</span><input type="number" inputmode="numeric" min="1" max="${hoechstens(U)}" value="${b.von}" data-pl="von" data-id="${u.id}"></label><label class="feld"><span>bis</span><input type="number" inputmode="numeric" min="1" max="${hoechstens(U)}" value="${b.bis}" data-pl="bis" data-id="${u.id}"></label></div>
         <div class="pl-knoepfe"><button class="wahl" data-a="pl-tausch" data-i="${i}">Tauschen</button><button class="wahl" data-a="pl-hoch" data-i="${i}" ${i ? '' : 'disabled'}>Nach oben</button><button class="wahl" data-a="pl-weg" data-i="${i}">Entfernen</button></div></div>` : ''}</li>`; }).join('')}</ul>
     ${p.uebungen.length ? '' : '<p class="leise">Noch leer. Such dir die erste Übung aus.</p>'}<button class="btn btn-ghost voll" data-a="pl-plus">+ Übung</button>
     <label class="haken"><input type="checkbox" id="pl-rot" ${rot ? 'checked' : ''}><span>Gehört zu meinem Wechsel</span></label>
@@ -7663,6 +8028,9 @@ Object.assign(HANDLER, {
     UI.rueck = () => { x.weg = false; Z.training.plaene = plaene; meldeEigene(Z.training); if (UI.sheet === 'uebung' && UI.uw) aktualisiereSheet(uwSheet()); }; toast(`<span>${esc(x.name)} gelöscht</span><button data-a="rueck">Rückgängig</button>`, 'mit-rueck', 6000);
   },
   'tr-weh': el => { const g = el.dataset.id, l = wehHeute(Z), neu = l.includes(g) ? l.filter(x => x !== g) : l.concat(g); Z.training.weh = { datum: heute(), liste: neu }; vibriere(10); speichern(); render(); },
+  'ueb-zeig': el => { vibriere(8); uebungZeigen(el.dataset.id); const x = $('#ueb .btn-x'); if (x) x.focus({ preventScroll: true }); }, 'ueb-zu': () => vollZu('ueb'),
+  'ueb-nimm': el => { vollZu('ueb'); uwNimm(el.dataset.id); },
+  'ueb-halt': el => { const c = el.querySelector('canvas'); if (c.dataset.halt) { delete c.dataset.halt; c._zuletzt = performance.now(); FIG.sicht.add(c); figStart(); } else c.dataset.halt = '1'; el.querySelector('.ueb-takt').textContent = c.dataset.halt ? 'Abspielen' : 'Anhalten'; },
   'programm-ok': () => { Z.training.programmNeu = false; speichern(); render(); toast('Dein Athletenplan steht. Los geht’s.', 'erfolg'); },
   'programm': el => { const t = Z.training, P = PROGRAMME[el.dataset.wert], alt = { programm: t.programm, rotation: t.rotation, tage: t.tage.slice(), neu: t.programmNeu }, m = montagVon(heute()); if (!P) return; merkeWochenziel(Z, heute());
     aktion(() => { t.programm = el.dataset.wert; t.rotation = null; t.programmNeu = false; t.wahl = null; t.tage = P.tage.slice(); });
