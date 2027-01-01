@@ -400,5 +400,20 @@ console.log('\n12) Essen scannen, suchen, eigene Lebensmittel');
   pruefe(!/mampf/i.test(html.replace(/mampfDojo\.(v1|bilder)|'mampf-dojo'|solerooo\.github\.io\/mampf-dojo/g, '')), 'der alte Name steht nirgends mehr in der App');
   for (const f of ['modell.onnx', 'ort-wasm-simd-threaded.wasm', 'ort.mjs', 'LIZENZEN.md']) pruefe(fs.existsSync(path.join(__dirname, '..', 'scan', f)), 'scan/' + f + ' ist da');
 }
+abschnitt('13) Einträge ändern');
+{
+  const z = profil(), h = A.heute(); z.wochen.push(A.generiereWoche(z, { start: h, seed: 3 })); const s = z.wochen[0].tage[0].slots; s[1].gegessen = true; s[1].kcal = 629; s[1].protein = 32.4;
+  z.log[h] = { extras: [['Bier, 1,5 Gläser', 323, 3], ['Subway Teriyaki, 0,75 Portion', 1125, 53], ['Cookie subway, 1 Portion', 220, 2], ['Pizza Baguette, 2 Portionen', 600, 22], ['Granola mit Joghurt, 0,5 Schale', 181, 7]].map(([text, kcal, protein], i) => ({ id: 'a' + i, text, kcal, protein })) };
+  const summe = () => A.tagesEintraege(z, h).reduce((a, x) => a + x.kcal, 0), oben = () => A.tagesUebersicht(z)[h].kcal;
+  pruefe(oben() === 3078 && summe() === 3078 && A.tagesEintraege(z, h).length === 6, 'Liste und Anzeige oben ergeben dasselbe, Plan-Mahlzeit inbegriffen', oben() + '/' + summe());
+  s[1].anteil = .5; pruefe(oben() === 2449 + 315 && summe() === oben(), 'halbe Plan-Mahlzeit zählt halb'); s[1].anteil = -3; pruefe(oben() === 3078, 'kaputter Anteil zählt als ganze Portion'); delete s[1].anteil;
+  const x = z.log[h].extras, m = A.eintragMenge(x[3]); pruefe(m.name === 'Pizza Baguette' && m.einheit === 'Portion' && m.n === 2 && m.kcal === 300 && m.p === 11, 'Menge aus altem Eintrag gelesen');
+  m.n = 1; A.setzeEintrag(x[3], m); pruefe(x[3].kcal === 300 && x[3].protein === 11 && x[3].text === 'Pizza Baguette, 1 Portion' && summe() === oben() && oben() === 2778, '2 Portionen auf 1 geändert');
+  const g = A.eintragMenge(x[0]); pruefe(g.einheit === 'Glas' && g.n === 1.5, 'Mehrzahl wird zur Einheit'); g.n = 1; A.setzeEintrag(x[0], g); pruefe(x[0].text === 'Bier, 1 Glas' && x[0].kcal === 215, 'Glas richtig geschrieben');
+  const r = { id: 'r', text: 'Basmatireis, 80 g roh', kcal: 280, protein: 6 }, q = A.eintragMenge(r); pruefe(q.einheit === '100 g' && q.n === .8 && q.roh, 'Gramm und „roh“ gelesen');
+  const d = { id: 'd', text: 'Döner', kcal: 700, protein: 30 }, e = A.eintragMenge(d); e.n = .5; A.setzeEintrag(d, e); pruefe(d.text === 'Döner, 0,5 Portion' && d.kcal === 350 && A.eintragMenge(d).n === .5, 'Eintrag ohne Menge zählt als eine Portion');
+  const leer = A.eintragMenge({ id: 'e', text: '', kcal: 321 }); pruefe(leer.name === 'Extra' && leer.p === 0, 'nur Kalorien eingetragen'); const boese = A.eintragMenge({ id: 'b', text: 'Brot, 2 Scheiben', kcal: 200, protein: 8, m: { name: 5, einheit: {}, n: 'x' } }); pruefe(boese.name === 'Brot' && boese.einheit === 'Scheibe', 'kaputte Menge im Backup wird ignoriert');
+  const w = A.essenText(z, '200 g Hackfleisch')[0].x, mm = A.mengeAlsM(w), ww = A.essenWert(w); pruefe(Math.round(mm.kcal * mm.n) === ww.kcal && Math.round(mm.p * mm.n) === ww.protein, 'neue Einträge merken sich die Menge genau');
+}
 console.log(`\n${fehler ? '❌' : '✅'} ${ok} Prüfungen ok, ${fehler} fehlgeschlagen.`);
 process.exit(fehler ? 1 : 0);

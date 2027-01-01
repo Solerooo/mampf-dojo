@@ -60,6 +60,9 @@ Live: https://solerooo.github.io/mampf-dojo/ (GitHub Pages, Branch `main`, Root)
   Kein Lookbehind in regulären Ausdrücken (ältere iPhones).
 - **Neu in 2.5.0, Zutaten:** Synonyme mit `_` („saure_sahne“) gelten nur, wenn beide Wörter vorkommen. `essGrob` ordnet Unbekanntes nach dem letzten Wortteil ein und wird als
   „Mein Tipp“ gezeigt. `ESS_TROCKEN` (roh gewogen), `ESSEN_PACK` (Packung), `ESS_BELAG` (Honigbrot = Brot + Honig). Zutaten brauchen einen eigenen Eintrag, sonst landen sie beim Gericht.
+- **Neu in 2.6.0, Einträge ändern:** `tagesEintraege(z, datum)` liefert alles, was für den Tag zählt (abgehakte Plan-Mahlzeiten und Extras). Die Liste „Heute gegessen“ muss immer
+  dieselbe Summe zeigen wie `tagesUebersicht`. Extras haben ihre Menge in `m`, ältere nur im Text (`eintragMenge` liest beides). `slot.anteil` = gegessener Teil einer Plan-Mahlzeit.
+  Entfernen läuft über `eintragWeg` und lässt sich rückgängig machen.
 - **`.nojekyll` nicht löschen:** Die Seite ist fertig gebaut, GitHub Pages soll sie direkt ausliefern statt über Jekyll.
 - **Icon und Name:** iOS ändert beides an einer abgelegten Web-App nie. Dafür gibt es `umzugSheet` (Stand kopieren, neu ablegen, Stand einfügen).
 - Vollbild-Ebenen heißen `.vollbild` (Klasse `.voll` ist für breite Knöpfe vergeben). Uhrzeit immer über `stunde()` lesen (Tests setzen `UI.stundeTest`).

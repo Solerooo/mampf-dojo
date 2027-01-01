@@ -324,7 +324,12 @@ input[type=range] { width: 100%; accent-color: var(--pink); min-height: 44px; }
 
 .extra .schnell-reihe { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 .extra-liste { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-direction: column; }
-.extra-liste li { display: grid; grid-template-columns: 1fr auto 44px; gap: 8px; align-items: center; font-size: 14px; border-bottom: 2px dotted var(--linie); min-height: 44px; }
+.extra-liste li { display: grid; grid-template-columns: 1fr auto 44px; gap: 6px; align-items: center; border-top: 1px solid var(--strich); padding: 10px 0; }
+.extra-liste p { margin: 0; min-width: 0; } .extra-liste p b { display: block; font-size: 17px; line-height: 1.25; overflow-wrap: anywhere; } .extra-liste small { display: block; font-size: 15px; line-height: 1.35; color: var(--grau); margin-top: 2px; }
+.ein-aendern { min-height: 44px; padding: 0 14px; border: 0; background: var(--blatt-2); color: var(--text); font: 600 15px/1 var(--font); cursor: pointer; }
+.ein-summe { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; padding-top: 14px; border-top: 3px solid var(--text); font-size: 16px; } .ein-summe b { font: 400 25px/1 var(--font-display); margin-left: auto; }
+.ae-name { font-size: 19px; font-weight: 600; margin: 0 0 18px; overflow-wrap: anywhere; } .es-menge.ae-menge { grid-template-columns: 64px 1fr 64px; margin-top: 8px; } .ae-menge.es-menge > button, .ae-menge.es-menge span, .ae-menge.es-menge input { height: 64px; } .ae-menge span { background: var(--blatt-2); } .ae-menge.es-menge input { font-size: 30px; padding-bottom: 20px; } .ae-menge.es-menge small { font-size: 14px; bottom: 7px; } .ae-frage { margin: 20px 0 8px; font-weight: 600; } .ae-teile { display: grid; grid-template-columns: repeat(4, 1fr); } .ae-teile .wahl { min-height: 50px; font-size: 18px; justify-content: center; text-align: center; } .ae-zahlen { grid-template-columns: 1fr 1fr; margin: 20px 0 4px; } .ae-wert { margin: 20px 0 4px; font-size: 16px; } .ae-wert b { font: 400 30px/1 var(--font-display); margin-right: 8px; } .ae-sheet .btn-gross { margin-top: 16px; } .ae-weg { display: block; margin: 10px auto 0; min-height: 48px; }
+.mit-rueck { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; pointer-events: auto; } .mit-rueck button { min-height: 44px; padding: 0 12px; border: 0; background: #fff; color: #0D0B0B; font: 600 15px/1 var(--font); cursor: pointer; }
 .hinweis { background: #E3F6FF; color: var(--tinte); border: 2.5px solid var(--tusche); border-radius: 8px; padding: 10px 12px; font-size: 14px; margin: 8px 0; }
 .hinweis.warnung { background: #FFDEDE; }
 .hinweis .maskottchen-zeile { margin-bottom: 6px; }
@@ -909,7 +914,7 @@ textarea { width: 100%; border: 0; border-bottom: 2px solid var(--tinte-a); bord
 /* ---------------------------------------------------------------------
    App-Version: Bei JEDER Änderung hier UND in sw.js (VERSION) erhöhen!
    --------------------------------------------------------------------- */
-const APP_VERSION = '2.5.0';
+const APP_VERSION = '2.6.0';
 
 /* Supermarkt-Abteilungen in Lauf-Reihenfolge (Einkaufsliste wird so sortiert) */
 const ABTEILUNGEN = [
@@ -3162,6 +3167,8 @@ function findeTag(z, datum) {
   }
   return null;
 }
+/* Was von einer abgehakten Plan-Mahlzeit gegessen wurde. anteil: 0,5 = halbe Portion, fehlt = ganze */
+function slotWert(s) { const a = s.anteil > 0 && s.anteil <= 20 ? s.anteil : 1; return { kcal: Math.round(s.kcal * a), protein: rund1(s.protein * a), anteil: a }; }
 function tagesUebersicht(z) {
   const map = {};
   const neu = d => ({ datum: d, kcal: 0, protein: 0, gegessen: 0, slotAnzahl: 0, kcalListe: [], extrasKcal: 0, mahlzeiten: [], ziel: null, inPlan: false, chill: false, keinBock: false, magenTag: false, geloggt: false });
@@ -3170,7 +3177,7 @@ function tagesUebersicht(z) {
     e.inPlan = true; e.chill = !!t.chill; e.ziel = { kcal: t.zielKcal, protein: t.zielProtein };
     e.slotAnzahl = t.slots.length;
     for (const s of t.slots) if (s.gegessen) {
-      e.kcal += s.kcal; e.protein += s.protein; e.gegessen++; e.kcalListe.push(s.kcal); e.mahlzeiten.push(s);
+      const g = slotWert(s); e.kcal += g.kcal; e.protein += g.protein; e.gegessen++; e.kcalListe.push(g.kcal); e.mahlzeiten.push(s);
     }
   }
   for (const d of Object.keys(z.log)) {
@@ -4586,7 +4593,27 @@ function pruefungenGesamt(z, essen, training) {
 const klar = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, ' ').trim();
 function essenWert(x, n) { const f = (n == null ? x.n : n) * x.g / 100; return { kcal: Math.round(x.kcal * f), protein: Math.round(x.p * f) }; }
 const mengeZahl = n => String(Math.round(n * 100) / 100).replace('.', ',');
-function essenMenge(x) { const n = mengeZahl(x.n), mehr = { Scheibe: 'Scheiben', Schale: 'Schalen', Portion: 'Portionen', Schüssel: 'Schüsseln', Glas: 'Gläser', Tasse: 'Tassen', Dose: 'Dosen', Pizza: 'Pizzen', Kugel: 'Kugeln', Ei: 'Eier' }; return x.einheit === '100 g' ? `${mengeZahl(x.n * 100)} g${ESS_TROCKEN[x.name] ? x.roh ? ' roh' : ' gekocht' : ''}` : `${n} ${x.n > 1 ? mehr[x.einheit] || x.einheit : x.einheit}`; }
+const ESS_MEHR = { Scheibe: 'Scheiben', Schale: 'Schalen', Portion: 'Portionen', Schüssel: 'Schüsseln', Glas: 'Gläser', Tasse: 'Tassen', Dose: 'Dosen', Pizza: 'Pizzen', Kugel: 'Kugeln', Ei: 'Eier' };
+function essenMenge(x) { const n = mengeZahl(x.n); return x.einheit === '100 g' ? `${mengeZahl(x.n * 100)} g${ESS_TROCKEN[x.name] ? x.roh ? ' roh' : ' gekocht' : ''}` : `${n} ${x.n > 1 ? ESS_MEHR[x.einheit] || x.einheit : x.einheit}`; }
+/* ---------- Einträge des Tages: alles, was oben mitzählt, und wie man es ändert (AB 2.6.0) ----------
+   Ein Eintrag merkt sich in m die Menge: { name, einheit, n, kcal, p, roh }, kcal und p je Einheit.
+   Einträge von früher haben die Menge nur im Text („Subway Teriyaki, 0,75 Portion“), daraus wird sie gelesen. */
+function mengeAlsM(x) { return { name: x.name, einheit: x.einheit, n: x.n, kcal: x.kcal * x.g / 100, p: x.p * x.g / 100, roh: !!x.roh }; }
+function eintragMenge(x) {
+  const m = x.m, gut = v => typeof v === 'number' && Number.isFinite(v) && v >= 0;
+  if (m && typeof m.name === 'string' && typeof m.einheit === 'string' && m.n > 0 && gut(m.n) && gut(m.kcal) && gut(m.p)) return { name: m.name, einheit: m.einheit, n: m.n, kcal: m.kcal, p: m.p, roh: !!m.roh, voll: gut(m.voll) && m.voll > m.n ? m.voll : m.n };
+  const t = String(x.text || ''), q = t.match(/^(.+), (\d+(?:,\d+)?) ([^,\d]+)$/), zahlN = q ? parseFloat(q[2].replace(',', '.')) : 0;
+  if (!(zahlN > 0)) return { name: t || 'Extra', einheit: 'Portion', n: 1, kcal: x.kcal, p: x.protein || 0, roh: false, voll: 1, ohne: true };
+  const gramm = /^g( roh| gekocht)?$/.test(q[3]), n = gramm ? zahlN / 100 : zahlN, einheit = gramm ? '100 g' : Object.keys(ESS_MEHR).find(k => ESS_MEHR[k] === q[3]) || q[3];
+  return { name: q[1], einheit, n, kcal: x.kcal / n, p: (x.protein || 0) / n, roh: q[3] === 'g roh', voll: n };
+}
+function setzeEintrag(x, m) { x.m = m; x.kcal = Math.round(m.kcal * m.n); x.protein = Math.round(m.p * m.n); x.text = m.n === 1 && !/, \d/.test(x.text || '') ? m.name : `${m.name}, ${essenMenge(m)}`; }
+function tagesEintraege(z, datum) {
+  const l = [];
+  z.wochen.forEach((w, wi) => w.tage.forEach((t, ti) => { if (t.datum === datum) t.slots.forEach((s, si) => { if (!s.gegessen) return; const g = slotWert(s), r = rezeptVon(s.rid, s.mild); l.push({ art: 'plan', wi, ti, si, name: r.name, wann: SLOTS[si].name, menge: g.anteil === 1 ? '' : essenMenge({ name: '', einheit: 'Portion', n: g.anteil }), kcal: g.kcal, protein: g.protein }); }); }));
+  for (const x of (z.log[datum] && z.log[datum].extras) || []) { const m = eintragMenge(x); l.push({ art: 'extra', id: x.id, name: m.name, menge: m.ohne || (m.n === 1 && !/, \d/.test(x.text || '')) ? '' : essenMenge(m), kcal: x.kcal, protein: x.protein || 0 }); }
+  return l;
+}
 function eigenesEssen({ name, kcal, p, je, g }) { return je === '100' ? { name, kcal, p, einheit: '100 g', g: 100, n: Math.round((g || 100)) / 100, eigen: true } : { name, kcal, p, einheit: 'Portion', g: 100, n: 1, eigen: true }; }
 function rezeptAlsEssen(r) { return { name: r.name, kcal: Math.round(r.kcal), p: Math.round(r.protein), einheit: 'Portion', g: 100, n: 1, rezept: true }; }
 function essenListe(z) { return z.leben.essen.eigene.concat(ESSEN_DB, REZEPTE.map(rezeptAlsEssen)); }
@@ -4900,15 +4927,15 @@ function aktion(fn, optionen) {
 function setzeSpruch(kat) { UI.spruch = spruch(kat, Z); }
 
 /* ---------- Toasts & XP-Animation ---------- */
-function toast(html, typ) {
+function toast(html, typ, dauer) {
   const el = document.createElement('div');
   el.className = 'toast ' + (typ || '');
   el.innerHTML = html;
   const root = $('#toast-root');
   while (root.children.length >= 3) root.firstChild.remove();
   root.appendChild(el);
-  setTimeout(() => el.classList.add('weg'), 2600);
-  setTimeout(() => el.remove(), 3100);
+  setTimeout(() => el.classList.add('weg'), dauer || 2600);
+  setTimeout(() => el.remove(), (dauer || 2600) + 500);
 }
 function xpFloat(delta, pos) {
   const el = document.createElement('div');
@@ -5050,8 +5077,8 @@ function mahlzeitKarte(w, wi, ti, si, A, nurLesen) {
       </span>
     </button>
     ${nurLesen ? '' : `<div class="mz-knoepfe">
-      <button class="btn btn-essen ${slot.gegessen ? 'an' : ''}" data-a="essen" ${ctx} aria-pressed="${slot.gegessen}">${slot.gegessen ? '<span>✓ Gegessen</span><small>tippen = rückgängig</small>' : 'Gegessen!'}</button>
-      <button class="btn btn-ghost" data-a="tauschen" ${ctx} ${slot.gegessen ? 'disabled' : ''}>🔄 Tauschen</button>
+      <button class="btn btn-essen ${slot.gegessen ? 'an' : ''}" data-a="essen" ${ctx} aria-pressed="${slot.gegessen}">${slot.gegessen ? `<span>✓ ${slotWert(slot).anteil === 1 ? 'Gegessen' : esc(essenMenge({ name: '', einheit: 'Portion', n: slotWert(slot).anteil }))}</span><small>tippen = rückgängig</small>` : 'Gegessen!'}</button>
+      ${slot.gegessen ? `<button class="btn btn-ghost" data-a="eintrag-auf" data-art="plan" ${ctx}>Ändern</button>` : `<button class="btn btn-ghost" data-a="tauschen" ${ctx}>🔄 Tauschen</button>`}
     </div>`}
     ${slot.gegessen ? '<div class="stempel" aria-hidden="true">済</div>' : ''}
   </article>`;
@@ -5065,7 +5092,7 @@ const EXTRA_SCHNELL = [
 function renderEssenTag() {
   const h = heute(), ft = findeTag(Z, h);
   const e = SP.tu[h] || { kcal: 0, protein: 0, ziel: { kcal: ziele(Z).kcal, protein: ziele(Z).protein } };
-  let html = essenKarte() + lueckeKarte(true);
+  let html = essenKarte() + gegessenKarte(h, e) + lueckeKarte(true);
   if (!ft) {
     html += `<section class="panel leer">${maskottchen('besorgt', 'mittel')}<h2 class="titel">Kein Plan für heute</h2>
       <p>Lass uns schnell deinen Wochenplan erstellen – dauert nur ein paar Sekunden.</p>
@@ -5083,11 +5110,10 @@ function renderEssenTag() {
       </div>`;
     html += tag.slots.map((s, si) => mahlzeitKarte(w, wi, ti, si, A)).join('');
   }
-  // Extra gegessen
-  const extras = (Z.log[h] && Z.log[h].extras) || [];
+  // Nur Kalorien eintragen
   html += `<section class="panel extra">
-    <h3 class="titel-klein">Heute eingetragen</h3>
-    <p class="muted klein">Alles, was du außer der Reihe gegessen hast. Es zählt für Kalorien und XP.</p>
+    <h3 class="titel-klein">Schnell eintragen</h3>
+    <p class="muted klein">Wenn du nur die Kalorien weißt.</p>
     <div class="schnell-reihe">${EXTRA_SCHNELL.map((x, i) => `<button class="chip chip-btn" data-a="extra-schnell" data-i="${i}">${x.emoji} ${x.text} <small>${x.kcal}</small></button>`).join('')}</div>
     <form class="extra-form" data-form="extra">
       <input type="number" inputmode="numeric" name="kcal" min="1" max="5000" placeholder="kcal" aria-label="Kalorien" required>
@@ -5095,7 +5121,6 @@ function renderEssenTag() {
       <input type="text" name="text" maxlength="40" placeholder="Was? (optional)" aria-label="Beschreibung">
       <button class="btn" type="submit">Eintragen</button>
     </form>
-    ${extras.length ? `<ul class="extra-liste">${extras.map(x => `<li><span>${esc(x.text || 'Extra')}</span><b>${fmtZahl(x.kcal)} kcal${x.protein ? ' · ' + x.protein + ' g P' : ''}</b><button class="btn-x" data-a="extra-del" data-id="${x.id}" aria-label="Eintrag löschen">✕</button></li>`).join('')}</ul>` : ''}
   </section>`;
   return html;
 }
@@ -5747,7 +5772,7 @@ const HANDLER = {
     const c = ctxAus(el), w = Z.wochen[c.w], slot = w.tage[c.t].slots[c.s], datum = w.tage[c.t].datum;
     const vorher = (berechneSpielstand(Z).proTag[datum] || {}).zielErreicht;
     aktion(() => {
-      slot.gegessen = !slot.gegessen;
+      slot.gegessen = !slot.gegessen; delete slot.anteil;
       if (slot.gegessen) {
         vibriere(25);
         UI.effekt = { karte: `${c.w}-${c.t}-${c.s}`, kcal: slot.kcal };
@@ -5790,7 +5815,7 @@ const HANDLER = {
     const x = EXTRA_SCHNELL[+el.dataset.i];
     aktion(() => { extraEintragen(x.kcal, x.protein, x.emoji + ' ' + x.text); setzeSpruch('abgehakt'); }, { xpPos: posVon(el) });
   },
-  'extra-del': el => aktion(() => { const l = Z.log[heute()]; if (l && l.extras) l.extras = l.extras.filter(x => x.id !== el.dataset.id); }),
+  'extra-del': el => eintragWeg({ art: 'extra', id: el.dataset.id, datum: el.dataset.datum || heute() }),
   'woche-neu': () => oeffneAngebotsCheck(),
   'gen-start': el => { UI.genStart = el.dataset.wert; aktualisiereSheet(angebotsSheet()); },
   'angebot-toggle': el => {
@@ -5849,10 +5874,10 @@ const HANDLER = {
   'update-zu': () => { const b = $('#update-banner'); if (b) b.remove(); },
 };
 function filterGeaendert() { if (UI.sheet === 'filter') aktualisiereSheet(filterSheet()); render(); }
-function extraEintragen(kcal, protein, text) {
+function extraEintragen(kcal, protein, text, m) {
   const h = heute(), l = Z.log[h] = Z.log[h] || {};
   l.extras = l.extras || [];
-  l.extras.push({ id: erstelleId('x'), kcal: Math.round(kcal), protein: Math.round(protein || 0), text: text || '' });
+  l.extras.push(Object.assign({ id: erstelleId('x'), kcal: Math.round(kcal), protein: Math.round(protein || 0), text: text || '' }, m ? { m } : null));
   if (!findeTag(Z, h)) { const zz = ziele(Z); l.ziel = { kcal: zz.kcal, protein: zz.protein }; }
 }
 const FORMULARE = {
@@ -7330,7 +7355,7 @@ Object.assign(HANDLER, {
     // Korrigiert, ergänzt oder andere Menge: die Mahlzeit zum Foto merken, damit der Scanner sie beim nächsten Mal genauso vorschlägt
     const l = M.liste.filter(x => findeEssen(Z, x.name)).slice(0, 8).map(x => { const b = findeEssen(Z, x.name); return { name: x.name, n: b.einheit === x.einheit && b.g === x.g ? x.n : Math.round(x.n * x.g / b.g * 100) / 100 || .1 }; }); if (M.vektor && M.fotos.length === 1 && l.length && (M.hand.length || l.some(x => x.n !== findeEssen(Z, x.name).n))) E.gelernt = [{ l: l.map(x => [x.name, x.n]), v: vekText(M.vektor) }].concat(E.gelernt).slice(0, 40);
     E.zuletzt = [...new Set(M.liste.map(x => x.name).filter(n => findeEssen(Z, n)).concat(E.zuletzt))].slice(0, 12);
-    schliesseSheet(); M.fotos.forEach(f => URL.revokeObjectURL(f)); aktion(() => { M.liste.forEach(x => { const w = essenWert(x); extraEintragen(w.kcal, w.protein, `${x.name}, ${essenMenge(x)}`); }); setzeSpruch('abgehakt'); }, { xpPos: { x: innerWidth / 2, y: innerHeight / 2 } }); toast(`Eingetragen: <b>+${fmtZahl(sum)} kcal</b>`, 'erfolg'); trommel(0, .5); UI.mahl = null;
+    schliesseSheet(); M.fotos.forEach(f => URL.revokeObjectURL(f)); aktion(() => { M.liste.forEach(x => { const w = essenWert(x); extraEintragen(w.kcal, w.protein, `${x.name}, ${essenMenge(x)}`, mengeAlsM(x)); }); setzeSpruch('abgehakt'); }, { xpPos: { x: innerWidth / 2, y: innerHeight / 2 } }); toast(`Eingetragen: <b>+${fmtZahl(sum)} kcal</b>`, 'erfolg'); trommel(0, .5); UI.mahl = null;
   },
 });
 FORMULARE.esneu = f => {
@@ -7338,6 +7363,65 @@ FORMULARE.esneu = f => {
   if (!name) return; if (!(kcal >= 0) || kcal > (n.je === '100' ? 900 : 5000)) { toast(n.je === '100' ? 'Pro 100 g sind höchstens 900 kcal möglich.' : 'Bitte kcal zwischen 0 und 5000 eingeben.', 'fehler'); return; } if (p < 0 || p > (n.je === '100' ? 100 : 400)) { toast('Bitte prüf das Protein.', 'fehler'); return; }
   const x = eigenesEssen({ name, kcal, p, je: n.je, g }), E = Z.leben.essen; E.eigene = [x].concat(E.eigene.filter(y => y.name !== name)).slice(0, 200); speichern(); UI.mahl.neu = null; UI.mahl.suche = UI.mahl.suche.split(', ').filter(t => klar(t) !== klar(name) && t !== n.name).join(', '); if (essenSuche(Z, UI.mahl.suche, 1).length) UI.mahl.suche = ''; UI.mahl.liste = UI.mahl.liste.filter(y => y.name !== name); mahlDazu(x, true); essenZeigen(); toast(`„${esc(name)}“ gemerkt.`, 'erfolg');
 };
+
+/* ---------- „Heute gegessen“: jeder Posten, der oben zählt, mit Ändern und Entfernen ---------- */
+function gegessenKarte(datum, e) {
+  const l = tagesEintraege(Z, datum); if (!l.length) return '';
+  return `<section class="panel gegessen-karte"><h3 class="titel-klein">Heute gegessen</h3><ul class="extra-liste">${l.map(x => { const d = x.art === 'plan' ? `data-art="plan" data-w="${x.wi}" data-t="${x.ti}" data-s="${x.si}"` : `data-art="extra" data-id="${esc(x.id)}"`; return `<li><p><b>${esc(x.name)}</b>${x.wann || x.menge ? `<small>${x.wann ? esc(x.wann) + ' aus dem Plan' + (x.menge ? ', ' : '') : ''}${esc(x.menge)}</small>` : ''}<small>${fmtZahl(x.kcal)} kcal, ${fmtZahl(x.protein)} g Protein</small></p><button class="ein-aendern" data-a="eintrag-auf" ${d} data-datum="${datum}" aria-label="${esc(x.name)} ändern">Ändern</button><button class="btn-x" data-a="eintrag-weg" ${d} data-datum="${datum}" aria-label="${esc(x.name)} entfernen">✕</button></li>`; }).join('')}</ul>
+    <p class="ein-summe"><span>Zusammen</span><b>${fmtZahl(e.kcal)} kcal</b><span>${fmtZahl(e.protein)} g Protein</span></p></section>`;
+}
+function eintragZu(el) {
+  const d = el.dataset; if (d.art !== 'plan') return { art: 'extra', id: d.id, datum: d.datum || heute() };
+  const c = ctxAus(el); return { art: 'plan', w: c.w, t: c.t, s: c.s, datum: Z.wochen[c.w].tage[c.t].datum };
+}
+function eintragFinden(o) {
+  if (o.art === 'plan') { const w = Z.wochen[o.w], t = w && w.tage[o.t], s = t && t.slots[o.s]; return s && s.gegessen ? s : null; }
+  const l = Z.log[o.datum]; return (l && l.extras || []).find(x => x.id === o.id) || null;
+}
+function eintragWeg(o) {
+  const x = eintragFinden(o); if (!x) return; let name, kcal, zurueck;
+  if (o.art === 'plan') { const g = slotWert(x), alt = x.anteil; name = rezeptVon(x.rid, x.mild).name; kcal = g.kcal; zurueck = () => { x.gegessen = true; if (alt) x.anteil = alt; }; aktion(() => { x.gegessen = false; delete x.anteil; }); }
+  else { const l = Z.log[o.datum], i = l.extras.indexOf(x); name = x.text || 'Extra'; kcal = x.kcal; zurueck = () => { const t = Z.log[o.datum] = Z.log[o.datum] || {}; t.extras = t.extras || []; if (!t.extras.some(y => y.id === x.id)) t.extras.splice(i, 0, x); }; aktion(() => { l.extras.splice(i, 1); }); }
+  UI.rueck = zurueck; toast(`<span>${esc(name)} entfernt, <b>−${fmtZahl(kcal)} kcal</b></span><button data-a="rueck">Rückgängig</button>`, 'erfolg mit-rueck', 6000);
+}
+function aendernAuf(o) {
+  const x = eintragFinden(o); if (!x) return; let m;
+  if (o.art === 'plan') { const r = rezeptVon(x.rid, x.mild); const a = slotWert(x).anteil; m = { name: r.name, einheit: 'Portion', n: a, kcal: x.kcal, p: x.protein, voll: Math.max(1, a) }; } else m = eintragMenge(x);
+  UI.aendern = { o, m, n0: m.voll, kcal0: Math.round(m.kcal * m.n) }; const A = UI.aendern, hundert = m.einheit === '100 g';
+  oeffneSheet(`<h2 class="titel">Eintrag ändern</h2><p class="ae-name">${esc(m.name)}</p>
+    <h3 class="titel-klein">Wie viel war es?</h3>
+    <div class="es-menge ae-menge"><button data-a="ae-pm" data-wert="-1" aria-label="weniger">−</button><span><input type="text" inputmode="decimal" id="ae-n" aria-label="Menge"><small id="ae-einheit">${hundert ? 'Gramm' : esc(m.einheit)}</small></span><button data-a="ae-pm" data-wert="1" aria-label="mehr">+</button></div>
+    <p class="ae-frage">Nicht alles aufgegessen?</p><div class="wahl-reihe ae-teile">${[[.25, '¼'], [.5, '½'], [.75, '¾'], [1, 'Alles']].map(([v, t]) => `<button class="wahl" data-a="ae-teil" data-wert="${v}" aria-label="${v === 1 ? 'Alles' : v * 100 + ' Prozent'}">${t}</button>`).join('')}</div>
+    ${o.art === 'plan' ? '<p class="ae-wert"><b id="ae-kcal-text"></b> <span id="ae-p-text"></span></p>' : '<div class="es-zahlen ae-zahlen"><label class="feld"><span>kcal</span><input type="text" inputmode="decimal" id="ae-kcal"></label><label class="feld"><span>Protein (g)</span><input type="text" inputmode="decimal" id="ae-p"></label></div>'}
+    <button class="btn btn-gross btn-essen voll" data-a="ae-ok">Speichern</button><button class="btn-text ae-weg" data-a="ae-weg">Ganz entfernen</button>`, 'ae-sheet');
+  UI.sheet = 'aendern'; A.hundert = hundert; aendernZeigen();
+}
+/* Füllt die Felder aus UI.aendern, das gerade bediente Feld bleibt unberührt */
+function aendernZeigen(ausser) {
+  const A = UI.aendern, m = A.m, kcal = Math.round(m.kcal * m.n), p = Math.round(m.p * m.n), setze = (id, t) => { const f = $('#' + id); if (f && id !== ausser) f.value = t; };
+  setze('ae-n', mengeZahl(A.hundert ? m.n * 100 : m.n)); setze('ae-kcal', String(kcal)); setze('ae-p', String(p));
+  if ($('#ae-kcal-text')) { $('#ae-kcal-text').textContent = fmtZahl(kcal) + ' kcal'; $('#ae-p-text').textContent = p + ' g Protein'; }
+  if (!A.hundert) $('#ae-einheit').textContent = m.n > 1 ? ESS_MEHR[m.einheit] || m.einheit : m.einheit;
+  document.querySelectorAll('.ae-teile .wahl').forEach(b => { const an = Math.abs(A.n0 * +b.dataset.wert - m.n) < .006; b.classList.toggle('an', an); b.setAttribute('aria-pressed', an); });
+}
+document.addEventListener('input', e => {
+  const id = e.target.id, A = UI.aendern; if (!A || UI.sheet !== 'aendern' || !['ae-n', 'ae-kcal', 'ae-p'].includes(id)) return; const v = zahl(e.target.value);
+  A.leer = id === 'ae-n' && !(v > 0) ? true : id === 'ae-n' ? false : A.leer; if (!(v >= 0) || v === null) return;
+  if (id === 'ae-n') { if (v > 0) A.m.n = Math.min(60, A.hundert ? v / 100 : v); } else A.m[id === 'ae-kcal' ? 'kcal' : 'p'] = Math.min(id === 'ae-kcal' ? 9000 : 900, v) / A.m.n;
+  aendernZeigen(id);
+});
+Object.assign(HANDLER, {
+  'eintrag-auf': el => aendernAuf(eintragZu(el)), 'eintrag-weg': el => eintragWeg(eintragZu(el)),
+  'rueck': el => { const f = UI.rueck, t = el.closest('.toast'); UI.rueck = null; if (t) t.remove(); if (f) aktion(f); },
+  'ae-pm': el => { const A = UI.aendern, s = ['Stück', 'Scheibe', 'Kugel', 'EL', 'Riegel', 'Ei'].includes(A.m.einheit) ? .5 : .25; A.m.n = Math.min(60, Math.max(s, Math.round((A.m.n + s * +el.dataset.wert) * 100) / 100)); A.leer = false; vibriere(10); aendernZeigen(); },
+  'ae-teil': el => { const A = UI.aendern; A.m.n = A.n0 * +el.dataset.wert; A.leer = false; vibriere(10); aendernZeigen(); },
+  'ae-weg': () => { const o = UI.aendern.o; schliesseSheet(); eintragWeg(o); },
+  'ae-ok': () => {
+    const A = UI.aendern, m = A.m, x = eintragFinden(A.o); if (A.leer) { toast('Wie viel war es? Zum Löschen auf „Ganz entfernen“ tippen.', 'fehler'); return; } schliesseSheet(); if (!x) return; m.n = Math.round(m.n * 1000) / 1000;
+    aktion(() => { if (A.o.art === 'plan') { if (m.n === 1) delete x.anteil; else x.anteil = Math.min(20, m.n); } else setzeEintrag(x, { name: m.name, einheit: m.einheit, n: m.n, kcal: m.kcal, p: m.p, roh: !!m.roh, voll: Math.max(A.n0, m.n) }); });
+    const neu = A.o.art === 'plan' ? slotWert(x).kcal : x.kcal; toast(neu === A.kcal0 ? 'Gespeichert.' : `Geändert: ${fmtZahl(A.kcal0)} → <b>${fmtZahl(neu)} kcal</b>`, 'erfolg');
+  },
+});
 
 /* =====================================================================
    UMZUG: iOS ändert Name und Icon einer abgelegten Web-App nie. Deshalb: Stand kopieren,
