@@ -69,6 +69,11 @@ Live: https://solerooo.github.io/mampf-dojo/ (GitHub Pages, Branch `main`, Root)
   Geänderte und eigene Trainings liegen in `Z.training.plaene`, eigene Übungen in `Z.training.eigene` (`meldeEigene` trägt sie in `UEBUNGEN` ein), Wiederholungsbereiche in `Z.training.bereich`.
   Alles davon läuft beim Laden durch `pruefeTraining`. Namen eigener Übungen immer mit `esc()` ausgeben.
 - **Nachschlag (2.7.1):** `laufend.zu` zeigt auf eine beendete Einheit. `beendetEinheit` hängt die fertigen Sätze dort an, bis dahin zählt die alte Einheit unverändert weiter.
+- **Neu in 2.8.0, Scrollen:** Vollbild-Feed zum Wischen statt Insta. Inhalte im Datenteil (`SC_JP`, `SC_ZITATE`, `SC_ANSAGEN`, `SC_WISSEN`, `SC_LESEN`), **Reihenfolge nie ändern, nur hinten anhängen**
+  (Kennung = Buchstabe + Nummer, daran hängen Gemerktes und gelernte Sätze). Jedes Zitat braucht eine echte Quelle, Unsicheres steht als „zugeschrieben“ da.
+  `scNaechste` mischt nach `SC_MUSTER`, mit jedem gelesenen Stück kommen mehr lange Texte. Nach 24 Karten kommt eine Pause. XP gibt es fürs Lesen, Stillhalten und Antworten, **nie fürs Wischen**.
+  Stand in `Z.leben.scroll` (`pruefeScroll`, `mischeScroll`). Klassen im Feed beginnen mit `sc-`. Zeichnungen liegen in `assets/scroll/` (720 × 1280, unteres Drittel dunkel für den Text) und im eigenen
+  Cache `dojo-scroll-1`, der Updates übersteht. Ersetzt du ein Bild, `ZEICHNUNGEN` in `sw.js` hochzählen.
 - **Nach einer Zahleneingabe nie im `change`-Ereignis neu zeichnen:** Der Tipp auf den nächsten Knopf geht sonst verloren. Werte an Ort und Stelle auffrischen (`mahlZahlen`).
 - **`.nojekyll` nicht löschen:** Die Seite ist fertig gebaut, GitHub Pages soll sie direkt ausliefern statt über Jekyll.
 - **Icon und Name:** iOS ändert beides an einer abgelegten Web-App nie. Dafür gibt es `umzugSheet` (Stand kopieren, neu ablegen, Stand einfügen).

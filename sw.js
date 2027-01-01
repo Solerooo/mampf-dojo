@@ -2,8 +2,9 @@
    - index.html: network-first (neue Version sofort, offline aus dem Cache)
    - alles andere: cache-first
    - VERSION bei JEDER Änderung erhöhen (gleich wie APP_VERSION in index.html)! */
-const VERSION = '2.7.1';
+const VERSION = '2.8.0';
 const CACHE = 'mampf-dojo-' + VERSION;
+const ZEICHNUNGEN = 'dojo-scroll-1'; // bleibt bei Updates erhalten, sonst lädt jedes Update 4 MB Bilder neu. Ändert sich ein Bild, hochzählen
 const DATEIEN = [
   './',
   './index.html',
@@ -68,7 +69,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k.startsWith('mampf-dojo-') && k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => (k.startsWith('mampf-dojo-') && k !== CACHE) || (k.startsWith('dojo-scroll-') && k !== ZEICHNUNGEN)).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -89,6 +90,10 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return; // externe Links (Prospekte) nicht anfassen
   if (/\/scan\/.+\.(onnx|wasm)$/.test(url.pathname)) return; // große Scan-Dateien: Die Seite legt sie selbst in „dojo-scan-1“ ab, unabhängig von der Version
 
+  if (url.pathname.includes('/assets/scroll/')) { // cache-first im eigenen Speicher
+    event.respondWith(caches.open(ZEICHNUNGEN).then(async c => { const da = await c.match(req, { ignoreSearch: true }); if (da) return da; const netz = await fetch(req); if (netz && netz.ok) c.put(req, netz.clone()); return netz; }).catch(() => Response.error()));
+    return;
+  }
   if (istSeite(req, url)) {
     // network-first mit Zeitlimit, Fallback Cache
     event.respondWith((async () => {
