@@ -2,7 +2,7 @@
    - index.html: network-first (neue Version sofort, offline aus dem Cache)
    - alles andere: cache-first
    - VERSION bei JEDER Änderung erhöhen (gleich wie APP_VERSION in index.html)! */
-const VERSION = '2.8.0';
+const VERSION = '2.9.0';
 const CACHE = 'mampf-dojo-' + VERSION;
 const ZEICHNUNGEN = 'dojo-scroll-1'; // bleibt bei Updates erhalten, sonst lädt jedes Update 4 MB Bilder neu. Ändert sich ein Bild, hochzählen
 const DATEIEN = [
@@ -41,12 +41,6 @@ const DATEIEN = [
   './assets/bilder/k-wasser.webp',
   './assets/bilder/kopf.webp',
   './assets/bilder/leben.webp',
-  './assets/bilder/maske1.webp',
-  './assets/bilder/maske2.webp',
-  './assets/bilder/maske3.webp',
-  './assets/bilder/maske4.webp',
-  './assets/bilder/maske5.webp',
-  './assets/bilder/maske6.webp',
   './assets/bilder/projekt.webp',
   './assets/bilder/schatten.webp',
   './assets/bilder/training.webp',
@@ -90,7 +84,7 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return; // externe Links (Prospekte) nicht anfassen
   if (/\/scan\/.+\.(onnx|wasm)$/.test(url.pathname)) return; // große Scan-Dateien: Die Seite legt sie selbst in „dojo-scan-1“ ab, unabhängig von der Version
 
-  if (url.pathname.includes('/assets/scroll/')) { // cache-first im eigenen Speicher
+  if (/\/assets\/(scroll|masken)\//.test(url.pathname)) { // cache-first im eigenen Speicher
     event.respondWith(caches.open(ZEICHNUNGEN).then(async c => { const da = await c.match(req, { ignoreSearch: true }); if (da) return da; const netz = await fetch(req); if (netz && netz.ok) c.put(req, netz.clone()); return netz; }).catch(() => Response.error()));
     return;
   }

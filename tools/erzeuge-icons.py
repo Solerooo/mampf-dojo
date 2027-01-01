@@ -1,4 +1,4 @@
-# Erzeugt alle App-Icons: weiße Hörnermaske (assets/bilder/maske2.webp) auf tiefrotem Verlauf.
+# Erzeugt alle App-Icons: weiße Hörnermaske (tools/icon-maske.webp) auf tiefrotem Verlauf.
 # Aufruf (Pillow nötig):  python3 tools/erzeuge-icons.py
 import base64, io, os
 from PIL import Image, ImageDraw
@@ -16,7 +16,7 @@ def verlauf(s):
     return im.convert('RGBA')
 
 def icon(s, anteil, rund):
-    k = 2; b = verlauf(s * k); m = Image.open(os.path.join(W, 'assets/bilder/maske2.webp')).convert('RGBA')
+    k = 2; b = verlauf(s * k); m = Image.open(os.path.join(W, 'tools/icon-maske.webp')).convert('RGBA')
     f = s * k * anteil / max(m.size); m = m.resize((round(m.width * f), round(m.height * f)), Image.LANCZOS)
     b.alpha_composite(m, ((b.width - m.width) // 2, round((b.height - m.height) * .47)))
     if rund:

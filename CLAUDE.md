@@ -34,7 +34,7 @@ Live: https://solerooo.github.io/mampf-dojo/ (GitHub Pages, Branch `main`, Root)
 - Schriften lokal: `Anton` (Überschriften, Zahlen, Knöpfe), `DMSerif` (Sprüche), `DelaSFX` nur für die japanischen Zeichen in
   der Oberfläche. Neue Kanji/Katakana in Knöpfen oder Kacheln → Schrift neu subsetten, sonst fehlen Zeichen.
 - Überschriften mit `zieh()` (äußere Buchstaben gestreckt). Keine Emojis: `ohneBunt()` entfernt Bildzeichen aus den alten Texten.
-- Bilder in `assets/bilder/`: Figuren (`hero, essen, training, arbeit, kopf, projekt, leben, schatten`), Ränge `maske1–6`,
+- Bilder in `assets/bilder/`: Figuren (`hero, essen, training, arbeit, kopf, projekt, leben, schatten`), Masken in `assets/masken/` (siehe 2.9.0),
   Gewohnheiten `k-*`, Körper `vorn/hinten` + `zonen-*.png` (Muskelnummer × 16). Herkunft: design/PROMPTS.md.
   Jede Datei in `assets/` muss in `sw.js` → `DATEIEN` stehen, alle Bilder zusammen unter 900 KB (Test prüft beides).
 - Körper: WebGL verformt die Zeichnung nach den Muskel-Leveln (`koerper.js`-Block, `KB…`), gezeigt wird eine 2D-Kopie.
@@ -74,6 +74,10 @@ Live: https://solerooo.github.io/mampf-dojo/ (GitHub Pages, Branch `main`, Root)
   `scNaechste` mischt nach `SC_MUSTER`, mit jedem gelesenen Stück kommen mehr lange Texte. Nach 24 Karten kommt eine Pause. XP gibt es fürs Lesen, Stillhalten und Antworten, **nie fürs Wischen**.
   Stand in `Z.leben.scroll` (`pruefeScroll`, `mischeScroll`). Klassen im Feed beginnen mit `sc-`. Zeichnungen liegen in `assets/scroll/` (720 × 1280, unteres Drittel dunkel für den Text) und im eigenen
   Cache `dojo-scroll-1`, der Updates übersteht. Ersetzt du ein Bild, `ZEICHNUNGEN` in `sw.js` hochzählen.
+- **Neu in 2.9.0, Masken:** Jedes Level von 1 bis 50 hat eine eigene Maske (`assets/masken/m01.webp` bis `m50.webp`, 440 × 440, durchsichtig). Zehn Ränge (`RAENGE`) mit je fünf Stufen I bis V,
+  `MASKEN_NEU` sagt, was neu ist. `rangInfo(level)`, `maskeNr(level)`, `maske(level, klasse)`. Nach Level 50 bleibt die letzte Maske („Legende V +3“). Die XP je Level sind unverändert.
+  `aufstiegSzene(level, neu)`: neuer Rang = alte Maske zerspringt, neue Stufe = alte Maske glüht auf und kommt ausgebaut zurück. Die Masken liegen wie die Scroll-Bilder im Cache `dojo-scroll-1`,
+  die nächste wird vorgeladen (`maskeVorladen`). Gesperrte Masken zeigt die Leiter nur als Umriss.
 - **Nach einer Zahleneingabe nie im `change`-Ereignis neu zeichnen:** Der Tipp auf den nächsten Knopf geht sonst verloren. Werte an Ort und Stelle auffrischen (`mahlZahlen`).
 - **`.nojekyll` nicht löschen:** Die Seite ist fertig gebaut, GitHub Pages soll sie direkt ausliefern statt über Jekyll.
 - **Icon und Name:** iOS ändert beides an einer abgelegten Web-App nie. Dafür gibt es `umzugSheet` (Stand kopieren, neu ablegen, Stand einfügen).
