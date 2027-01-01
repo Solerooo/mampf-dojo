@@ -68,6 +68,7 @@ Live: https://solerooo.github.io/mampf-dojo/ (GitHub Pages, Branch `main`, Root)
   `naechsterPlan` nimmt das Training, das am besten zu `PAUSE_TAGE` und Muskelkater (`Z.training.weh`) passt, `einheitHeute` lässt schmerzende Muskeln weg und füllt aus `ERSATZ` auf.
   Geänderte und eigene Trainings liegen in `Z.training.plaene`, eigene Übungen in `Z.training.eigene` (`meldeEigene` trägt sie in `UEBUNGEN` ein), Wiederholungsbereiche in `Z.training.bereich`.
   Alles davon läuft beim Laden durch `pruefeTraining`. Namen eigener Übungen immer mit `esc()` ausgeben.
+- **Nachschlag (2.7.1):** `laufend.zu` zeigt auf eine beendete Einheit. `beendetEinheit` hängt die fertigen Sätze dort an, bis dahin zählt die alte Einheit unverändert weiter.
 - **Nach einer Zahleneingabe nie im `change`-Ereignis neu zeichnen:** Der Tipp auf den nächsten Knopf geht sonst verloren. Werte an Ort und Stelle auffrischen (`mahlZahlen`).
 - **`.nojekyll` nicht löschen:** Die Seite ist fertig gebaut, GitHub Pages soll sie direkt ausliefern statt über Jekyll.
 - **Icon und Name:** iOS ändert beides an einer abgelegten Web-App nie. Dafür gibt es `umzugSheet` (Stand kopieren, neu ablegen, Stand einfügen).

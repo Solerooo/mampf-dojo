@@ -727,7 +727,7 @@ input[type=text], input[type=number], input[type=search], input[type=date], inpu
 .wo-inhalt { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px 28px; display: flex; flex-direction: column; gap: 14px; } .wo-hinweis { margin: 0; font-size: 15px; } .wo-uebung { background: var(--blatt); padding: 16px 16px 6px; flex: none; clip-path: var(--ecke); } .wo-uebung header { display: flex; justify-content: space-between; align-items: center; gap: 10px; } .wo-uebung h3 { font: 400 26px/1.05 var(--font-display); margin: 0; } .wo-uebung p { margin: 0 0 10px; font-size: 14px; color: var(--grau); } .wo-uebung ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .satz { display: grid; grid-template-columns: 20px 1fr 1fr 56px; gap: 8px; align-items: center; } .satz-nr { font: 400 20px/1 var(--font-display); color: var(--grau); text-align: center; } .satz label { position: relative; } .satz input { min-height: 54px; font: 400 25px/1 var(--font-display); padding: 6px 42px 6px 12px; } .satz label span { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--grau); pointer-events: none; }
 .satz.ohne-kg { grid-template-columns: 20px 1fr 56px; } .wo-uebung p.wo-tipp { color: var(--text); font-size: 15px; margin-bottom: 4px; } .wo-mehr { display: flex; justify-content: space-between; gap: 12px; } .wo-uebung header { align-items: flex-start; margin-bottom: 6px; } .tr-heute .knopf-reihe .btn { font-size: 17px; padding: 8px 6px; } .wo-uebung h3 { overflow-wrap: anywhere; }
-.tr-frage { font: 600 16px/1.3 var(--font); margin: 16px 0 8px; } .tr-weh .wahl { padding: 10px 13px; } .tr-raus { margin: 14px 0 0; } .tr-heute .plan-liste { margin-top: 14px; } .tr-heute .plan-liste li { flex-wrap: wrap; gap: 2px 12px; } .plan-liste li.neu b { text-decoration: underline; text-decoration-color: var(--rot-a); text-decoration-thickness: 2px; text-underline-offset: 4px; } .warum { margin: 8px 0 0; padding: 0; list-style: none; } .warum li { padding: 8px 0; font-size: 15px; line-height: 1.45; }
+.tr-naechstes { margin: 18px 0 0; font-weight: 600; } .tr-plus { display: block; margin-top: 2px; } .tr-frage { font: 600 16px/1.3 var(--font); margin: 16px 0 8px; } .tr-weh .wahl { padding: 10px 13px; } .tr-raus { margin: 14px 0 0; } .tr-heute .plan-liste { margin-top: 14px; } .tr-heute .plan-liste li { flex-wrap: wrap; gap: 2px 12px; } .plan-liste li.neu b { text-decoration: underline; text-decoration-color: var(--rot-a); text-decoration-thickness: 2px; text-underline-offset: 4px; } .warum { margin: 8px 0 0; padding: 0; list-style: none; } .warum li { padding: 8px 0; font-size: 15px; line-height: 1.45; }
 .uw-sheet input[type=search] { width: 100%; margin: 6px 0 12px; } .uw-filter .wahl { padding: 10px 13px; } .uw-koerper { margin: 10px 0 4px; width: 100%; } .sheet.uw-sheet h4, .sheet.pl-sheet h4 { font: 400 21px/1.2 var(--font-display); margin: 22px 0 4px; }
 .uw-liste, .pl-wahl, .pl-liste { list-style: none; margin: 0; padding: 0; } .uw-liste li, .pl-wahl li { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--strich); } .uw-liste li > button:first-child, .pl-wahl li > button:first-child { flex: 1; min-width: 0; min-height: 56px; padding: 11px 0; border: 0; background: none; color: var(--text); text-align: left; font: inherit; cursor: pointer; } .uw-liste b, .pl-wahl b { display: block; font-size: 17px; line-height: 1.25; } .uw-liste small, .pl-wahl small { display: block; font-size: 14px; line-height: 1.4; color: var(--grau); margin-top: 2px; } .uw-liste .uw-weh, .pl-wahl .uw-weh { color: var(--rot-t); font-weight: 600; } .uw-liste button:disabled b { color: var(--grau); } .uw-neu { margin-top: 20px; }
 .pl-wahl li.an b { text-decoration: underline; text-decoration-color: var(--rot-a); text-decoration-thickness: 3px; text-underline-offset: 4px; } .pl-wahl + .btn { margin-top: 20px; } .pl-liste { margin: 12px 0 16px; } .pl-liste > li { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--strich); } .pl-liste output { display: block; height: 52px; padding-bottom: 16px; display: grid; place-items: center; font: 400 22px/1 var(--font-display); } .pl-liste .es-menge > button:disabled { color: var(--grau); background: var(--blatt-2); } .pl-bereich { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .pl-bereich input { background: var(--blatt); } .pl-bereich .feld { margin: 4px 0 10px; } .es-tausch p.pl-tipp { font-weight: 400; } .pl-knoepfe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .pl-knoepfe .wahl { padding: 10px 4px; font-size: 15px; } .pl-sheet .haken { margin: 16px 0; }
@@ -919,7 +919,7 @@ textarea { width: 100%; border: 0; border-bottom: 2px solid var(--tinte-a); bord
 /* ---------------------------------------------------------------------
    App-Version: Bei JEDER Änderung hier UND in sw.js (VERSION) erhöhen!
    --------------------------------------------------------------------- */
-const APP_VERSION = '2.7.0';
+const APP_VERSION = '2.7.1';
 
 /* Supermarkt-Abteilungen in Lauf-Reihenfolge (Einkaufsliste wird so sortiert) */
 const ABTEILUNGEN = [
@@ -4468,6 +4468,14 @@ function neueUebung(z, uid, saetze) {
 function neueEinheit(z, plan) {
   return { id: erstelleId('t'), plan, name: planVon(z, plan).name, datum: heute(), start: Date.now(), uebungen: einheitHeute(z, plan).uebungen.map(u => neueUebung(z, u.id, u.saetze)) };
 }
+/* Nachschlag: weitere Übungen zu einer beendeten Einheit (zu = deren id). Bis zum Abschluss zählt die alte Einheit unverändert weiter. */
+function neuerNachschlag(z, e, uid) { return { id: erstelleId('t'), plan: e.plan, name: 'Nachschlag', datum: e.datum, start: Date.now(), zu: e.id, uebungen: [neueUebung(z, uid, 1)] }; }
+/* Hängt die fertigen Sätze an die Einheit an. Gibt es sie nicht mehr, wird eine eigene daraus. */
+function beendetEinheit(z, e, zu) {
+  const ziel = zu && z.training.einheiten.find(x => x.id === zu); if (!ziel) { z.training.einheiten.push(e); return e; }
+  for (const u of e.uebungen) { const da = ziel.uebungen.find(x => x.id === u.id); if (da) da.saetze.push(...u.saetze); else ziel.uebungen.push(u); }
+  return ziel;
+}
 function formIndex(level) { let i = 0; FORMEN.forEach((f, k) => { if (level >= f.abLevel) i = k; }); return i; }
 /* Status-Fenster: vier Werte, alle aus echten Einträgen */
 Object.assign(AUSDRUCK, { training: 'kampf', trainiert: 'stolz', reps: 'kampf' });
@@ -6890,7 +6898,7 @@ function einheitPanel() {
     return `<section class="panel"><h3 class="titel">${esc(planName(Z, l))} läuft</h3><p>${fertig} von ${alle} Sätzen geschafft.</p>
       <button class="btn btn-gross btn-essen voll" data-a="workout-auf">Weiterkämpfen</button></section>`;
   }
-  if (g.einheit && !(Z.training.wahl && Z.training.wahl.datum === heute())) { const n = planVon(Z, naechsterPlan(Z, true)); return `<section class="panel"><h3 class="titel">Für heute stark genug</h3><p>Einheit erledigt. Jetzt wachsen die Muskeln: essen, trinken, schlafen. Als Nächstes kommt ${esc(n.name)}.</p><ul class="plan-liste">${n.uebungen.map(u => `<li><b>${esc(UEBUNGEN[u.id].name)}</b><span>${satzText(u)}</span></li>`).join('')}</ul><button class="btn-text" data-a="plaene-auf">Alle Trainings ansehen</button></section>`; }
+  if (g.einheit && !(Z.training.wahl && Z.training.wahl.datum === heute())) { const n = planVon(Z, naechsterPlan(Z, true)); return `<section class="panel"><h3 class="titel">Für heute stark genug</h3><p>Einheit erledigt. Jetzt wachsen die Muskeln: essen, trinken, schlafen.</p><button class="btn btn-gross btn-essen voll" data-a="einheit-plus">Noch eine Übung dazu</button><p class="tr-naechstes">Als Nächstes kommt ${esc(n.name)}:</p><ul class="plan-liste">${n.uebungen.map(u => `<li><b>${esc(UEBUNGEN[u.id].name)}</b><span>${satzText(u)}</span></li>`).join('')}</ul><button class="btn-text" data-a="plaene-auf">Alle Trainings ansehen</button></section>`; }
   const plan = heutePlan(Z), P = planVon(Z, plan), dran = istTrainingstag(heute()), E = einheitHeute(Z, plan), weh = wehHeute(Z), mued = muede(Z), nr = zaehlendeEinheiten(Z) + 1, comeback = istComeback(Z), leer = !E.uebungen.length, saetze = E.uebungen.reduce((n, u) => n + satzZahl(Z, u), 0);
   return `<section class="panel tr-heute"><h3 class="titel">${dran ? 'Heute: ' : ''}${esc(P.name)}</h3>
     <p>${dran ? '' : 'Eigentlich Ruhetag. Wenn du Lust hast, passt das hier. '}${esc(P.text)}. ${comeback && plan !== 'MO' ? `Comeback ${nr} von ${TXP.comebackEinheiten}: 2 Sätze, 60–70 % von früher.` : ''}</p>
@@ -6934,7 +6942,7 @@ function sportPanel() {
 function verlaufPanel() {
   const e = einheitenSortiert(Z).reverse();
   return `<section class="panel"><h3 class="titel-klein">Letzte Einheiten</h3>
-    ${e.length ? `<ul class="extra-liste">${e.slice(0, 12).map(x => `<li><span><b>${esc(planName(Z, x))}</b><br><small class="muted">${fmtTag(x.datum)}, ${fertigeSaetze(x)} Sätze</small></span><b>${fmtZahl(volumen(x))} kg bewegt</b><button class="btn-x" data-a="einheit-del" data-id="${x.id}" aria-label="Einheit vom ${fmtTag(x.datum)} löschen">✕</button></li>`).join('')}</ul>` : '<p class="muted">Noch leer. Die erste Einheit schreibt Geschichte.</p>'}
+    ${e.length ? `<ul class="extra-liste">${e.slice(0, 12).map(x => `<li><span><b>${esc(planName(Z, x))}</b><br><small class="muted">${fmtTag(x.datum)}, ${fertigeSaetze(x)} Sätze</small>${!Z.training.laufend && tageZwischen(x.datum, heute()) <= 7 ? `<button class="btn-text tr-plus" data-a="einheit-plus" data-id="${x.id}" aria-label="Übung zur Einheit vom ${fmtTag(x.datum)} dazu">+ Übung</button>` : ''}</span><b>${fmtZahl(volumen(x))} kg bewegt</b><button class="btn-x" data-a="einheit-del" data-id="${x.id}" aria-label="Einheit vom ${fmtTag(x.datum)} löschen">✕</button></li>`).join('')}</ul>` : '<p class="muted">Noch leer. Die erste Einheit schreibt Geschichte.</p>'}
     <details class="gewicht-liste" data-id="xp-regeln" ${UI.offen && UI.offen.has('xp-regeln') ? 'open' : ''}><summary>So gibt’s XP</summary><ul class="regeln">
       <li><span>Fertiger Satz (max. ${TXP.saetzeMax} am Tag)</span><b>+${TXP.satz}</b></li><li><span>Einheit beendet (ab ${TXP.minSaetze} Sätzen)</span><b>+${TXP.einheit}</b></li>
       <li><span>Kraft-Rekord (max. ${TXP.rekordMax} am Tag)</span><b>+${TXP.rekord}</b></li><li><span>Liegestütz (andere Reps etwas weniger, max. ${TXP.repsMax} XP am Tag)</span><b>+1</b></li>
@@ -7008,9 +7016,9 @@ function renderWorkout() {
   if (!el) { el = document.createElement('div'); el.id = 'workout'; el.className = 'workout'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', planName(Z, l)); document.body.appendChild(el); document.body.classList.add('sheet-offen'); }
   el.innerHTML = `<header class="wo-kopf"><div><h2>${esc(planName(Z, l))}</h2><small id="wo-stand"></small></div><button class="btn-x gross" data-a="workout-zu" aria-label="Pausieren und zurück">✕</button></header>
     <div class="wo-bar"><i id="wo-balken"></i></div>
-    <div class="wo-inhalt">${istComeback(Z) && l.plan !== 'MO' ? '<p class="wo-hinweis">Comeback: Halte immer 2–3 Wiederholungen Reserve. Sehnen und Gelenke brauchen länger als die Muskeln.</p>' : ''}${l.uebungen.map(workoutUebung).join('')}
+    <div class="wo-inhalt">${l.zu ? `<p class="wo-hinweis">Zählt zu ${esc((e => e ? planName(Z, e) + ', ' + (e.datum === heute() ? 'heute' : fmtTag(e.datum)) : 'deinem Training')(Z.training.einheiten.find(x => x.id === l.zu)))}.</p>` : istComeback(Z) && l.plan !== 'MO' ? '<p class="wo-hinweis">Comeback: Halte immer 2–3 Wiederholungen Reserve. Sehnen und Gelenke brauchen länger als die Muskeln.</p>' : ''}${l.uebungen.map(workoutUebung).join('')}
       <button class="btn btn-ghost voll" data-a="uebung-plus">+ Übung</button></div>
-    <footer class="wo-fuss"><div id="wo-pause" class="wo-pause" hidden></div><button class="btn btn-gross btn-essen voll" data-a="workout-ende">Einheit beenden</button></footer>`;
+    <footer class="wo-fuss"><div id="wo-pause" class="wo-pause" hidden></div><button class="btn btn-gross btn-essen voll" data-a="workout-ende">${l.zu ? 'Dazuzählen' : 'Einheit beenden'}</button></footer>`;
   $('.wo-inhalt', el).scrollTop = oben;
   workoutStand();
 }
@@ -7044,7 +7052,7 @@ function treffer(pos, wort, klasse) {
 }
 /* ---------- Übung aussuchen: fürs laufende Training oder für einen Plan. UI.uw = { zweck: 'wo' | 'plan', i: Platz zum Tauschen oder null, plan, gruppe, kg, suche, neu } ---------- */
 function uwAuf(o) {
-  const liste = o.zweck === 'wo' ? Z.training.laufend.uebungen : planVon(Z, o.plan).uebungen, alt = o.i == null ? null : liste[o.i].id;
+  const liste = o.zweck === 'nach' ? [] : o.zweck === 'wo' ? Z.training.laufend.uebungen : planVon(Z, o.plan).uebungen, alt = o.i == null ? null : liste[o.i].id;
   UI.uw = Object.assign({ alt, drin: liste.map(u => u.id), gruppe: alt ? UEBUNGEN[alt].gruppe : 'Alle', koerper: false, suche: '', neu: null }, o); oeffneSheet(uwSheet(), 'gross uw-sheet'); UI.sheet = 'uebung';
 }
 function uwSheet() {
@@ -7070,6 +7078,7 @@ function uwFormular() {
 function uwNeuMerken() { const f = $('[data-form="uebung"]'), n = UI.uw.neu; if (f && n) { n.name = f.elements.name.value; n.von = f.elements.von.value; n.bis = f.elements.bis.value; } }
 function uwNimm(id) {
   const W = UI.uw; UI.uw = null;
+  if (W.zweck === 'nach') { const e = Z.training.einheiten.find(x => x.id === W.einheit); schliesseSheet(); if (!e || Z.training.laufend) return; Z.training.laufend = neuerNachschlag(Z, e, id); speichern(); wachHalten(true); render(); renderWorkout(); return; }
   if (W.zweck === 'wo') { const l = Z.training.laufend, neu = neueUebung(Z, id); if (W.alt) l.uebungen[W.i] = neu; else l.uebungen.push(neu); speichern(); schliesseSheet(); document.body.classList.add('sheet-offen'); renderWorkout(); return; }
   planAendern(W.plan, p => { if (W.alt) p.uebungen[W.i] = { id, saetze: p.uebungen[W.i].saetze }; else p.uebungen.push({ id, saetze: null }); }); planAuf(W.plan);
 }
@@ -7100,22 +7109,22 @@ function beendeEinheit() {
   const l = Z.training.laufend, n = fertigeSaetze(l);
   clearInterval(pauseUhr); wachHalten(false);
   const zu = () => { const el = $('#workout'); if (el) el.remove(); document.body.classList.remove('sheet-offen'); };
-  if (!n) { Z.training.laufend = null; speichern(); zu(); render(); toast('Einheit verworfen, es war kein Satz abgehakt.'); return; }
+  if (!n) { Z.training.laufend = null; speichern(); zu(); render(); toast(l.zu ? 'Nichts dazugezählt, es war kein Satz abgehakt.' : 'Einheit verworfen, es war kein Satz abgehakt.'); return; }
   const best = bestwerte(Z), rekorde = [];
   for (const u of l.uebungen) if (u.saetze.some(s => istFertig(s) && istRekord(best, u.id, s))) rekorde.push(UEBUNGEN[u.id].name); // erst bei der Ausgabe maskiert
-  const vorher = berechneSpielstand(Z).xp;
+  const vorher = berechneSpielstand(Z).xp; let e;
   zu();
   aktion(() => {
-    const e = { id: l.id, plan: l.plan, name: l.name || planName(Z, l), datum: l.datum, start: l.start, ende: Date.now(), uebungen: l.uebungen.map(u => ({ id: u.id, saetze: u.saetze.filter(istFertig).map(s => ({ kg: s.kg || 0, wdh: s.wdh, ok: true })) })).filter(u => u.saetze.length) };
+    e = { id: l.id, plan: l.plan, name: l.name || planName(Z, l), datum: l.datum, start: l.start, ende: Date.now(), uebungen: l.uebungen.map(u => ({ id: u.id, saetze: u.saetze.filter(istFertig).map(s => ({ kg: s.kg || 0, wdh: s.wdh, ok: true })) })).filter(u => u.saetze.length) };
     merkeWochenziel(Z, l.datum);
-    Z.training.einheiten.push(e); Z.training.laufend = null; Z.training.wahl = null;
+    beendetEinheit(Z, tiefKopie(e), l.zu); Z.training.laufend = null; Z.training.wahl = null;
     setzeSpruch('trainiert');
   });
-  const e = Z.training.einheiten[Z.training.einheiten.length - 1], plus = berechneSpielstand(Z).xp - vorher;
-  oeffneSheet(`<div class="abschluss"><span class="sfx-kana" aria-hidden="true">完了</span><h2 class="titel-mega">+${fmtZahl(plus)} XP</h2>
-    <div class="stat-grid drei"><div class="stat"><b>${n}</b><span>Sätze</span></div><div class="stat"><b>${fmtZahl(volumen(e))}</b><span>kg bewegt</span></div><div class="stat"><b>${Math.max(1, Math.round((e.ende - e.start) / 60000))}</b><span>Minuten</span></div></div>
+  const plus = berechneSpielstand(Z).xp - vorher;
+  oeffneSheet(`<div class="abschluss"><span class="sfx-kana" aria-hidden="true">完了</span><h2 class="titel-mega">${plus > 0 ? `+${fmtZahl(plus)} XP` : 'Zählt'}</h2>
+    <div class="stat-grid drei"><div class="stat"><b>${n}</b><span>${n === 1 ? 'Satz' : 'Sätze'}</span></div><div class="stat"><b>${fmtZahl(volumen(e))}</b><span>kg bewegt</span></div><div class="stat"><b>${Math.max(1, Math.round((e.ende - e.start) / 60000))}</b><span>Minuten</span></div></div>
     ${rekorde.length ? `<p class="rekord-text"><b>Limit gebrochen:</b> ${rekorde.map(esc).join(', ')}</p>` : ''}
-    ${n < TXP.minSaetze && e.plan !== 'MO' ? `<p>Ab ${TXP.minSaetze} Sätzen zählt es als ganze Einheit (+${TXP.einheit} XP).</p>` : ''}
+    ${plus > 0 ? '' : `<p>Die ${TXP.saetzeMax} Sätze mit XP hast du an dem Tag schon voll. Der Muskel wächst trotzdem.</p>`}${n < TXP.minSaetze && e.plan !== 'MO' && !l.zu ? `<p>Ab ${TXP.minSaetze} Sätzen zählt es als ganze Einheit (+${TXP.einheit} XP).</p>` : ''}
     <p>Jetzt essen: ${fmtZahl(proteinZiel(aktuellesGewicht(Z)))} g Protein sind heute dein Ziel.</p>
     <button class="btn btn-gross btn-essen voll" data-a="nach-training">Körper ansehen</button></div>`);
 }
@@ -7154,6 +7163,7 @@ function schattenOverlay() {
 
 Object.assign(HANDLER, {
   'workout-start': el => { const plan = el.dataset.plan; (plan === 'MO' ? (t, f) => f() : hypeSzene)(planVon(Z, plan).name, () => { Z.training.laufend = neueEinheit(Z, plan); if (UI.extraUebung && !Z.training.laufend.uebungen.some(u => u.id === UI.extraUebung)) Z.training.laufend.uebungen.push(neueUebung(Z, UI.extraUebung)); UI.extraUebung = null; speichern(); wachHalten(true); render(); renderWorkout(); }); },
+  'einheit-plus': el => { if (Z.training.laufend) return HANDLER['workout-auf'](); const l = einheitenSortiert(Z), e = el.dataset.id ? l.find(x => x.id === el.dataset.id) : l.filter(x => x.datum === heute() && x.plan !== 'MO').pop() || l.filter(x => x.datum === heute()).pop(); if (e) uwAuf({ zweck: 'nach', einheit: e.id, i: null }); },
   'workout-auf': () => { wachHalten(true); renderWorkout(); },
   'workout-zu': () => { const el = $('#workout'); if (el) el.remove(); document.body.classList.remove('sheet-offen'); clearInterval(pauseUhr); wachHalten(false); render(); },
   'workout-ende': () => beendeEinheit(),
