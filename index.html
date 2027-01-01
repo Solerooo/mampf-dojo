@@ -726,6 +726,11 @@ input[type=text], input[type=number], input[type=search], input[type=date], inpu
 .wo-kopf { display: flex; align-items: center; justify-content: space-between; padding: 10px 8px 10px 16px; } .wo-kopf h2 { font: 400 34px/1 var(--font-display); margin: 0; } .wo-kopf small { font-size: 14px; color: var(--grau); } .wo-bar { height: 6px; background: var(--strich); flex: none; } .wo-bar i { display: block; height: 100%; background: var(--rot-a); transition: width .4s; }
 .wo-inhalt { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px 28px; display: flex; flex-direction: column; gap: 14px; } .wo-hinweis { margin: 0; font-size: 15px; } .wo-uebung { background: var(--blatt); padding: 16px 16px 6px; flex: none; clip-path: var(--ecke); } .wo-uebung header { display: flex; justify-content: space-between; align-items: center; gap: 10px; } .wo-uebung h3 { font: 400 26px/1.05 var(--font-display); margin: 0; } .wo-uebung p { margin: 0 0 10px; font-size: 14px; color: var(--grau); } .wo-uebung ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .satz { display: grid; grid-template-columns: 20px 1fr 1fr 56px; gap: 8px; align-items: center; } .satz-nr { font: 400 20px/1 var(--font-display); color: var(--grau); text-align: center; } .satz label { position: relative; } .satz input { min-height: 54px; font: 400 25px/1 var(--font-display); padding: 6px 42px 6px 12px; } .satz label span { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--grau); pointer-events: none; }
+.satz.ohne-kg { grid-template-columns: 20px 1fr 56px; } .wo-uebung p.wo-tipp { color: var(--text); font-size: 15px; margin-bottom: 4px; } .wo-mehr { display: flex; justify-content: space-between; gap: 12px; } .wo-uebung header { align-items: flex-start; margin-bottom: 6px; } .tr-heute .knopf-reihe .btn { font-size: 17px; padding: 8px 6px; } .wo-uebung h3 { overflow-wrap: anywhere; }
+.tr-frage { font: 600 16px/1.3 var(--font); margin: 16px 0 8px; } .tr-weh .wahl { padding: 10px 13px; } .tr-raus { margin: 14px 0 0; } .tr-heute .plan-liste { margin-top: 14px; } .tr-heute .plan-liste li { flex-wrap: wrap; gap: 2px 12px; } .plan-liste li.neu b { text-decoration: underline; text-decoration-color: var(--rot-a); text-decoration-thickness: 2px; text-underline-offset: 4px; } .warum { margin: 8px 0 0; padding: 0; list-style: none; } .warum li { padding: 8px 0; font-size: 15px; line-height: 1.45; }
+.uw-sheet input[type=search] { width: 100%; margin: 6px 0 12px; } .uw-filter .wahl { padding: 10px 13px; } .uw-koerper { margin: 10px 0 4px; width: 100%; } .sheet.uw-sheet h4, .sheet.pl-sheet h4 { font: 400 21px/1.2 var(--font-display); margin: 22px 0 4px; }
+.uw-liste, .pl-wahl, .pl-liste { list-style: none; margin: 0; padding: 0; } .uw-liste li, .pl-wahl li { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--strich); } .uw-liste li > button:first-child, .pl-wahl li > button:first-child { flex: 1; min-width: 0; min-height: 56px; padding: 11px 0; border: 0; background: none; color: var(--text); text-align: left; font: inherit; cursor: pointer; } .uw-liste b, .pl-wahl b { display: block; font-size: 17px; line-height: 1.25; } .uw-liste small, .pl-wahl small { display: block; font-size: 14px; line-height: 1.4; color: var(--grau); margin-top: 2px; } .uw-liste .uw-weh, .pl-wahl .uw-weh { color: var(--rot-t); font-weight: 600; } .uw-liste button:disabled b { color: var(--grau); } .uw-neu { margin-top: 20px; }
+.pl-wahl li.an b { text-decoration: underline; text-decoration-color: var(--rot-a); text-decoration-thickness: 3px; text-underline-offset: 4px; } .pl-wahl + .btn { margin-top: 20px; } .pl-liste { margin: 12px 0 16px; } .pl-liste > li { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--strich); } .pl-liste output { display: block; height: 52px; padding-bottom: 16px; display: grid; place-items: center; font: 400 22px/1 var(--font-display); } .pl-liste .es-menge > button:disabled { color: var(--grau); background: var(--blatt-2); } .pl-bereich { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .pl-bereich input { background: var(--blatt); } .pl-bereich .feld { margin: 4px 0 10px; } .es-tausch p.pl-tipp { font-weight: 400; } .pl-knoepfe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .pl-knoepfe .wahl { padding: 10px 4px; font-size: 15px; } .pl-sheet .haken { margin: 16px 0; }
 .satz-ok { height: 54px; border: 2px solid var(--tinte-a); background: none; color: #fff; font: 400 25px/1 var(--font-sfx); cursor: pointer; touch-action: manipulation; } .satz.ok .satz-ok { background: var(--rot-a); border-color: var(--rot-a); } .satz.ok input { border-color: var(--rot-a); }
 .wo-fuss { padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--grund); border-top: 2px solid var(--tinte-a); } .wo-pause { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 8px; } .wo-pause[hidden] { display: none; } .wo-pause b { font: 400 40px/1 var(--font-display); }
 .abschluss { text-align: center; } .abschluss > .sfx-kana { font-size: 34px; color: var(--rot-t); } .abschluss .titel-mega { margin: 8px 0 20px; font-size: 64px; } .rekord-text { background: var(--rot-a); color: #fff; padding: 10px 12px; }
@@ -914,7 +919,7 @@ textarea { width: 100%; border: 0; border-bottom: 2px solid var(--tinte-a); bord
 /* ---------------------------------------------------------------------
    App-Version: Bei JEDER Änderung hier UND in sw.js (VERSION) erhöhen!
    --------------------------------------------------------------------- */
-const APP_VERSION = '2.6.0';
+const APP_VERSION = '2.7.0';
 
 /* Supermarkt-Abteilungen in Lauf-Reihenfolge (Einkaufsliste wird so sortiert) */
 const ABTEILUNGEN = [
@@ -2193,15 +2198,26 @@ const UEBUNGEN = {
   klimmzuege:      { name: 'Klimmzüge',               gruppe: 'Rücken',    von: 5,  bis: 10, schritt: 2.5 },
   schulterdruecken:{ name: 'Schulterdrücken',         gruppe: 'Schultern', von: 6,  bis: 10, schritt: 2.5 },
   seitheben:       { name: 'Seitheben',               gruppe: 'Schultern', von: 10, bis: 15, schritt: 1 },
-  bizeps:          { name: 'Bizeps-Curls',            gruppe: 'Arme',      von: 8,  bis: 12, schritt: 1 },
-  trizeps:         { name: 'Trizepsdrücken',          gruppe: 'Arme',      von: 8,  bis: 12, schritt: 2.5 },
+  bizeps:          { name: 'Bizeps-Curls',            gruppe: 'Bizeps',      von: 8,  bis: 12, schritt: 1 },
+  trizeps:         { name: 'Trizepsdrücken',          gruppe: 'Trizeps',      von: 8,  bis: 12, schritt: 2.5 },
   bauch:           { name: 'Bauch-Crunch am Kabel',   gruppe: 'Bauch',     von: 10, bis: 15, schritt: 2.5 },
 };
-/* Zwei Ganzkörper-Einheiten im Wechsel – passen zu 3× pro Woche neben dem Job (45–60 Min) */
+/* Fertige Trainings. ROTATION wechselt sich an den Trainingstagen ab: jeder Muskel bekommt mindestens zwei Tage Pause, die Beine drei. */
 const PLAENE = {
-  A: { name: 'Einheit A', uebungen: ['kniebeuge', 'bankdruecken', 'rudern', 'seitheben', 'trizeps'] },
-  B: { name: 'Einheit B', uebungen: ['rdl', 'schulterdruecken', 'latzug', 'beinpresse', 'bizeps'] },
+  O1: { name: 'Oberkörper 1',      text: 'Schwer und klassisch: Brust, Rücken, Schultern, Arme', uebungen: ['bankdruecken', 'rudern', 'schulterdruecken', 'latzug', 'bizeps', 'trizeps'] },
+  BG: { name: 'Beine und Golf',    text: 'Sprungkraft, Beine und Drehkraft für den Abschlag', uebungen: ['kastensprung', 'medball_rot', 'kniebeuge', 'rdl', 'holzhacker', 'waden'] },
+  O2: { name: 'Oberkörper 2',      text: 'Mit dem eigenen Körper: Klimmzüge, Dips, Bauch', uebungen: ['klimmzuege', 'dips', 'kh_rudern', 'seitheben', 'hammer', 'beinheben'] },
+  A:  { name: 'Ganzkörper A',      text: 'Alles in einer Einheit, Beine mit Kniebeugen', uebungen: ['kniebeuge', 'bankdruecken', 'rudern', 'seitheben', 'trizeps'] },
+  B:  { name: 'Ganzkörper B',      text: 'Alles in einer Einheit, Beine mit Kreuzheben', uebungen: ['rdl', 'schulterdruecken', 'latzug', 'beinpresse', 'bizeps'] },
+  DR: { name: 'Brust und Trizeps', text: 'Alles, was drückt', uebungen: ['kh_bank', 'schraegbank', 'kh_schulter', 'seitheben', 'ueberkopf', 'liegestuetze'] },
+  ZI: { name: 'Rücken und Bizeps', text: 'Alles, was zieht', uebungen: ['latzug', 'kabelrudern', 'kh_rudern', 'facepulls', 'schraegcurls', 'hammer'] },
+  AR: { name: 'Arme und Bauch',    text: 'Kurz und schont den Rest', uebungen: ['bizeps', 'ueberkopf', 'hammer', 'trizeps', 'bauch', 'seitstuetz'] },
+  BE: { name: 'Beine',             text: 'Ganzer Unterkörper', uebungen: ['kniebeuge', 'rdl', 'bulgarisch', 'beinbeuger', 'waden'] },
+  CA: { name: 'Calisthenics',      text: 'Nur Stange und Boden', uebungen: ['klimmzuege', 'dips', 'austral', 'pike', 'beinheben', 'hollow'] },
+  GO: { name: 'Golf-Kraft',        text: 'Schnellkraft, Drehung und Griff', uebungen: ['medball_rot', 'medball_brust', 'skater', 'holzhacker', 'pallof', 'farmers'] },
+  MO: { name: 'Beweglich bleiben', text: 'Hüfte, Brustwirbel und Schultern, etwa 10 Minuten', uebungen: ['katzekuh', 'weltdehnung', 'brustwirbel', 'hueft90', 'hueftbeuger', 'tiefhocke', 'stab'] },
 };
+const ROTATION = ['O1', 'BG', 'O2'];
 /* Übungen, die auch PushScroll kennt. faktor = XP pro Wiederholung bzw. Sekunde */
 const REPS_UEBUNGEN = [
   { id: 'liegestuetze',    name: 'Liegestütze',         faktor: 1,   einheit: 'Reps' },
@@ -2284,9 +2300,9 @@ const MUSKELN = [
   { id: 'brust',       name: 'Brust',           tipp: 'bankdruecken' },
   { id: 'bizeps',      name: 'Bizeps',          tipp: 'bizeps' },
   { id: 'trizeps',     name: 'Trizeps',         tipp: 'trizeps' },
-  { id: 'unterarme',   name: 'Unterarme',       tipp: 'klimmzuege' },
+  { id: 'unterarme',   name: 'Unterarme',       tipp: 'farmers' },
   { id: 'bauch',       name: 'Bauch',           tipp: 'bauch' },
-  { id: 'seite',       name: 'Seite',           tipp: 'bauch' },
+  { id: 'seite',       name: 'Seite',           tipp: 'holzhacker' },
   { id: 'latissimus',  name: 'Latissimus',      tipp: 'latzug' },
   { id: 'ruecken',     name: 'Unterer Rücken',  tipp: 'kreuzheben' },
   { id: 'gesaess',     name: 'Gesäß',           tipp: 'rdl' },
@@ -2323,6 +2339,138 @@ const REPS_ANTEIL = {
   kniebeugen: { satz: 20, quads: 1, gesaess: .6 }, ausfallschritte: { satz: 20, quads: 1, gesaess: .7, beinbeuger: .2 },
   situps: { satz: 20, bauch: 1, seite: .3 }, jumpingjacks: { satz: 50, waden: .8, schultern: .3, quads: .2 }, squathold: { satz: 45, quads: 1, gesaess: .3 },
 };
+/* ---------- Große Übungssammlung (AB 2.7.0) ----------
+   id | Name | Gruppe | von-bis | kg-Sprung | Eigenschaften | Muskelanteile | Technik
+   k = Körpergewicht, s = Sekunden statt Wiederholungen, j = je Seite, e = Schnellkraft, m = Beweglichkeit */
+const UEBUNGEN_ROH = `
+frontkniebeuge|Frontkniebeuge|Beine|6-10|2.5||quads1 gesaess.6 bauch.4 ruecken.3|Ellbogen hoch, Oberkörper aufrecht, so tief wie es sauber geht.
+goblet|Goblet-Kniebeuge|Beine|8-12|2||quads1 gesaess.7 bauch.3|Hantel vor der Brust, unten die Ellbogen zwischen die Knie. Macht auch die Hüfte beweglich.
+hackenschmidt|Hackenschmidt-Maschine|Beine|8-12|5||quads1 gesaess.5|Langsam ablassen, unten nicht federn.
+beinstrecker|Beinstrecker|Beine|10-15|2.5||quads1|Oben kurz halten, langsam ablassen.
+bulgarisch|Bulgarische Kniebeuge|Beine|8-12|2|j|quads1 gesaess.9 beinbeuger.3|Hinterer Fuß auf der Bank, das vordere Bein macht die Arbeit.
+stepups|Step-ups auf die Bank|Beine|8-12|2|j|quads1 gesaess.8|Ganzer Fuß auf die Bank, unten nicht abstoßen.
+hipthrust|Hip Thrust|Beine|8-12|5||gesaess1 beinbeuger.4|Oberer Rücken auf der Bank, oben den Po fest anspannen.
+einbein_rdl|Einbeiniges Kreuzheben|Beine|8-12|2|j|beinbeuger1 gesaess.9 ruecken.4|Hüfte bleibt gerade. Trainiert auch das Gleichgewicht für den Schwung.
+wadensitz|Wadenheben im Sitzen|Beine|12-20|5||waden1|Unten ganz dehnen, oben eine Sekunde halten.
+kniebeugen|Kniebeugen ohne Gewicht|Beine|15-25|0|k|quads.8 gesaess.6|Ferse bleibt am Boden, Knie zeigen wie die Zehen.
+kosaken|Kosaken-Hocke|Beine|6-10|0|kj|quads.8 gesaess.7 beinbeuger.4|Tief zu einer Seite, das andere Bein bleibt lang. Kraft und Beweglichkeit in einem.
+pistol_box|Einbeinige Kniebeuge zur Bank|Beine|5-10|0|kj|quads1 gesaess.8|Langsam hinsetzen, ohne Schwung aufstehen.
+pistol|Pistol Squat|Beine|3-8|0|kj|quads1 gesaess.9 bauch.2|Freies Bein nach vorn, die Ferse bleibt unten.
+bruecke|Hüftbrücke|Beine|12-20|0|k|gesaess.9 beinbeuger.5|Auf dem Rücken, Füße nah am Po, oben zwei Sekunden halten.
+bruecke_ein|Einbeinige Hüftbrücke|Beine|8-15|0|kj|gesaess1 beinbeuger.6 bauch.2|Ein Bein in die Luft, das Becken bleibt gerade.
+nordic|Nordic Curls|Beine|3-8|0|k|beinbeuger1|Füße fixieren, so langsam wie möglich nach vorn sinken.
+wandsitz|Wandsitz|Beine|30-90|0|ks|quads.8|Rücken an die Wand, Knie im rechten Winkel.
+kh_bank|Bankdrücken mit Kurzhanteln|Brust|8-12|2||brust1 schultern.4 trizeps.4|Unten tief dehnen, oben zusammenführen.
+kh_schraeg|Schrägbank mit Kurzhanteln|Brust|8-12|2||brust1 schultern.5 trizeps.4|Bank auf etwa 30 Grad, Schultern unten lassen.
+fliegende|Fliegende am Kabel|Brust|10-15|2.5||brust1 schultern.2|Arme leicht gebeugt, vorn zusammendrücken.
+butterfly|Butterfly-Maschine|Brust|10-15|2.5||brust1|Langsam öffnen, bis du die Dehnung spürst.
+liegestuetz_knie|Liegestütze auf Knien|Brust|10-20|0|k|brust.8 trizeps.4 schultern.3|Kopf, Rücken und Hüfte in einer Linie.
+liegestuetze|Liegestütze|Brust|10-25|0|k|brust1 trizeps.5 schultern.4 bauch.2|Ellbogen nicht ganz nach außen, Brust bis kurz über den Boden.
+liegestuetz_fuss|Liegestütze, Füße erhöht|Brust|8-20|0|k|brust1 schultern.5 trizeps.5 bauch.2|Füße auf die Bank. Je höher, desto schwerer.
+liegestuetz_ring|Liegestütze an Ringen|Brust|6-15|0|k|brust1 trizeps.5 schultern.5 bauch.3|Ringe ruhig halten, oben leicht nach außen drehen.
+liegestuetz_archer|Archer-Liegestütze|Brust|4-10|0|kj|brust1 trizeps.5 schultern.5 bauch.3|Gewicht auf einen Arm, der andere bleibt gestreckt.
+liegestuetz_klatsch|Liegestütze mit Abdruck|Brust|4-8|0|ke|brust.9 trizeps.5 schultern.4|So kräftig abdrücken, dass die Hände den Boden verlassen.
+kabelrudern|Rudern am Kabel|Rücken|8-12|2.5||latissimus1 bizeps.5 nacken.4 unterarme.3|Ellbogen nah am Körper, Schulterblätter zusammen.
+kh_rudern|Einarmiges Rudern|Rücken|8-12|2|j|latissimus1 bizeps.5 nacken.4 unterarme.3|Hantel zur Hüfte ziehen, nicht zur Schulter.
+tbar|T-Bar-Rudern|Rücken|8-12|5||latissimus1 nacken.5 bizeps.5 ruecken.4|Rücken gerade, Brust raus.
+latzug_eng|Latzug, enger Griff|Rücken|8-12|2.5||latissimus1 bizeps.6 unterarme.3|Zur oberen Brust ziehen, oben lang werden.
+ueberzuege|Überzüge am Kabel|Rücken|10-15|2.5||latissimus1 trizeps.2|Arme fast gestreckt, aus dem Rücken nach unten ziehen.
+austral|Australische Klimmzüge|Rücken|8-15|0|k|latissimus.9 bizeps.5 nacken.4 bauch.2|Unter einer Stange auf Hüfthöhe, Körper steif wie ein Brett.
+klimm_negativ|Negative Klimmzüge|Rücken|3-6|0|k|latissimus1 bizeps.6 unterarme.4|Oben starten und fünf Sekunden lang ablassen.
+klimm_band|Klimmzüge mit Band|Rücken|6-12|0|k|latissimus1 bizeps.6 unterarme.4|Das Band hilft unten am meisten. Nimm mit der Zeit ein dünneres.
+chinups|Klimmzüge im Untergriff|Rücken|5-10|2.5|k|latissimus1 bizeps.9 unterarme.3|Handflächen zu dir, Brust zur Stange.
+klimm_l|L-Klimmzüge|Rücken|3-8|0|k|latissimus1 bauch.7 bizeps.6 unterarme.4|Beine waagerecht halten, ohne Schwung ziehen.
+hyperext|Rückenstrecker|Rücken|10-15|2.5||ruecken1 gesaess.5 beinbeuger.4|Nur bis zur geraden Linie, nicht ins Hohlkreuz.
+superman|Superman|Rücken|10-15|0|k|ruecken.8 gesaess.3|Auf dem Bauch, Arme und Beine zwei Sekunden abheben.
+haengen|Aushängen an der Stange|Rücken|20-60|0|ks|unterarme.8 latissimus.2|Schultern locker, tief atmen. Entlastet den Rücken und stärkt den Griff.
+shrugs|Shrugs|Rücken|10-15|2.5||nacken1 unterarme.3|Schultern gerade hoch, nicht kreisen.
+kh_schulter|Schulterdrücken mit Kurzhanteln|Schultern|8-12|2||schultern1 trizeps.5 nacken.2|Bauch fest, kein Hohlkreuz.
+arnold|Arnold-Press|Schultern|8-12|2||schultern1 trizeps.4|Unten Handflächen zu dir, beim Drücken nach außen drehen.
+seit_kabel|Seitheben am Kabel|Schultern|10-15|1|j|schultern1|Kabel unten, Arm bis auf Schulterhöhe.
+reverse_fly|Reverse Butterfly|Schultern|12-15|2.5||schultern.9 nacken.4|Mit der hinteren Schulter öffnen, nicht mit Schwung.
+facepulls|Face Pulls|Schultern|12-20|2.5||schultern.8 nacken.5|Seil zur Stirn, Ellbogen hoch. Gut gegen runde Schultern.
+pike|Pike-Liegestütze|Schultern|6-12|0|k|schultern1 trizeps.5 brust.2|Po hoch, Kopf vor die Hände senken.
+pike_hoch|Pike-Liegestütze, Füße erhöht|Schultern|5-10|0|k|schultern1 trizeps.5 brust.2|Füße auf die Bank, Hüfte über den Schultern.
+handstand|Handstand an der Wand|Schultern|15-60|0|ks|schultern.9 trizeps.3 bauch.3|Bauch zur Wand, Hände fest in den Boden drücken.
+handstand_druck|Handstand-Liegestütze|Schultern|2-8|0|k|schultern1 trizeps.7|An der Wand, Kopf langsam zum Boden.
+hammer|Hammer-Curls|Bizeps|8-12|1||bizeps.9 unterarme.7|Daumen nach oben, Oberarme bleiben ruhig.
+schraegcurls|Curls auf der Schrägbank|Bizeps|8-12|1||bizeps1 unterarme.3|Arme hängen hinter dem Körper, unten volle Dehnung.
+szcurls|SZ-Curls|Bizeps|8-12|2.5||bizeps1 unterarme.4|Ohne Schwung, langsam ablassen.
+scott|Scott-Curls|Bizeps|8-12|2.5||bizeps1 unterarme.3|Oberarme fest auf dem Polster, unten nicht durchfallen.
+kabelcurls|Curls am Kabel|Bizeps|10-15|2.5||bizeps1 unterarme.3|Gleichmäßiger Zug bis ganz oben.
+konzentration|Konzentrations-Curls|Bizeps|10-12|1|j|bizeps1|Im Sitzen, Ellbogen am Oberschenkel.
+reversecurls|Curls im Obergriff|Bizeps|10-15|1||unterarme1 bizeps.6|Handrücken nach oben. Kräftigt die Unterarme für den Schläger.
+ueberkopf|Trizepsstrecken über Kopf|Trizeps|10-15|2.5||trizeps1|Am Kabel oder mit Hantel, hinter dem Kopf weit dehnen.
+stirndruecken|Stirndrücken|Trizeps|8-12|2.5||trizeps1|Nur die Unterarme bewegen sich.
+engesbank|Enges Bankdrücken|Trizeps|6-10|2.5||trizeps1 brust.6 schultern.3|Hände schulterbreit, Ellbogen am Körper.
+diamond|Diamond-Liegestütze|Trizeps|8-20|0|k|trizeps1 brust.6 schultern.3|Daumen und Zeigefinger bilden eine Raute unter der Brust.
+bankdips|Dips an der Bank|Trizeps|10-20|0|k|trizeps1 schultern.3 brust.3|Po nah an der Bank, Schultern nicht hochziehen.
+ringdips|Dips an Ringen|Trizeps|4-10|0|k|trizeps1 brust.7 schultern.5 bauch.2|Erst machen, wenn zehn normale Dips sauber gehen.
+plank|Unterarmstütz|Bauch|30-90|0|ks|bauch.9 seite.3 ruecken.2|Po anspannen, der Rücken bleibt gerade.
+hollow|Hollow Hold|Bauch|15-45|0|ks|bauch1|Unterer Rücken fest am Boden, Arme und Beine lang.
+crunches|Crunches|Bauch|15-25|0|k|bauch.9|Rippen zur Hüfte ziehen, nicht am Kopf reißen.
+deadbug|Dead Bug|Bauch|8-12|0|kj|bauch.8|Auf dem Rücken, Gegenarm und Gegenbein strecken, Rücken bleibt unten.
+knieheben|Knieheben im Hang|Bauch|8-15|0|k|bauch1 unterarme.3|Becken einrollen, nicht schwingen.
+beinheben|Beinheben im Hang|Bauch|6-12|0|k|bauch1 unterarme.3 seite.2|Beine gestreckt bis zur Waagerechten.
+lsitz|L-Sitz|Bauch|5-30|0|ks|bauch1 trizeps.3|Auf Barren oder Griffen, Schultern nach unten drücken.
+abroller|Bauchroller|Bauch|6-12|0|k|bauch1 latissimus.3|Nur so weit, wie der Rücken gerade bleibt.
+radfahrer|Fahrrad-Crunches|Bauch|15-30|0|k|bauch.9 seite.6|Ellbogen zum anderen Knie, langsam.
+bergsteiger|Mountain Climbers|Bauch|20-40|0|k|bauch.8 quads.2 schultern.2|Hüfte bleibt tief, Knie zügig zur Brust.
+seitstuetz|Seitstütz|Bauch|20-60|0|ksj|seite1 bauch.4|Hüfte hoch, eine gerade Linie.
+medball_rot|Medizinball-Wurf seitlich|Golf|4-6|1|je|seite.9 bauch.5 gesaess.3|Seitlich zur Wand, aus der Hüfte werfen wie beim Abschlag. Volles Tempo.
+medball_brust|Medizinball-Brustwurf im Sitzen|Golf|4-6|1|e|brust.6 trizeps.5 schultern.4|Gegen die Wand, jeder Wurf so schnell wie möglich.
+medball_slam|Medizinball-Slam|Golf|6-8|1|e|bauch.8 latissimus.5 schultern.3|Über Kopf ausholen, mit dem ganzen Körper nach unten.
+holzhacker|Holzhacker am Kabel|Golf|8-12|2.5|j|seite1 bauch.5 schultern.3|Aus Hüfte und Rumpf drehen, die Arme bleiben lang.
+pallof|Pallof Press|Golf|8-12|2.5|j|seite.9 bauch.7|Kabel seitlich, Arme strecken und nicht mitdrehen lassen.
+landmine|Landmine-Rotation|Golf|6-10|2.5||seite1 bauch.5 schultern.4|Stange im Bogen von Hüfte zu Hüfte, die Füße drehen mit.
+kbswing|Kettlebell-Swing|Golf|10-15|4|e|gesaess1 beinbeuger.7 ruecken.5 unterarme.3|Kraft kommt aus der Hüfte, die Arme führen nur.
+kastensprung|Kastensprung|Golf|3-5|0|ke|quads.9 gesaess.6 waden.5|Kräftig abspringen, weich landen, danach heruntersteigen.
+weitsprung|Sprung nach vorn aus dem Stand|Golf|3-5|0|ke|gesaess.8 quads.7 waden.5|Arme mitschwingen, zwischen den Sprüngen ganz erholen.
+skater|Skater-Sprünge|Golf|5-8|0|kje|gesaess.8 quads.6 waden.4|Seitlich von Bein zu Bein. Übt die Gewichtsverlagerung.
+farmers|Farmer’s Walk|Golf|20-45|2|s|unterarme1 nacken.5 bauch.4|Schwere Hanteln, aufrecht gehen. Griffkraft für den Schläger.
+farmers_ein|Farmer’s Walk mit einem Arm|Golf|20-45|2|sj|seite.8 unterarme.8 nacken.3|Nicht zur Hantel hin kippen.
+handgelenk|Unterarm-Curls|Golf|12-20|1||unterarme1|Unterarm aufgelegt, nur das Handgelenk bewegt sich.
+katzekuh|Katze und Kuh|Beweglich|8-12|0|km|ruecken.1|Vierfüßlerstand, Rücken im Atem rund und hohl machen.
+brustwirbel|Brustwirbel-Drehung|Beweglich|6-10|0|kjm|seite.1|Auf der Seite liegen, oberen Arm weit öffnen. Mehr Drehung im Rückschwung.
+weltdehnung|Ausfallschritt mit Drehung|Beweglich|4-6|0|kjm|gesaess.1 quads.1|Großer Schritt, Hand zum Boden, anderer Arm zur Decke.
+hueft90|90/90-Hüftwechsel|Beweglich|6-10|0|kjm|gesaess.1|Im Sitzen beide Knie von einer Seite zur anderen legen.
+hueftbeuger|Hüftbeuger-Dehnung|Beweglich|30-60|0|ksjm|quads.1|Halber Kniestand, Po anspannen, Hüfte nach vorn. Gut nach langem Sitzen.
+taube|Tauben-Dehnung|Beweglich|30-60|0|ksjm|gesaess.1|Vorderes Bein quer, Oberkörper langsam ablegen.
+tiefhocke|Tiefe Hocke halten|Beweglich|30-90|0|ksm|quads.1|Fersen am Boden, Ellbogen drücken die Knie auf.
+stab|Arme kreisen mit Stab|Beweglich|8-12|0|km|schultern.1|Breiter Griff, Stab langsam über den Kopf nach hinten.
+herabhund|Herabschauender Hund|Beweglich|30-45|0|ksm|beinbeuger.1 schultern.1|Po nach oben, Fersen Richtung Boden.
+beinschwung|Beinschwünge|Beweglich|10-15|0|kjm|gesaess.1|Locker vor und zurück, am Geländer festhalten.
+sprunggelenk|Sprunggelenk-Wippen|Beweglich|10-15|0|kjm|waden.1|Knie über die Zehen schieben, Ferse bleibt unten.
+brustdehnung|Brustdehnung im Türrahmen|Beweglich|30-45|0|ksjm|brust.1|Unterarm an den Rahmen, Körper langsam wegdrehen.
+nackendehnung|Nacken-Dehnung|Beweglich|30-45|0|ksjm|nacken.1|Ohr zur Schulter, andere Schulter unten lassen. Ganz sanft.
+`;
+for (const zeile of UEBUNGEN_ROH.trim().split('\n')) {
+  const [id, name, gruppe, wdh, schritt, art, muskeln, tipp] = zeile.split('|'), [von, bis] = wdh.split('-').map(Number), ist = c => art.includes(c);
+  UEBUNGEN[id] = { name, gruppe, von, bis, schritt: +schritt, koerper: ist('k'), sek: ist('s'), seite: ist('j'), schnell: ist('e'), mobil: ist('m'), tipp };
+  MUSKEL_ANTEIL[id] = Object.fromEntries(muskeln.split(' ').map(x => { const m = x.match(/^([a-z]+)([\d.]+)$/); return [m[1], +m[2]]; }));
+}
+UEBUNGEN.klimmzuege.koerper = UEBUNGEN.dips.koerper = true; UEBUNGEN.ausfallschritte.seite = true;
+for (const [id, tipp] of Object.entries({
+  kniebeuge: 'Brust raus, Ferse am Boden, so tief wie es sauber geht.', beinpresse: 'Unterer Rücken bleibt am Polster, Knie nicht durchdrücken.', rdl: 'Hüfte nach hinten schieben, Stange nah am Bein, Rücken gerade.',
+  kreuzheben: 'Spannung aufbauen, dann den Boden wegdrücken.', beinbeuger: 'Langsam ablassen, Hüfte bleibt auf dem Polster.', ausfallschritte: 'Großer Schritt, hinteres Knie fast zum Boden.', waden: 'Unten ganz dehnen, oben kurz halten.',
+  bankdruecken: 'Schulterblätter zusammen, Stange zur unteren Brust.', schraegbank: 'Bank auf etwa 30 Grad, zur oberen Brust ablassen.', brustpresse: 'Griffe auf Brusthöhe, Schultern hinten lassen.', dips: 'Leicht nach vorn lehnen, so tief wie die Schulter es gut mitmacht.',
+  rudern: 'Zum Bauchnabel ziehen, Rücken bleibt gerade.', latzug: 'Zur oberen Brust ziehen, oben lang werden.', klimmzuege: 'Aus dem langen Hang, Brust zur Stange, kein Schwung.',
+  schulterdruecken: 'Bauch und Po fest, Stange dicht am Gesicht vorbei.', seitheben: 'Bis auf Schulterhöhe, Ellbogen führt.', bizeps: 'Oberarme ruhig, langsam ablassen.', trizeps: 'Ellbogen am Körper, unten ganz strecken.', bauch: 'Rippen zur Hüfte ziehen, nicht aus den Armen.',
+})) UEBUNGEN[id].tipp = tipp;
+/* Von leicht nach schwer. Oben im Wiederholungsbereich angekommen, schlägt die App die nächste Stufe vor. */
+const REIHEN = [
+  ['liegestuetz_knie', 'liegestuetze', 'liegestuetz_fuss', 'liegestuetz_ring', 'liegestuetz_archer'], ['austral', 'klimm_negativ', 'klimm_band', 'klimmzuege', 'klimm_l'], ['bankdips', 'dips', 'ringdips'],
+  ['pike', 'pike_hoch', 'handstand_druck'], ['kniebeugen', 'kosaken', 'pistol_box', 'pistol'], ['bruecke', 'bruecke_ein', 'nordic'], ['plank', 'hollow', 'abroller'], ['knieheben', 'beinheben', 'lsitz'],
+];
+const stufe = (id, n) => { const r = REIHEN.find(x => x.includes(id)); return r ? r[r.indexOf(id) + n] : undefined; };
+const UEB_GRUPPEN = ['Brust', 'Rücken', 'Schultern', 'Bizeps', 'Trizeps', 'Bauch', 'Beine', 'Golf', 'Beweglich'];
+/* Muskelgruppen für „Was tut noch weh?“ und die Pausentage dazwischen */
+const GRUPPEN = { Beine: ['quads', 'beinbeuger', 'gesaess', 'waden'], Brust: ['brust'], Rücken: ['latissimus', 'ruecken'], Nacken: ['nacken'], Schultern: ['schultern'], Bizeps: ['bizeps'], Trizeps: ['trizeps'], Bauch: ['bauch', 'seite'] };
+const PAUSE_TAGE = { Beine: 3, Bauch: 1 }; // alle anderen 2
+/* Damit wird aufgefüllt, wenn Übungen wegen Muskelkater wegfallen */
+const ERSATZ = ['bizeps', 'latzug', 'trizeps', 'kh_bank', 'seitheben', 'pallof', 'hammer', 'kabelrudern', 'ueberkopf', 'deadbug', 'kabelcurls', 'holzhacker', 'kh_schulter', 'seitstuetz', 'butterfly', 'goblet', 'hipthrust', 'crunches', 'waden', 'shrugs'];
+/* Muskelanteile für selbst angelegte Übungen */
+const EIGENE_MUSKELN = { Brust: { brust: 1, trizeps: .4, schultern: .3 }, Rücken: { latissimus: 1, bizeps: .4, nacken: .3 }, Schultern: { schultern: 1, trizeps: .3 }, Bizeps: { bizeps: 1, unterarme: .3 }, Trizeps: { trizeps: 1 }, Bauch: { bauch: 1, seite: .4 }, Beine: { quads: 1, gesaess: .7, beinbeuger: .4 }, Golf: { seite: 1, bauch: .5 }, Beweglich: { ruecken: .1 } };
 /* pro 30 Minuten */
 const SPORT_ANTEIL = {
   football: { quads: .8, waden: .8, beinbeuger: .6, gesaess: .5, bauch: .3, schultern: .3 }, golf: { seite: .5, unterarme: .3, ruecken: .2 },
@@ -3110,7 +3258,8 @@ function migriere(d) {
   d.kalibrierung = Object.assign({}, basis.kalibrierung, d.kalibrierung);
   d.training = Object.assign(leeresTraining(), d.training);
   for (const k of ['tage', 'einheiten', 'reps', 'sport']) if (!Array.isArray(d.training[k])) d.training[k] = leeresTraining()[k];
-  for (const e of d.training.einheiten.concat(d.training.laufend || [])) { e.uebungen = (e.uebungen || []).filter(u => UEBUNGEN[u.id]); if (!PLAENE[e.plan]) e.plan = 'A'; }
+  pruefeTraining(d.training);
+  for (const e of d.training.einheiten.concat(d.training.laufend || [])) { e.uebungen = (e.uebungen || []).filter(u => UEBUNGEN[u.id]); if (!PLAENE[e.plan] && !d.training.plaene[e.plan] && !e.name) e.plan = 'A'; }
   d.koerper = Object.assign(leererKoerper(), d.koerper); d.lesen = Object.assign(leeresLesen(), d.lesen); d.leben = Object.assign(leeresLeben(), d.leben); d.leben.essen = pruefeEssen(d.leben.essen);
   for (const r of d.leben.routinen) if (r.kat === 'vokabeln' && r.text === 'Fünf Wörter Japanisch') r.text = 'Japanisch-Lektion';
   // Veraltete Standard-Prospektlinks automatisch erneuern (selbst geänderte Links bleiben)
@@ -4156,11 +4305,13 @@ const TXP = {
   comebackEinheiten: 4,             // die ersten Einheiten: 2 statt 3 Sätze
 };
 function leeresTraining() {
-  return { tage: [1, 3, 5], einheiten: [], reps: [], sport: [], ziele: {}, laufend: null, hype: true, uebung: 'liegestuetze', wdh: 10 };
+  return { tage: [1, 3, 5], einheiten: [], reps: [], sport: [], ziele: {}, laufend: null, hype: true, uebung: 'liegestuetze', wdh: 10, eigene: [], plaene: {}, rotation: null, bereich: {}, weh: null, wahl: null };
 }
 function montagVon(iso) { return addTage(iso, -((wochentag(iso) + 6) % 7)); }
 function istFertig(s) { return !!s.ok && s.wdh > 0; }
 function fertigeSaetze(e) { return e.uebungen.reduce((n, u) => n + u.saetze.filter(istFertig).length, 0); }
+/* Beweglichkeits-Sätze geben halbe XP und machen keine Einheit voll */
+function mobilSaetze(e) { return e.uebungen.reduce((n, u) => n + (UEBUNGEN[u.id] && UEBUNGEN[u.id].mobil ? u.saetze.filter(istFertig).length : 0), 0); }
 function volumen(e) { return e.uebungen.reduce((n, u) => n + u.saetze.filter(istFertig).reduce((a, s) => a + (s.kg || 0) * s.wdh, 0), 0); }
 /* Vergleichswert eines Satzes: geschätztes 1er-Maximum (Epley), ohne Gewicht zählen die Wdh. */
 function satzWert(s) { return s.kg > 0 ? s.kg * (1 + Math.min(s.wdh, 15) / 30) : s.wdh / 1000; }
@@ -4187,8 +4338,8 @@ function trainingsStand(z, essen) {
       if (best[u.id] != null && top > best[u.id] * 1.001) { g.rekorde++; r.rekorde++; }
       best[u.id] = Math.max(best[u.id] || 0, top);
     }
-    g.saetze += n; r.saetze += n;
-    if (n >= TXP.minSaetze) g.einheit = true;
+    const mob = mobilSaetze(e); g.saetze += n; g.mobil = (g.mobil || 0) + mob; r.saetze += n;
+    if (n - mob >= TXP.minSaetze) g.einheit = true;
   }
   for (const x of t.reps) if (x.datum <= h) {
     const u = REPS_UEBUNGEN.find(y => y.id === x.uebung), g = tag(x.datum);
@@ -4200,7 +4351,7 @@ function trainingsStand(z, essen) {
   }
   for (const d of Object.keys(proTag)) {
     const g = proTag[d];
-    g.roh = Math.round(Math.min(g.saetze, TXP.saetzeMax) * TXP.satz + (g.einheit ? TXP.einheit : 0) + Math.min(g.rekorde, TXP.rekordMax) * TXP.rekord
+    g.roh = Math.round(Math.min(g.saetze - (g.mobil || 0) / 2, TXP.saetzeMax) * TXP.satz + (g.einheit ? TXP.einheit : 0) + Math.min(g.rekorde, TXP.rekordMax) * TXP.rekord
       + Math.min(g.repsRoh, TXP.repsMax) + Math.min(g.sportRoh, TXP.sportMax));
     g.aktiv = g.einheit || g.reps >= TXP.comboReps || g.sportMin >= TXP.comboSport;
     g.combo = !!(g.aktiv && essen && essen[d] && essen[d].zielErreicht);
@@ -4232,8 +4383,64 @@ function merkeWochenziel(z, datum) {
   if (!z.training.ziele[m]) z.training.ziele[m] = z.training.tage.length || 1;
   merkeLebensHp(z, datum);
 }
-function istComeback(z) { return z.training.einheiten.length < TXP.comebackEinheiten; }
-function naechsterPlan(z) { const e = einheitenSortiert(z); return e.length && e[e.length - 1].plan === 'A' ? 'B' : 'A'; }
+function zaehlendeEinheiten(z) { return z.training.einheiten.filter(e => e.plan !== 'MO').length; }
+function istComeback(z) { return zaehlendeEinheiten(z) < TXP.comebackEinheiten; }
+
+/* ---------- Pläne, eigene Übungen, Pausen (AB 2.7.0) ----------
+   z.training.plaene: geänderte oder eigene Trainings { id: { name, uebungen: [{ id, saetze }] } }. saetze null = so viele, wie gerade passen.
+   z.training.eigene: eigene Übungen, sie werden in UEBUNGEN und MUSKEL_ANTEIL eingetragen. Gelöschte bleiben mit weg: true für den Verlauf. */
+function meldeEigene(t) {
+  for (const x of t.eigene) { UEBUNGEN[x.id] = { name: x.name, gruppe: x.gruppe, von: x.von, bis: x.bis, schritt: x.art === 'kg' ? 2.5 : 0, koerper: x.art !== 'kg', sek: x.art === 'sek', seite: false, schnell: false, mobil: x.gruppe === 'Beweglich', eigen: true, weg: !!x.weg, tipp: '' }; MUSKEL_ANTEIL[x.id] = EIGENE_MUSKELN[x.gruppe]; }
+}
+/* Alles aus Speicher oder Backup prüfen, bevor es benutzt wird */
+function pruefeTraining(t) {
+  const ganz = (v, a, b) => Number.isFinite(v) && v >= a && v <= b, obj = o => o && typeof o === 'object' && !Array.isArray(o) ? o : {}, name = n => typeof n === 'string' && n.trim() ? n.trim().slice(0, 40) : '';
+  t.eigene = (Array.isArray(t.eigene) ? t.eigene : []).filter(x => x && /^e-[\w-]{1,40}$/.test(x.id) && name(x.name) && UEB_GRUPPEN.includes(x.gruppe) && ganz(x.von, 1, 600) && ganz(x.bis, x.von, 600)).slice(0, 200).map(x => ({ id: x.id, name: name(x.name), gruppe: x.gruppe, von: x.von, bis: x.bis, art: ['kg', 'koerper', 'sek'].includes(x.art) ? x.art : 'kg', weg: !!x.weg }));
+  meldeEigene(t);
+  const plaene = {}; for (const [id, p] of Object.entries(obj(t.plaene)).slice(0, 60)) if ((PLAENE[id] || /^p-[\w-]{1,40}$/.test(id)) && p && name(p.name) && Array.isArray(p.uebungen)) plaene[id] = { name: name(p.name), uebungen: p.uebungen.filter(u => u && UEBUNGEN[u.id]).slice(0, 20).map(u => ({ id: u.id, saetze: ganz(u.saetze, 1, 10) ? u.saetze : null })) };
+  t.plaene = plaene;
+  const ber = {}; for (const [id, b] of Object.entries(obj(t.bereich))) if (UEBUNGEN[id] && b && ganz(b.von, 1, 600) && ganz(b.bis, b.von, 600)) ber[id] = { von: b.von, bis: b.bis };
+  t.bereich = ber; t.rotation = Array.isArray(t.rotation) ? t.rotation.filter(id => PLAENE[id] || plaene[id]) : null; if (t.rotation && !t.rotation.length) t.rotation = null;
+  if (!t.weh || !Array.isArray(t.weh.liste)) t.weh = null; else t.weh.liste = t.weh.liste.filter(g => GRUPPEN[g]);
+  for (const e of (Array.isArray(t.einheiten) ? t.einheiten : []).concat(t.laufend || [])) if (e.name != null) e.name = name(e.name) || undefined;
+}
+function planVon(z, id) {
+  const e = z.training.plaene[id], b = PLAENE[id]; if (!e && !b) return null;
+  return { id, name: e ? e.name : b.name, text: b ? b.text : 'Dein eigenes Training', eigen: !b, geaendert: !!(e && b), uebungen: (e ? e.uebungen : b.uebungen.map(u => ({ id: u, saetze: null }))).filter(u => UEBUNGEN[u.id] && !UEBUNGEN[u.id].weg) };
+}
+function planName(z, e) { const p = planVon(z, e.plan); return e.name || (p ? p.name : 'Training'); }
+function rotationVon(z) { return z.training.rotation || ROTATION; }
+function bereichVon(z, uid) { return z.training.bereich[uid] || UEBUNGEN[uid]; }
+function satzZahl(z, u) { return u.saetze || (UEBUNGEN[u.id].mobil ? 1 : istComeback(z) ? 2 : 3); }
+const anteilAn = (uid, g) => Math.max(0, ...GRUPPEN[g].map(m => (MUSKEL_ANTEIL[uid] || {})[m] || 0));
+const trifft = (uid, g) => anteilAn(uid, g) >= .5;
+function hauptgruppe(uid) { return Object.keys(GRUPPEN).reduce((a, g) => anteilAn(uid, g) > anteilAn(uid, a) ? g : a, 'Beine'); }
+function wehHeute(z) { return z.training.weh && z.training.weh.datum === heute() ? z.training.weh.liste : []; }
+/* Wann hat eine Muskelgruppe zuletzt in einer Einheit gearbeitet? Liegestütze zwischendurch zählen hier nicht. */
+function zuletztGruppe(z, g, bis) {
+  const e = einheitenSortiert(z); for (let i = e.length - 1; i >= 0; i--) if (e[i].datum <= (bis || heute()) && e[i].uebungen.reduce((n, u) => n + u.saetze.filter(istFertig).length * anteilAn(u.id, g), 0) >= 1.5) return e[i].datum;
+  return null;
+}
+function muede(z, d) { d = d || heute(); return Object.keys(GRUPPEN).filter(g => { const l = zuletztGruppe(z, g, d); return l && tageZwischen(l, d) < (PAUSE_TAGE[g] || 2); }); }
+/* Anteil der Übungen, die heute schlecht passen (Muskelkater oder noch in der Pause) */
+function stoerung(z, id, d) { const p = planVon(z, id), nein = [...new Set(muede(z, d).concat(wehHeute(z)))]; return p && p.uebungen.length ? p.uebungen.filter(u => nein.some(g => trifft(u.id, g))).length / p.uebungen.length : 1; }
+function naechsterPlan(z, nurReihe) {
+  const rot = rotationVon(z).filter(id => planVon(z, id)), e = einheitenSortiert(z); if (!rot.length) return 'O1'; let i = -1;
+  for (let k = e.length - 1; k >= 0 && i < 0; k--) i = rot.indexOf(e[k].plan);
+  const reihe = rot.slice(i + 1).concat(rot.slice(0, i + 1)); if (nurReihe) return reihe[0];
+  return reihe.map(id => [id, stoerung(z, id)]).reduce((a, b) => b[1] < a[1] - .001 ? b : a)[0];
+}
+function heutePlan(z) { const w = z.training.wahl; return w && w.datum === heute() && planVon(z, w.plan) ? w.plan : naechsterPlan(z); }
+/* Was heute wirklich drankommt: ohne schmerzende Muskeln, dafür mit Ersatz */
+function einheitHeute(z, id) {
+  const p = planVon(z, id), weh = wehHeute(z), nein = u => weh.some(g => trifft(u, g)), raus = p.uebungen.filter(u => nein(u.id)).map(u => u.id), uebungen = p.uebungen.filter(u => !nein(u.id)), dazu = [];
+  if (raus.length) {
+    const mued = muede(z), frei = Object.keys(GRUPPEN).filter(g => g !== 'Nacken' && !weh.includes(g) && !mued.includes(g)), max = frei.length <= 3 ? 3 : 2, je = {}, soll = Math.min(p.uebungen.length, 6);
+    for (const u of uebungen) { const g = hauptgruppe(u.id); je[g] = (je[g] || 0) + 1; }
+    for (const u of ERSATZ) { const g = hauptgruppe(u); if (uebungen.length >= soll) break; if (!frei.includes(g) || nein(u) || mued.some(q => trifft(u, q)) || uebungen.some(x => x.id === u) || (je[g] || 0) >= max) continue; je[g] = (je[g] || 0) + 1; uebungen.push({ id: u, saetze: null }); dazu.push(u); }
+  }
+  return { uebungen, raus, dazu };
+}
 function letzteLeistung(z, uid) {
   const e = einheitenSortiert(z);
   for (let i = e.length - 1; i >= 0; i--) {
@@ -4242,20 +4449,24 @@ function letzteLeistung(z, uid) {
   }
   return null;
 }
-/* Doppelte Progression: erst Wiederholungen bis zum oberen Ende, dann Gewicht rauf */
+/* Doppelte Progression: erst Wiederholungen bis zum oberen Ende, dann Gewicht rauf oder die nächste Stufe */
 function vorschlag(z, uid) {
-  const u = UEBUNGEN[uid], l = letzteLeistung(z, uid), comeback = istComeback(z);
-  if (!l) return { kg: null, wdh: u.von + 2, text: 'Start mit 60–70 % von früher, 2–3 Wdh. Reserve' };
+  const u = UEBUNGEN[uid], b = bereichVon(z, uid), l = letzteLeistung(z, uid), comeback = istComeback(z), plus = u.sek ? 5 : 1, mehr = u.sek ? '5 Sekunden länger' : '1 Wdh. mehr';
+  if (u.mobil) return { kg: null, wdh: l ? Math.max(...l.saetze.map(s => s.wdh)) : b.von, text: 'Ruhig atmen, nie in den Schmerz' };
+  if (!l) return { kg: null, wdh: u.schnell || u.koerper || u.sek ? b.von : Math.min(b.bis, b.von + 2), text: u.schnell ? 'Jede Wiederholung mit vollem Tempo, vorher aufhören als müde werden' : u.koerper || u.sek ? 'Sauber ausführen, 2–3 in Reserve' : 'Start mit 60–70 % von früher, 2–3 Wdh. Reserve' };
   const kg = Math.max(...l.saetze.map(s => s.kg || 0)), min = Math.min(...l.saetze.filter(s => (s.kg || 0) === kg).map(s => s.wdh));
-  if (min >= u.bis || (comeback && min >= u.von && kg > 0)) return { kg: rund1(kg + u.schritt), wdh: comeback ? u.von + 2 : u.von, text: `Steigern: +${fmtZahl(u.schritt, u.schritt % 1 ? 1 : 0)} kg` };
-  return { kg: kg || null, wdh: Math.min(u.bis, min + 1), text: 'Gleiches Gewicht, 1 Wdh. mehr' };
+  if (min >= b.bis || (comeback && min >= b.von && kg > 0)) {
+    if (u.schritt) return { kg: rund1(kg + u.schritt), wdh: comeback ? Math.min(b.bis, b.von + 2) : b.von, text: `Steigern: +${fmtZahl(u.schritt, u.schritt % 1 ? 1 : 0)} kg` };
+    const n = stufe(uid, 1); return { kg: null, wdh: min, text: n ? `Bereit für die nächste Stufe: ${UEBUNGEN[n].name}` : u.schnell ? 'Noch schneller oder höher, nicht öfter' : 'Langsamer ausführen, drei Sekunden ablassen' };
+  }
+  return { kg: kg || null, wdh: Math.min(b.bis, min + plus), text: kg ? 'Gleiches Gewicht, ' + mehr : mehr[0].toUpperCase() + mehr.slice(1) };
 }
-function neueUebung(z, uid) {
+function neueUebung(z, uid, saetze) {
   const v = vorschlag(z, uid);
-  return { id: uid, saetze: Array.from({ length: istComeback(z) ? 2 : 3 }, () => ({ kg: v.kg, wdh: v.wdh, ok: false })) };
+  return { id: uid, saetze: Array.from({ length: satzZahl(z, { id: uid, saetze }) }, () => ({ kg: v.kg, wdh: v.wdh, ok: false })) };
 }
 function neueEinheit(z, plan) {
-  return { id: erstelleId('t'), plan, datum: heute(), start: Date.now(), uebungen: PLAENE[plan].uebungen.map(uid => neueUebung(z, uid)) };
+  return { id: erstelleId('t'), plan, name: planVon(z, plan).name, datum: heute(), start: Date.now(), uebungen: einheitHeute(z, plan).uebungen.map(u => neueUebung(z, u.id, u.saetze)) };
 }
 function formIndex(level) { let i = 0; FORMEN.forEach((f, k) => { if (level >= f.abLevel) i = k; }); return i; }
 /* Status-Fenster: vier Werte, alle aus echten Einträgen */
@@ -4381,7 +4592,7 @@ function tagesListe(z, sp, d) {
   const e = sp.tu[d] || { kcal: 0, ziel: { kcal: ziele(z).kcal } }, g = sp.training.proTag[d], liste = [], fest = z.tage[d] && z.tage[d].p, aus = z.leben.aus[d] || [], alt = d < heute();
   const dabei = id => !alt || !fest || fest.includes(id);
   if (dabei('essen')) liste.push({ id: 'essen', weg: 'essen', bild: 'essen', schwer: 2, text: 'Tagesziel essen', ist: e.kcal, soll: Math.round(e.ziel.kcal), einheit: 'kcal', ok: e.kcal >= e.ziel.kcal * XP.zielQuote });
-  if (alt && fest ? fest.includes('training') : z.training.tage.includes(wochentag(d))) liste.push({ id: 'training', weg: 'training', bild: 'training', schwer: 3, text: alt ? 'Training' : 'Training, ' + PLAENE[z.training.laufend ? z.training.laufend.plan : naechsterPlan(z)].name, ist: g ? g.saetze : 0, soll: 0, einheit: 'Sätze', ok: !!(g && (g.einheit || g.sportMin >= TXP.comboSport)) });
+  if (alt && fest ? fest.includes('training') : z.training.tage.includes(wochentag(d))) liste.push({ id: 'training', weg: 'training', bild: 'training', schwer: 3, text: alt ? 'Training' : 'Training, ' + (z.training.laufend ? planName(z, z.training.laufend) : planVon(z, heutePlan(z)).name), ist: g ? g.saetze : 0, soll: 0, einheit: 'Sätze', ok: !!(g && (g.einheit || g.sportMin >= TXP.comboSport)) });
   for (const r of z.leben.routinen) if (routineDran(r, d) && dabei(r.id)) {
     const m = zaehltMenge(r) && r.art !== 'tagebuch';
     liste.push({ id: r.id, weg: r.weg, bild: r.bild || (kat(r.kat) || {}).bild || WEG_BILD[r.weg], schwer: r.schwer || 2, text: r.text, ist: m ? mengeAm(z, r, d) : 0, soll: m ? r.menge : 0, einheit: r.einheit || '', ok: routineOk(z, r, d), routine: r });
@@ -4515,6 +4726,7 @@ function verschmelze(alt, neu) {
   for (const k of ['erfolge', 'meilensteine', 'preise', 'angebote']) r[k] = Object.assign({}, a[k], r[k]);
   for (const k of Object.keys(a.zaehler || {})) r.zaehler[k] = Math.max(a.zaehler[k] || 0, r.zaehler[k] || 0);
   for (const k of ['einheiten', 'reps', 'sport']) r.training[k] = liste(a.training[k], r.training[k]);
+  r.training.eigene = liste(a.training.eigene, r.training.eigene); for (const k of ['plaene', 'bereich']) r.training[k] = Object.assign({}, a.training[k], r.training[k]); r.training.rotation = r.training.rotation || a.training.rotation; r.training.weh = a.training.weh; r.training.wahl = a.training.wahl;
   r.training.ziele = Object.assign({}, a.training.ziele, r.training.ziele); r.training.laufend = a.training.laufend || r.training.laufend;
   for (const k of ['buecher', 'log']) r.lesen[k] = liste(a.lesen[k], r.lesen[k]);
   for (const k of ['routinen', 'ziele', 'zeit']) r.leben[k] = liste(a.leben[k], r.leben[k]);
@@ -6073,11 +6285,11 @@ function KB_VERH() { return 1.46; }
 function muskelPanel() {
   if (!UI.muskel) { const s = MUSKELN.filter(m => m.id !== 'kopf').map(m => [m, SP.muskeln[m.id]]).sort((a, b) => a[1].woche - b[1].woche || a[1].wert - b[1].wert)[0]; return `<section class="tafel muskel-tafel"><h2>Schwachstelle: ${s[0].name}</h2><p>Level ${s[1].level}, ${s[1].letzte ? 'zuletzt ' + (n => n === 0 ? 'heute' : n === 1 ? 'gestern' : `vor ${n} Tagen`)(tageZwischen(s[1].letzte, heute())) : 'noch keine Sätze eingetragen'}. Tipp auf einen Muskel für Details.</p><button class="btn" data-a="muskel" data-id="${s[0].id}">Ansehen</button></section>`; }
   const M = MUSKELN.find(m => m.id === UI.muskel), s = SP.muskeln[M.id], wann = s.letzte ? (n => n === 0 ? 'heute' : n === 1 ? 'gestern' : `vor ${n} Tagen`)(tageZwischen(s.letzte, heute())) : 'noch nicht';
-  const ueb = Object.keys(MUSKEL_ANTEIL).filter(u => MUSKEL_ANTEIL[u][M.id] >= .5).sort((a, b) => MUSKEL_ANTEIL[b][M.id] - MUSKEL_ANTEIL[a][M.id]).slice(0, 4);
+  const ueb = Object.keys(MUSKEL_ANTEIL).filter(u => MUSKEL_ANTEIL[u][M.id] >= .5 && !UEBUNGEN[u].weg).sort((a, b) => MUSKEL_ANTEIL[b][M.id] - MUSKEL_ANTEIL[a][M.id]).slice(0, 4);
   return `<section class="tafel muskel-tafel" id="muskel-tafel"><button class="btn-x" data-a="muskel" data-id="${M.id}" aria-label="Schließen">✕</button><small>Level</small><b class="riesig">${s.level}</b><h2>${M.name}</h2>${leiste(s.rest)}
     <dl><div><dt>7 Tage</dt><dd>${M.id === 'kopf' ? fmtZahl(s.woche * MK.seitenProSatz) + ' Seiten' : fmtZahl(s.woche, 1) + ' Sätze'}</dd></div><div><dt>Zuletzt</dt><dd>${wann}</dd></div><div><dt>Bestwert</dt><dd>Level ${s.hochLevel}</dd></div></dl>
     ${s.faellt ? `<p class="warn">Baut gerade ab. Ein Reiz reicht, um das zu stoppen.</p>` : ''}
-    ${M.id === 'kopf' ? '<p>Wächst mit gelesenen Seiten und Vokabeln.</p><button class="btn" data-a="seiten-auf">Seiten eintragen</button>' : `<p>${ueb.map(u => UEBUNGEN[u].name).join(', ') || UEBUNGEN[M.tipp].name}</p><button class="btn" data-a="muskel-ueben" data-id="${M.tipp}">${Z.training.laufend ? 'Zur laufenden Einheit' : UEBUNGEN[M.tipp].name + ' trainieren'}</button>`}</section>`;
+    ${M.id === 'kopf' ? '<p>Wächst mit gelesenen Seiten und Vokabeln.</p><button class="btn" data-a="seiten-auf">Seiten eintragen</button>' : `<p>${ueb.map(u => esc(UEBUNGEN[u].name)).join(', ') || UEBUNGEN[M.tipp].name}</p><button class="btn" data-a="muskel-ueben" data-id="${M.tipp}">${Z.training.laufend ? 'Zur laufenden Einheit' : UEBUNGEN[M.tipp].name + ' trainieren'}</button>`}</section>`;
 }
 function koerperCheckSheet() {
   return `<h2 class="titel">Startlevel</h2><p>Schätz ehrlich ein, wo du gerade stehst. 1 ist untrainiert, 5 deutlich sichtbar trainiert. Ab hier wächst oder schrumpft jeder Muskel mit deinem Training.</p>
@@ -6098,7 +6310,7 @@ function essenKopf() {
    TRAINING
    ===================================================================== */
 function trainingKopf() {
-  const P = PLAENE[Z.training.laufend ? Z.training.laufend.plan : UI.planWahl || naechsterPlan(Z)], w = SP.training.wochen[montagVon(heute())];
+  const w = SP.training.wochen[montagVon(heute())];
   return kopfzeile() + `<section class="held">${titelMit('Training')}<div class="held-tafel flach weg-training">${figur('training', 'held-figur')}<ul class="kacheln"><li><b>${w ? w.einheiten : 0}<small>/${Z.training.tage.length}</small></b><span>diese Woche</span></li><li><b>${SP.training.einheiten}</b><span>Einheiten gesamt</span></li></ul></div>${wochenPunkte()}</section>`;
 }
 
@@ -6194,7 +6406,7 @@ Object.assign(HANDLER, {
   'kb-modus': el => { UI.kbModus = el.dataset.wert; const y = scrollY; render(); scrollTo(0, y); },
   'koerper-check': () => oeffneSheet(koerperCheckSheet()),
   'start-level': el => { const s = Z.koerper.start, id = el.dataset.id; s[id] = clamp((s[id] || 1) + +el.dataset.wert, 1, 8); speichern(); SP = berechneSpielstand(Z); aktualisiereSheet(koerperCheckSheet()); const y = scrollY; render(); scrollTo(0, y); },
-  'muskel-ueben': el => { if (Z.training.laufend) return HANDLER['workout-auf'](); UI.extraUebung = el.dataset.id; geh('training'); toast(UEBUNGEN[el.dataset.id].name + ' kommt in deine nächste Einheit.'); },
+  'muskel-ueben': el => { if (Z.training.laufend) return HANDLER['workout-auf'](); UI.extraUebung = el.dataset.id; geh('training'); toast(esc(UEBUNGEN[el.dataset.id].name) + ' kommt in deine nächste Einheit.'); },
   'weg': el => { if ($('#sheet-root .sheet')) schliesseSheet(); UI.weg = el.dataset.id || null; UI.tab = 'leben'; render(); scrollTo(0, 0); if (UI.weg === 'projekt') startShop(); },
   'ziel-auf': el => oeffneSheet(zielSheet(el.dataset.weg)), 'routine-auf': el => oeffneSheet(routineSheet(el.dataset.weg)),
   'ziel-ok': el => { const g = Z.leben.ziele.find(x => x.id === el.dataset.id); if (!g) return; aktion(() => { g.fertig = heute(); vibriere([30, 40, 60]); }, { xpPos: posVon(el) }); toast(`Ziel erreicht: <b>${esc(g.text)}</b>`, 'erfolg'); },
@@ -6470,7 +6682,7 @@ Object.assign(HANDLER, {
   'gw-tun': el => {
     const d = anzeigeTag(), h = heute(), x = tagesListe(Z, SP, d).find(q => q.id === el.dataset.id); if (!x || d < addTage(h, -1)) return;
     if (x.id === 'essen') return geh('tag');
-    if (x.id === 'training') { if (Z.training.laufend) return HANDLER['workout-auf'](); if (x.ok || d < h) return geh('training'); return HANDLER['workout-start']({ dataset: { plan: naechsterPlan(Z) } }); }
+    if (x.id === 'training') { if (Z.training.laufend) return HANDLER['workout-auf'](); if (x.ok || d < h) return geh('training'); return HANDLER['workout-start']({ dataset: { plan: heutePlan(Z) } }); }
     const r = x.routine, art = r.art || 'check', pos = posVon(el);
     if (art === 'lesen') return HANDLER['seiten-auf']();
     if (art === 'reps' || art === 'laufen') { UI.mengeN = art === 'reps' ? 10 : Math.max(1, r.menge); return oeffneSheet(mengeSheet(r)); }
@@ -6668,21 +6880,31 @@ function wochenPunkte() {
     return `<li class="${voll ? 'voll' : halb ? 'halb' : ''} ${d === h ? 'heute' : ''} ${istTrainingstag(d) ? 'plan' : ''}"><i>${voll ? '斬' : halb ? '・' : ''}</i>${WT_KURZ[wochentag(d)]}</li>`;
   }).join('')}</ol>`;
 }
+/* „3 × 10, 40 kg“ */
+function satzText(u) { const U = UEBUNGEN[u.id], v = vorschlag(Z, u.id); return `${satzZahl(Z, u)} × ${v.wdh}${U.sek ? ' Sek.' : ''}${v.kg ? ', ' + kgKurz(v.kg) : ''}${U.seite ? ' je Seite' : ''}`; }
+const vorTagen = n => n === 0 ? 'heute' : n === 1 ? 'gestern' : `vor ${n} Tagen`;
 function einheitPanel() {
-  const g = trainingHeute(), l = Z.training.laufend, plan = UI.planWahl || naechsterPlan(Z), P = PLAENE[plan], andere = plan === 'A' ? 'B' : 'A';
+  const g = trainingHeute(), l = Z.training.laufend;
   if (l) {
     const fertig = fertigeSaetze(l), alle = l.uebungen.reduce((n, u) => n + u.saetze.length, 0);
-    return `<section class="panel"><h3 class="titel">${PLAENE[l.plan].name} läuft</h3><p>${fertig} von ${alle} Sätzen geschafft.</p>
+    return `<section class="panel"><h3 class="titel">${esc(planName(Z, l))} läuft</h3><p>${fertig} von ${alle} Sätzen geschafft.</p>
       <button class="btn btn-gross btn-essen voll" data-a="workout-auf">Weiterkämpfen</button></section>`;
   }
-  const liste = `<ul class="plan-liste">${P.uebungen.map(uid => { const v = vorschlag(Z, uid); return `<li><b>${UEBUNGEN[uid].name}</b><span>${istComeback(Z) ? 2 : 3} × ${v.wdh}${v.kg ? ' × ' + kgKurz(v.kg) : ''}</span></li>`; }).join('')}</ul>`;
-  if (g.einheit) return `<section class="panel"><h3 class="titel">Für heute stark genug</h3><p>Einheit erledigt. Jetzt wachsen die Muskeln: essen, trinken, schlafen. Als Nächstes kommt ${P.name}.</p>${liste}</section>`;
-  const dran = istTrainingstag(heute());
-  return `<section class="panel"><h3 class="titel">${dran ? 'Heute: ' + P.name : 'Ruhetag'}</h3>
-    <p>${dran ? (istComeback(Z) ? `Comeback-Phase (${Z.training.einheiten.length + 1} von ${TXP.comebackEinheiten}): 2 Sätze, 60–70 % von früher, 2–3 Wiederholungen Reserve.` : 'Ganzkörper, ca. 45–60 Minuten.') : `Muskeln wachsen in der Pause. Wenn du trotzdem willst, steht ${P.name} bereit.`}</p>
-    ${liste}
-    <button class="btn btn-gross voll ${dran ? 'btn-essen' : 'btn-ghost'}" data-a="workout-start" data-plan="${plan}">${dran ? 'Training starten' : P.name + ' starten'} <small>bis +${TXP.einheit + TXP.satz * (istComeback(Z) ? 10 : 15)} XP</small></button>
-    <button class="btn-text" data-a="plan-wechsel" data-plan="${andere}">Lieber ${PLAENE[andere].name}</button></section>`;
+  if (g.einheit && !(Z.training.wahl && Z.training.wahl.datum === heute())) { const n = planVon(Z, naechsterPlan(Z, true)); return `<section class="panel"><h3 class="titel">Für heute stark genug</h3><p>Einheit erledigt. Jetzt wachsen die Muskeln: essen, trinken, schlafen. Als Nächstes kommt ${esc(n.name)}.</p><ul class="plan-liste">${n.uebungen.map(u => `<li><b>${esc(UEBUNGEN[u.id].name)}</b><span>${satzText(u)}</span></li>`).join('')}</ul><button class="btn-text" data-a="plaene-auf">Alle Trainings ansehen</button></section>`; }
+  const plan = heutePlan(Z), P = planVon(Z, plan), dran = istTrainingstag(heute()), E = einheitHeute(Z, plan), weh = wehHeute(Z), mued = muede(Z), nr = zaehlendeEinheiten(Z) + 1, comeback = istComeback(Z), leer = !E.uebungen.length, saetze = E.uebungen.reduce((n, u) => n + satzZahl(Z, u), 0);
+  return `<section class="panel tr-heute"><h3 class="titel">${dran ? 'Heute: ' : ''}${esc(P.name)}</h3>
+    <p>${dran ? '' : 'Eigentlich Ruhetag. Wenn du Lust hast, passt das hier. '}${esc(P.text)}. ${comeback && plan !== 'MO' ? `Comeback ${nr} von ${TXP.comebackEinheiten}: 2 Sätze, 60–70 % von früher.` : ''}</p>
+    <h4 class="tr-frage">Was tut noch weh?</h4>
+    <div class="wahl-reihe umbruch tr-weh">${Object.keys(GRUPPEN).map(q => { const d = mued.includes(q) ? zuletztGruppe(Z, q) : null; return `<button class="wahl ${weh.includes(q) ? 'an' : ''}" data-a="tr-weh" data-id="${q}" aria-pressed="${weh.includes(q)}">${q}${d ? ` <small>${vorTagen(tageZwischen(d, heute()))}</small>` : ''}</button>`; }).join('')}</div>
+    ${leer ? '<p class="tr-raus">Dann ist heute Pause für die Kraft. Ein paar Minuten Beweglichkeit tun trotzdem gut.</p><button class="btn btn-gross btn-essen voll" data-a="workout-start" data-plan="MO">Beweglich bleiben</button>' : `
+    ${E.raus.length ? `<p class="tr-raus">Heute ohne ${E.raus.map(u => esc(UEBUNGEN[u].name)).join(', ')}.${E.dazu.length ? ` Neu dafür: ${E.dazu.map(u => esc(UEBUNGEN[u].name)).join(', ')}.` : ''}</p>` : ''}
+    <ul class="plan-liste">${E.uebungen.map(u => `<li class="${E.dazu.includes(u.id) ? 'neu' : ''}"><b>${esc(UEBUNGEN[u.id].name)}</b><span>${satzText(u)}</span></li>`).join('')}</ul>
+    <button class="btn btn-gross voll ${dran ? 'btn-essen' : 'btn-ghost'}" data-a="workout-start" data-plan="${plan}">Training starten <small>bis +${(saetze >= TXP.minSaetze && plan !== 'MO' ? TXP.einheit : 0) + Math.min(saetze, TXP.saetzeMax) * TXP.satz / (plan === 'MO' ? 2 : 1)} XP</small></button>`}
+    <div class="knopf-reihe"><button class="btn btn-ghost" data-a="plaene-auf">Anderes Training</button><button class="btn btn-ghost" data-a="plan-auf" data-plan="${plan}">Bearbeiten</button></div></section>`;
+}
+function mobilPanel() {
+  if (Z.training.laufend || (!trainingHeute().einheit && heutePlan(Z) === 'MO')) return ''; const P = planVon(Z, 'MO'), fertig = Z.training.einheiten.some(e => e.datum === heute() && mobilSaetze(e) > 2);
+  return `<section class="panel tr-mobil"><h3 class="titel">${esc(P.name)}</h3><p>${fertig ? 'Heute schon gemacht. ' : ''}${esc(P.text)}. Passt nach dem Training, abends oder vor einer Golfrunde.</p><button class="btn ${fertig ? 'btn-ghost' : ''} voll" data-a="workout-start" data-plan="MO">${fertig ? 'Noch einmal' : 'Loslegen'}</button></section>`;
 }
 function repsPanel() {
   const t = Z.training, u = REPS_UEBUNGEN.find(x => x.id === t.uebung) || REPS_UEBUNGEN[0], g = trainingHeute();
@@ -6712,18 +6934,24 @@ function sportPanel() {
 function verlaufPanel() {
   const e = einheitenSortiert(Z).reverse();
   return `<section class="panel"><h3 class="titel-klein">Letzte Einheiten</h3>
-    ${e.length ? `<ul class="extra-liste">${e.slice(0, 12).map(x => `<li><span><b>${PLAENE[x.plan].name}</b><br><small class="muted">${fmtTag(x.datum)}, ${fertigeSaetze(x)} Sätze</small></span><b>${fmtZahl(volumen(x))} kg bewegt</b><button class="btn-x" data-a="einheit-del" data-id="${x.id}" aria-label="Einheit vom ${fmtTag(x.datum)} löschen">✕</button></li>`).join('')}</ul>` : '<p class="muted">Noch leer. Die erste Einheit schreibt Geschichte.</p>'}
+    ${e.length ? `<ul class="extra-liste">${e.slice(0, 12).map(x => `<li><span><b>${esc(planName(Z, x))}</b><br><small class="muted">${fmtTag(x.datum)}, ${fertigeSaetze(x)} Sätze</small></span><b>${fmtZahl(volumen(x))} kg bewegt</b><button class="btn-x" data-a="einheit-del" data-id="${x.id}" aria-label="Einheit vom ${fmtTag(x.datum)} löschen">✕</button></li>`).join('')}</ul>` : '<p class="muted">Noch leer. Die erste Einheit schreibt Geschichte.</p>'}
     <details class="gewicht-liste" data-id="xp-regeln" ${UI.offen && UI.offen.has('xp-regeln') ? 'open' : ''}><summary>So gibt’s XP</summary><ul class="regeln">
       <li><span>Fertiger Satz (max. ${TXP.saetzeMax} am Tag)</span><b>+${TXP.satz}</b></li><li><span>Einheit beendet (ab ${TXP.minSaetze} Sätzen)</span><b>+${TXP.einheit}</b></li>
       <li><span>Kraft-Rekord (max. ${TXP.rekordMax} am Tag)</span><b>+${TXP.rekord}</b></li><li><span>Liegestütz (andere Reps etwas weniger, max. ${TXP.repsMax} XP am Tag)</span><b>+1</b></li>
       <li><span>Doppel-Combo: Tagesziel gegessen und trainiert</span><b>+${TXP.combo}</b></li><li><span>Schatten-Ich in einer Woche besiegt</span><b>+${TXP.schatten}</b></li></ul></details>
+    <details class="gewicht-liste" data-id="tr-warum" ${UI.offen && UI.offen.has('tr-warum') ? 'open' : ''}><summary>Warum dieser Aufbau?</summary><ul class="warum">
+      <li><b>Pause:</b> Entscheidend ist, wie viele Sätze ein Muskel pro Woche bekommt, nicht an wie vielen Tagen (Auswertung von 25 Studien, 2019). Deshalb reichen die Beine einmal richtig statt zweimal halb.</li>
+      <li><b>Menge:</b> Als gutes Maß gelten etwa 12 bis 20 Sätze je Muskel und Woche (Übersicht, 2022). Nach deiner Pause starten wir darunter.</li>
+      <li><b>Calisthenics:</b> Liegestütze, die Stufe für Stufe schwerer werden, machten in vier Wochen ähnlich stark wie Bankdrücken (kleine Studie, 2018).</li>
+      <li><b>Beweglich:</b> Krafttraining über den ganzen Bewegungsweg macht etwa so beweglich wie Dehnen (55 Studien, 2023). Deshalb tief und langsam statt schwer und halb.</li>
+      <li><b>Golf:</b> Mit schnellem Schlägerkopf hängen vor allem Sprungkraft und schnelle Kraft im Oberkörper zusammen, Dehnbarkeit kaum (Übersicht, 2024). Darum Sprünge und Medizinball-Würfe.</li></ul></details>
     <details class="gewicht-liste" data-id="tr-einst" ${UI.offen && UI.offen.has('tr-einst') ? 'open' : ''}><summary>Trainingstage und Hype-Szene</summary>
       <div class="wahl-reihe wochentage">${[1, 2, 3, 4, 5, 6, 0].map(d => `<button class="wahl ${Z.training.tage.includes(d) ? 'an' : ''}" data-a="tr-tag" data-wert="${d}" aria-pressed="${Z.training.tage.includes(d)}">${WT_KURZ[d]}</button>`).join('')}</div>
       <p class="muted klein">Pro Trainingstag hat dein Schatten ${TXP.hpProTag} HP.</p>
       <button class="wahl ${Z.training.hype ? 'an' : ''}" data-a="tr-hype" aria-pressed="${Z.training.hype}">Hype-Szene vor dem Training: ${Z.training.hype ? 'an' : 'aus'}</button></details>
   </section>`;
 }
-function renderTraining() { return trainingKopf() + einheitPanel() + repsPanel() + sportPanel() + verlaufPanel(); }
+function renderTraining() { return trainingKopf() + einheitPanel() + mobilPanel() + repsPanel() + sportPanel() + verlaufPanel(); }
 function waagePanel() {
   const g = gewichteSortiert(Z), letzte = g[g.length - 1];
   if (letzte && tageZwischen(letzte.datum, heute()) < 3) return '';
@@ -6759,27 +6987,28 @@ function hypeSzene(titel, fertig) {
 }
 
 /* ---------- Workout-Modus ---------- */
-function satzZeile(ui, si, s) {
-  return `<li class="satz ${s.ok ? 'ok' : ''}" data-satz="${ui}-${si}"><span class="satz-nr">${si + 1}</span>
-    <label><input type="number" inputmode="decimal" step="0.5" min="0" max="500" value="${s.kg == null ? '' : s.kg}" placeholder="0" data-in="satz-kg" data-u="${ui}" data-s="${si}" aria-label="Gewicht Satz ${si + 1} in kg"><span>kg</span></label>
-    <label><input type="number" inputmode="numeric" min="0" max="100" value="${s.wdh}" data-in="satz-wdh" data-u="${ui}" data-s="${si}" aria-label="Wiederholungen Satz ${si + 1}"><span>Wdh.</span></label>
+function satzZeile(ui, si, s, U) {
+  const ohneKg = !U.schritt;
+  return `<li class="satz ${s.ok ? 'ok' : ''} ${ohneKg ? 'ohne-kg' : ''}" data-satz="${ui}-${si}"><span class="satz-nr">${si + 1}</span>
+    ${ohneKg ? '' : `<label><input type="number" inputmode="decimal" step="0.5" min="0" max="500" value="${s.kg == null ? '' : s.kg}" placeholder="${U.koerper ? '+0' : '0'}" data-in="satz-kg" data-u="${ui}" data-s="${si}" aria-label="Gewicht Satz ${si + 1} in kg"><span>kg</span></label>`}
+    <label><input type="number" inputmode="numeric" min="0" max="${U.sek ? 600 : 100}" value="${s.wdh}" data-in="satz-wdh" data-u="${ui}" data-s="${si}" aria-label="${U.sek ? 'Sekunden' : 'Wiederholungen'} Satz ${si + 1}"><span>${U.sek ? 'Sek.' : 'Wdh.'}</span></label>
     <button class="satz-ok" data-a="satz-ok" data-u="${ui}" data-s="${si}" aria-pressed="${s.ok}" aria-label="Satz ${si + 1} ${s.ok ? 'wieder öffnen' : 'geschafft'}">${s.ok ? '済' : ''}</button></li>`;
 }
 function workoutUebung(u, ui) {
   const U = UEBUNGEN[u.id], l = letzteLeistung(Z, u.id), v = vorschlag(Z, u.id), voll = u.saetze.length && u.saetze.every(istFertig);
-  return `<section class="wo-uebung ${voll ? 'voll' : ''}"><header><h3>${U.name}</h3><button class="btn-text" data-a="uebung-tauschen" data-u="${ui}">Tauschen</button></header>
-    <p>${l ? `Letztes Mal: ${l.saetze.map(s => (s.kg ? kgKurz(s.kg) + ' × ' : '') + s.wdh).join(', ')}. ` : ''}${v.text}.</p>
-    <ul>${u.saetze.map((s, si) => satzZeile(ui, si, s)).join('')}</ul>
-    <button class="btn-text" data-a="satz-plus" data-u="${ui}">+ Satz</button></section>`;
+  return `<section class="wo-uebung ${voll ? 'voll' : ''}"><header><h3>${esc(U.name)}</h3><button class="btn-text" data-a="uebung-tauschen" data-u="${ui}">Tauschen</button></header>
+    ${U.tipp ? `<p class="wo-tipp">${esc(U.tipp)}</p>` : ''}<p>${U.seite ? 'Je Seite. ' : ''}${l ? `Letztes Mal: ${l.saetze.map(s => (s.kg ? kgKurz(s.kg) + ' × ' : '') + s.wdh).join(', ')}${U.sek ? ' Sek.' : ''}. ` : ''}${esc(v.text)}.</p>
+    <ul>${u.saetze.map((s, si) => satzZeile(ui, si, s, U)).join('')}</ul>
+    <div class="wo-mehr"><button class="btn-text" data-a="satz-plus" data-u="${ui}">+ Satz</button><button class="btn-text" data-a="satz-minus" data-u="${ui}">${u.saetze.length > 1 ? '− Satz' : 'Übung entfernen'}</button></div></section>`;
 }
 function renderWorkout() {
   const l = Z.training.laufend; let el = $('#workout');
   if (!l) { if (el) el.remove(); return; }
   const oben = el ? $('.wo-inhalt', el).scrollTop : 0;
-  if (!el) { el = document.createElement('div'); el.id = 'workout'; el.className = 'workout'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', PLAENE[l.plan].name); document.body.appendChild(el); document.body.classList.add('sheet-offen'); }
-  el.innerHTML = `<header class="wo-kopf"><div><h2>${PLAENE[l.plan].name}</h2><small id="wo-stand"></small></div><button class="btn-x gross" data-a="workout-zu" aria-label="Pausieren und zurück">✕</button></header>
+  if (!el) { el = document.createElement('div'); el.id = 'workout'; el.className = 'workout'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', planName(Z, l)); document.body.appendChild(el); document.body.classList.add('sheet-offen'); }
+  el.innerHTML = `<header class="wo-kopf"><div><h2>${esc(planName(Z, l))}</h2><small id="wo-stand"></small></div><button class="btn-x gross" data-a="workout-zu" aria-label="Pausieren und zurück">✕</button></header>
     <div class="wo-bar"><i id="wo-balken"></i></div>
-    <div class="wo-inhalt">${istComeback(Z) ? '<p class="wo-hinweis">Comeback: Halte immer 2–3 Wiederholungen Reserve. Sehnen und Gelenke brauchen länger als die Muskeln.</p>' : ''}${l.uebungen.map(workoutUebung).join('')}
+    <div class="wo-inhalt">${istComeback(Z) && l.plan !== 'MO' ? '<p class="wo-hinweis">Comeback: Halte immer 2–3 Wiederholungen Reserve. Sehnen und Gelenke brauchen länger als die Muskeln.</p>' : ''}${l.uebungen.map(workoutUebung).join('')}
       <button class="btn btn-ghost voll" data-a="uebung-plus">+ Übung</button></div>
     <footer class="wo-fuss"><div id="wo-pause" class="wo-pause" hidden></div><button class="btn btn-gross btn-essen voll" data-a="workout-ende">Einheit beenden</button></footer>`;
   $('.wo-inhalt', el).scrollTop = oben;
@@ -6813,9 +7042,59 @@ function treffer(pos, wort, klasse) {
   el.style.left = clamp(pos.x, 70, innerWidth - 70) + 'px'; el.style.top = pos.y + 'px'; el.style.setProperty('--w', (Math.random() * 24 - 12) + 'deg');
   document.body.appendChild(el); setTimeout(() => el.remove(), 800);
 }
-function uebungsSheet(ui) {
-  const drin = Z.training.laufend.uebungen.map(u => u.id), gruppen = [...new Set(Object.values(UEBUNGEN).map(u => u.gruppe))];
-  return `<h2 class="titel">${ui == null ? 'Übung dazu' : 'Übung tauschen'}</h2>${gruppen.map(g => `<h4>${g}</h4><div class="wahl-reihe">${Object.keys(UEBUNGEN).filter(id => UEBUNGEN[id].gruppe === g).map(id => `<button class="wahl" data-a="uebung-wahl" data-id="${id}" ${ui == null ? '' : `data-u="${ui}"`} ${drin.includes(id) ? 'disabled' : ''}>${UEBUNGEN[id].name}</button>`).join('')}</div>`).join('')}`;
+/* ---------- Übung aussuchen: fürs laufende Training oder für einen Plan. UI.uw = { zweck: 'wo' | 'plan', i: Platz zum Tauschen oder null, plan, gruppe, kg, suche, neu } ---------- */
+function uwAuf(o) {
+  const liste = o.zweck === 'wo' ? Z.training.laufend.uebungen : planVon(Z, o.plan).uebungen, alt = o.i == null ? null : liste[o.i].id;
+  UI.uw = Object.assign({ alt, drin: liste.map(u => u.id), gruppe: alt ? UEBUNGEN[alt].gruppe : 'Alle', koerper: false, suche: '', neu: null }, o); oeffneSheet(uwSheet(), 'gross uw-sheet'); UI.sheet = 'uebung';
+}
+function uwSheet() {
+  const W = UI.uw; if (W.neu) return uwFormular();
+  return `<h2 class="titel">${W.alt ? 'Übung tauschen' : 'Übung dazu'}</h2><input type="search" id="uw-suche" placeholder="Suchen" aria-label="Übung suchen" value="${esc(W.suche)}" autocomplete="off">
+    <div class="wahl-reihe umbruch uw-filter">${['Alle'].concat(UEB_GRUPPEN).map(g => `<button class="wahl ${W.gruppe === g ? 'an' : ''}" data-a="uw-gruppe" data-wert="${g}" aria-pressed="${W.gruppe === g}">${g}</button>`).join('')}</div>
+    <button class="wahl uw-koerper ${W.koerper ? 'an' : ''}" data-a="uw-koerper" aria-pressed="${W.koerper}">Nur mit dem eigenen Körper</button><div id="uw-liste">${uwListe()}</div>`;
+}
+function uwListe() {
+  const W = UI.uw, t = klar(W.suche), passt = id => { const u = UEBUNGEN[id]; return !u.weg && (t ? klar(u.name).includes(t) || klar(u.gruppe).includes(t) : W.gruppe === 'Alle' || u.gruppe === W.gruppe) && (!W.koerper || u.koerper); }, weh = wehHeute(Z);
+  const reihe = (id, vorn) => { const u = UEBUNGEN[id], drin = W.drin.includes(id), w = weh.find(g => trifft(id, g)); return `<li><button data-a="uebung-wahl" data-id="${id}" ${drin ? 'disabled' : ''}><b>${vorn ? vorn + ': ' : ''}${esc(u.name)}</b><small>${drin ? 'Schon dabei' : esc(u.tipp || (u.eigen ? 'Von dir angelegt' : ''))}</small>${w && !drin ? `<small class="uw-weh">${w} schonst du heute</small>` : ''}</button>${u.eigen ? `<button class="btn-x" data-a="uw-del" data-id="${id}" aria-label="${esc(u.name)} löschen">✕</button>` : ''}</li>`; };
+  const stufen = !t && W.alt ? [[stufe(W.alt, -1), 'Leichter'], [stufe(W.alt, 1), 'Schwerer']].filter(x => x[0]) : [], ids = Object.keys(UEBUNGEN).filter(passt).filter(id => !stufen.some(x => x[0] === id)).sort((a, b) => !!UEBUNGEN[b].eigen - !!UEBUNGEN[a].eigen);
+  const gr = W.gruppe === 'Alle' || t ? UEB_GRUPPEN.map(g => [g, ids.filter(id => UEBUNGEN[id].gruppe === g)]).filter(x => x[1].length) : [['', ids]];
+  return `${stufen.length ? `<h4>Gleiche Bewegung</h4><ul class="uw-liste">${stufen.map(x => reihe(x[0], x[1])).join('')}</ul>` : ''}${gr.map(([g, l]) => `${g ? `<h4>${g}</h4>` : stufen.length ? '<h4>Alle für ' + W.gruppe + '</h4>' : ''}<ul class="uw-liste">${l.map(id => reihe(id)).join('')}</ul>`).join('')}${ids.length || stufen.length ? '' : '<p>Dazu finde ich nichts.</p>'}<button class="btn voll uw-neu" data-a="uw-neu">${t ? `„${esc(W.suche.trim().slice(0, 30))}“ selbst anlegen` : 'Eigene Übung anlegen'}</button>`;
+}
+function uwFormular() {
+  const n = UI.uw.neu; return `<h2 class="titel">Eigene Übung</h2><form data-form="uebung"><label class="feld"><span>Name</span><input type="text" name="name" maxlength="40" required value="${esc(n.name)}" autocomplete="off"></label>
+    <div class="feld"><span>Trainiert vor allem</span><div class="wahl-reihe umbruch">${UEB_GRUPPEN.map(g => `<button type="button" class="wahl ${n.gruppe === g ? 'an' : ''}" data-a="uw-n-gruppe" data-wert="${g}" aria-pressed="${n.gruppe === g}">${g}</button>`).join('')}</div></div>
+    <div class="feld"><span>So wird gezählt</span>${WAEHLE([['kg', 'Gewicht'], ['koerper', 'Nur Wdh.'], ['sek', 'Sekunden']], n.art, 'uw-n-art')}</div>
+    <div class="es-zahlen"><label class="feld"><span>${n.art === 'sek' ? 'Sekunden von' : 'Wdh. von'}</span><input type="number" inputmode="numeric" name="von" min="1" max="600" required value="${n.von}"></label><label class="feld"><span>bis</span><input type="number" inputmode="numeric" name="bis" min="1" max="600" required value="${n.bis}"></label></div>
+    <div class="knopf-reihe"><button class="btn btn-ghost" type="button" data-a="uw-neu-zu">Zurück</button><button class="btn" type="submit">Anlegen</button></div></form>`;
+}
+function uwNeuMerken() { const f = $('[data-form="uebung"]'), n = UI.uw.neu; if (f && n) { n.name = f.elements.name.value; n.von = f.elements.von.value; n.bis = f.elements.bis.value; } }
+function uwNimm(id) {
+  const W = UI.uw; UI.uw = null;
+  if (W.zweck === 'wo') { const l = Z.training.laufend, neu = neueUebung(Z, id); if (W.alt) l.uebungen[W.i] = neu; else l.uebungen.push(neu); speichern(); schliesseSheet(); document.body.classList.add('sheet-offen'); renderWorkout(); return; }
+  planAendern(W.plan, p => { if (W.alt) p.uebungen[W.i] = { id, saetze: p.uebungen[W.i].saetze }; else p.uebungen.push({ id, saetze: null }); }); planAuf(W.plan);
+}
+
+/* ---------- Trainings auswählen und bearbeiten ---------- */
+function plaeneSheet() {
+  const rot = rotationVon(Z), alle = Object.keys(PLAENE).concat(Object.keys(Z.training.plaene).filter(id => !PLAENE[id])), jetzt = heutePlan(Z), mued = muede(Z);
+  const zeile = id => { const p = planVon(Z, id), m = mued.filter(g => p.uebungen.filter(u => trifft(u.id, g)).length > 1); return `<li class="${id === jetzt ? 'an' : ''}"><button data-a="plan-nimm" data-plan="${id}"><b>${esc(p.name)}</b><small>${esc(p.text)}${p.eigen ? `, ${p.uebungen.length} Übungen` : ''}</small>${m.length ? `<small class="uw-weh">${m.join(' und ')} ${m.length > 1 ? 'brauchen' : m[0] === 'Beine' ? 'brauchen' : 'braucht'} noch Pause</small>` : ''}</button><button class="ein-aendern" data-a="plan-auf" data-plan="${id}" aria-label="${esc(p.name)} bearbeiten">Ändern</button></li>`; };
+  return `<h2 class="titel">Trainings</h2><h4>Dein Wechsel</h4><p class="leise">Diese kommen der Reihe nach dran. Die App nimmt das, was heute am besten zu deinen Pausen passt.</p><ul class="pl-wahl">${rot.filter(id => planVon(Z, id)).map(zeile).join('')}</ul>
+    <h4>Weitere</h4><ul class="pl-wahl">${alle.filter(id => !rot.includes(id)).map(zeile).join('')}</ul><button class="btn voll" data-a="plan-neu">Eigenes Training anlegen</button>`;
+}
+function planAendern(id, fn) { const v = planVon(Z, id), p = { name: v.name, uebungen: v.uebungen.map(u => ({ id: u.id, saetze: u.saetze })) }; fn(p); Z.training.plaene[id] = p; speichern(); }
+function planAuf(id, offen) { UI.plan = { id, offen: offen == null ? -1 : offen }; if (UI.sheet !== 'plan' || !$('#sheet-root .sheet')) { oeffneSheet(planSheet(), 'gross pl-sheet'); UI.sheet = 'plan'; } else planZeigen(); render(); }
+function planZeigen() { const s = $('#sheet-root .sheet'), y = s ? s.scrollTop : 0; aktualisiereSheet(planSheet()); if (s) s.scrollTop = y; }
+function planSheet() {
+  const { id, offen } = UI.plan, p = planVon(Z, id), rot = rotationVon(Z).includes(id);
+  return `<h2 class="titel">${p.eigen ? 'Dein Training' : esc(p.name)}</h2>${p.eigen ? `<label class="feld"><span>Name</span><input type="text" id="pl-name" maxlength="40" value="${esc(p.name)}" autocomplete="off"></label>` : `<p>${esc(p.text)}.</p>`}
+    <ul class="pl-liste">${p.uebungen.map((u, i) => { const U = UEBUNGEN[u.id], b = bereichVon(Z, u.id), n = satzZahl(Z, u), e = U.sek ? 'Sek.' : 'Wdh.'; return `<li><button class="es-name" data-a="pl-offen" data-i="${i}" aria-expanded="${offen === i}"><b>${esc(U.name)}</b><small>${b.von}–${b.bis} ${e}${U.seite ? ' je Seite' : ''}</small></button>
+      <div class="es-menge"><button data-a="pl-saetze" data-i="${i}" data-wert="-1" aria-label="${esc(U.name)}: ein Satz weniger" ${n <= 1 ? 'disabled' : ''}>−</button><span><output>${n}</output><small>${n === 1 ? 'Satz' : 'Sätze'}</small></span><button data-a="pl-saetze" data-i="${i}" data-wert="1" aria-label="${esc(U.name)}: ein Satz mehr" ${n >= 10 ? 'disabled' : ''}>+</button></div>
+      ${offen === i ? `<div class="es-tausch">${U.tipp ? `<p class="pl-tipp">${esc(U.tipp)}</p>` : ''}<div class="pl-bereich"><label class="feld"><span>${e} von</span><input type="number" inputmode="numeric" min="1" max="600" value="${b.von}" data-pl="von" data-id="${u.id}"></label><label class="feld"><span>bis</span><input type="number" inputmode="numeric" min="1" max="600" value="${b.bis}" data-pl="bis" data-id="${u.id}"></label></div>
+        <div class="pl-knoepfe"><button class="wahl" data-a="pl-tausch" data-i="${i}">Tauschen</button><button class="wahl" data-a="pl-hoch" data-i="${i}" ${i ? '' : 'disabled'}>Nach oben</button><button class="wahl" data-a="pl-weg" data-i="${i}">Entfernen</button></div></div>` : ''}</li>`; }).join('')}</ul>
+    ${p.uebungen.length ? '' : '<p class="leise">Noch leer. Such dir die erste Übung aus.</p>'}<button class="btn btn-ghost voll" data-a="pl-plus">+ Übung</button>
+    <label class="haken"><input type="checkbox" id="pl-rot" ${rot ? 'checked' : ''}><span>Gehört zu meinem Wechsel</span></label>
+    <button class="btn btn-gross btn-essen voll" data-a="plan-nimm" data-plan="${id}" ${p.uebungen.length ? '' : 'disabled'}>Heute machen</button>
+    ${p.eigen ? `<button class="btn-text ae-weg" data-a="plan-del">Training löschen</button>` : p.geaendert ? `<button class="btn-text ae-weg" data-a="plan-reset">Auf Anfang zurücksetzen</button>` : ''}`;
 }
 function beendeEinheit() {
   const l = Z.training.laufend, n = fertigeSaetze(l);
@@ -6823,20 +7102,20 @@ function beendeEinheit() {
   const zu = () => { const el = $('#workout'); if (el) el.remove(); document.body.classList.remove('sheet-offen'); };
   if (!n) { Z.training.laufend = null; speichern(); zu(); render(); toast('Einheit verworfen, es war kein Satz abgehakt.'); return; }
   const best = bestwerte(Z), rekorde = [];
-  for (const u of l.uebungen) if (u.saetze.some(s => istFertig(s) && istRekord(best, u.id, s))) rekorde.push(UEBUNGEN[u.id].name);
+  for (const u of l.uebungen) if (u.saetze.some(s => istFertig(s) && istRekord(best, u.id, s))) rekorde.push(UEBUNGEN[u.id].name); // erst bei der Ausgabe maskiert
   const vorher = berechneSpielstand(Z).xp;
   zu();
   aktion(() => {
-    const e = { id: l.id, plan: l.plan, datum: l.datum, start: l.start, ende: Date.now(), uebungen: l.uebungen.map(u => ({ id: u.id, saetze: u.saetze.filter(istFertig).map(s => ({ kg: s.kg || 0, wdh: s.wdh, ok: true })) })).filter(u => u.saetze.length) };
+    const e = { id: l.id, plan: l.plan, name: l.name || planName(Z, l), datum: l.datum, start: l.start, ende: Date.now(), uebungen: l.uebungen.map(u => ({ id: u.id, saetze: u.saetze.filter(istFertig).map(s => ({ kg: s.kg || 0, wdh: s.wdh, ok: true })) })).filter(u => u.saetze.length) };
     merkeWochenziel(Z, l.datum);
-    Z.training.einheiten.push(e); Z.training.laufend = null; UI.planWahl = null;
+    Z.training.einheiten.push(e); Z.training.laufend = null; Z.training.wahl = null;
     setzeSpruch('trainiert');
   });
   const e = Z.training.einheiten[Z.training.einheiten.length - 1], plus = berechneSpielstand(Z).xp - vorher;
   oeffneSheet(`<div class="abschluss"><span class="sfx-kana" aria-hidden="true">完了</span><h2 class="titel-mega">+${fmtZahl(plus)} XP</h2>
     <div class="stat-grid drei"><div class="stat"><b>${n}</b><span>Sätze</span></div><div class="stat"><b>${fmtZahl(volumen(e))}</b><span>kg bewegt</span></div><div class="stat"><b>${Math.max(1, Math.round((e.ende - e.start) / 60000))}</b><span>Minuten</span></div></div>
     ${rekorde.length ? `<p class="rekord-text"><b>Limit gebrochen:</b> ${rekorde.map(esc).join(', ')}</p>` : ''}
-    ${n < TXP.minSaetze ? `<p>Ab ${TXP.minSaetze} Sätzen zählt es als ganze Einheit (+${TXP.einheit} XP).</p>` : ''}
+    ${n < TXP.minSaetze && e.plan !== 'MO' ? `<p>Ab ${TXP.minSaetze} Sätzen zählt es als ganze Einheit (+${TXP.einheit} XP).</p>` : ''}
     <p>Jetzt essen: ${fmtZahl(proteinZiel(aktuellesGewicht(Z)))} g Protein sind heute dein Ziel.</p>
     <button class="btn btn-gross btn-essen voll" data-a="nach-training">Körper ansehen</button></div>`);
 }
@@ -6874,12 +7153,11 @@ function schattenOverlay() {
 }
 
 Object.assign(HANDLER, {
-  'workout-start': el => { const plan = el.dataset.plan; hypeSzene(PLAENE[plan].name, () => { Z.training.laufend = neueEinheit(Z, plan); if (UI.extraUebung && !Z.training.laufend.uebungen.some(u => u.id === UI.extraUebung)) Z.training.laufend.uebungen.push(neueUebung(Z, UI.extraUebung)); UI.extraUebung = null; speichern(); wachHalten(true); render(); renderWorkout(); }); },
+  'workout-start': el => { const plan = el.dataset.plan; (plan === 'MO' ? (t, f) => f() : hypeSzene)(planVon(Z, plan).name, () => { Z.training.laufend = neueEinheit(Z, plan); if (UI.extraUebung && !Z.training.laufend.uebungen.some(u => u.id === UI.extraUebung)) Z.training.laufend.uebungen.push(neueUebung(Z, UI.extraUebung)); UI.extraUebung = null; speichern(); wachHalten(true); render(); renderWorkout(); }); },
   'workout-auf': () => { wachHalten(true); renderWorkout(); },
   'workout-zu': () => { const el = $('#workout'); if (el) el.remove(); document.body.classList.remove('sheet-offen'); clearInterval(pauseUhr); wachHalten(false); render(); },
   'workout-ende': () => beendeEinheit(),
   'hype-weg': () => { if (UI.hypeEnde) UI.hypeEnde(); },
-  'plan-wechsel': el => { UI.planWahl = el.dataset.plan; render(); },
   'satz-ok': el => {
     const l = Z.training.laufend, u = l.uebungen[+el.dataset.u], s = u.saetze[+el.dataset.s];
     if (!s.ok && !(s.wdh > 0)) { toast('Trag erst die Wiederholungen ein.', 'fehler'); return; }
@@ -6892,12 +7170,36 @@ Object.assign(HANDLER, {
       if (n && !n.ok) n.kg = s.kg;
     }
     speichern(); renderWorkout();
-    if (s.ok) startePause(u.id === 'kniebeuge' || u.id === 'rdl' || u.id === 'kreuzheben' || u.id === 'bankdruecken' ? 150 : 90);
+    if (s.ok) { const U = UEBUNGEN[u.id]; if (!U.mobil) startePause(['kniebeuge', 'frontkniebeuge', 'rdl', 'kreuzheben', 'bankdruecken', 'klimmzuege'].includes(u.id) ? 150 : 90); }
   },
   'satz-plus': el => { const u = Z.training.laufend.uebungen[+el.dataset.u], a = u.saetze[u.saetze.length - 1] || { kg: null, wdh: UEBUNGEN[u.id].von }; u.saetze.push({ kg: a.kg, wdh: a.wdh, ok: false }); speichern(); renderWorkout(); },
-  'uebung-tauschen': el => oeffneSheet(`<div>${uebungsSheet(+el.dataset.u)}</div>`),
-  'uebung-plus': () => oeffneSheet(`<div>${uebungsSheet(null)}</div>`),
-  'uebung-wahl': el => { const l = Z.training.laufend, neu = neueUebung(Z, el.dataset.id); if (el.dataset.u != null) l.uebungen[+el.dataset.u] = neu; else l.uebungen.push(neu); speichern(); schliesseSheet(); document.body.classList.add('sheet-offen'); renderWorkout(); },
+  'satz-minus': el => { const l = Z.training.laufend, i = +el.dataset.u, u = l.uebungen[i]; if (u.saetze.length > 1) { const k = u.saetze.map(istFertig).lastIndexOf(false); u.saetze.splice(k < 0 ? u.saetze.length - 1 : k, 1); } else l.uebungen.splice(i, 1); speichern(); renderWorkout(); },
+  'uebung-tauschen': el => uwAuf({ zweck: 'wo', i: +el.dataset.u }),
+  'uebung-plus': () => uwAuf({ zweck: 'wo', i: null }),
+  'uebung-wahl': el => uwNimm(el.dataset.id),
+  'uw-gruppe': el => { UI.uw.gruppe = el.dataset.wert; UI.uw.suche = ''; aktualisiereSheet(uwSheet()); },
+  'uw-koerper': () => { UI.uw.koerper = !UI.uw.koerper; aktualisiereSheet(uwSheet()); },
+  'uw-neu': () => { const W = UI.uw; W.neu = { name: W.suche.trim().slice(0, 40), gruppe: W.gruppe === 'Alle' ? 'Brust' : W.gruppe, art: W.koerper ? 'koerper' : 'kg', von: 8, bis: 12 }; aktualisiereSheet(uwSheet()); $('#sheet-root .sheet').scrollTop = 0; },
+  'uw-neu-zu': () => { UI.uw.neu = null; aktualisiereSheet(uwSheet()); },
+  'uw-n-gruppe': el => { uwNeuMerken(); UI.uw.neu.gruppe = el.dataset.wert; aktualisiereSheet(uwSheet()); },
+  'uw-n-art': el => { uwNeuMerken(); const n = UI.uw.neu; if ((n.art === 'sek') !== (el.dataset.wert === 'sek')) [n.von, n.bis] = el.dataset.wert === 'sek' ? [20, 45] : [8, 12]; n.art = el.dataset.wert; aktualisiereSheet(uwSheet()); },
+  'uw-del': el => {
+    const id = el.dataset.id, x = Z.training.eigene.find(q => q.id === id), plaene = tiefKopie(Z.training.plaene); if (!x) return;
+    x.weg = true; for (const p of Object.values(Z.training.plaene)) p.uebungen = p.uebungen.filter(u => u.id !== id); meldeEigene(Z.training); speichern(); aktualisiereSheet(uwSheet());
+    UI.rueck = () => { x.weg = false; Z.training.plaene = plaene; meldeEigene(Z.training); if (UI.sheet === 'uebung' && UI.uw) aktualisiereSheet(uwSheet()); }; toast(`<span>${esc(x.name)} gelöscht</span><button data-a="rueck">Rückgängig</button>`, 'mit-rueck', 6000);
+  },
+  'tr-weh': el => { const g = el.dataset.id, l = wehHeute(Z), neu = l.includes(g) ? l.filter(x => x !== g) : l.concat(g); Z.training.weh = { datum: heute(), liste: neu }; vibriere(10); speichern(); render(); },
+  'plaene-auf': () => { oeffneSheet(plaeneSheet(), 'gross pl-sheet'); UI.sheet = 'plaene'; },
+  'plan-auf': el => { UI.sheet = null; planAuf(el.dataset.plan); },
+  'plan-nimm': el => { const p = planVon(Z, el.dataset.plan); Z.training.wahl = { datum: heute(), plan: p.id }; speichern(); schliesseSheet(); render(); if (Z.training.laufend) toast('Erst die laufende Einheit beenden.'); else { const k = $('.tr-heute'); if (k) k.scrollIntoView({ block: 'start', behavior: reduzierteBewegung() ? 'auto' : 'smooth' }); } },
+  'plan-neu': () => { const id = erstelleId('p'); Z.training.plaene[id] = { name: 'Mein Training', uebungen: [] }; speichern(); UI.sheet = null; planAuf(id); },
+  'plan-del': () => { const id = UI.plan.id, t = Z.training, alt = t.plaene[id], rot = t.rotation; delete t.plaene[id]; if (rot) { t.rotation = rot.filter(x => x !== id); if (!t.rotation.length) t.rotation = null; } speichern(); schliesseSheet(); render(); UI.rueck = () => { t.plaene[id] = alt; t.rotation = rot; }; toast(`<span>${esc(alt.name)} gelöscht</span><button data-a="rueck">Rückgängig</button>`, 'mit-rueck', 6000); },
+  'plan-reset': () => { delete Z.training.plaene[UI.plan.id]; UI.plan.offen = -1; speichern(); planZeigen(); render(); toast('Wieder wie am Anfang.'); },
+  'pl-offen': el => { const i = +el.dataset.i; UI.plan.offen = UI.plan.offen === i ? -1 : i; planZeigen(); },
+  'pl-saetze': el => { const i = +el.dataset.i; planAendern(UI.plan.id, p => { p.uebungen[i].saetze = clamp(satzZahl(Z, p.uebungen[i]) + +el.dataset.wert, 1, 10); }); vibriere(10); planZeigen(); render(); },
+  'pl-hoch': el => { const i = +el.dataset.i; planAendern(UI.plan.id, p => { const [u] = p.uebungen.splice(i, 1); p.uebungen.splice(i - 1, 0, u); }); UI.plan.offen = i - 1; planZeigen(); render(); },
+  'pl-weg': el => { planAendern(UI.plan.id, p => { p.uebungen.splice(+el.dataset.i, 1); }); UI.plan.offen = -1; planZeigen(); render(); },
+  'pl-tausch': el => uwAuf({ zweck: 'plan', plan: UI.plan.id, i: +el.dataset.i }), 'pl-plus': () => uwAuf({ zweck: 'plan', plan: UI.plan.id, i: null }),
   'pause-weg': () => { clearInterval(pauseUhr); const el = $('#wo-pause'); if (el) el.hidden = true; },
   'nach-training': () => { schliesseSheet(); UI.tab = 'koerper'; UI.kbModus = 'level'; render(); window.scrollTo(0, 0); },
   'einheit-del': el => { aktion(() => { Z.training.einheiten = Z.training.einheiten.filter(x => x.id !== el.dataset.id); }); toast('Einheit gelöscht.'); },
@@ -6931,10 +7233,27 @@ document.addEventListener('input', ev => {
   } else if (was === 'satz-kg' || was === 'satz-wdh') {
     const l = Z.training.laufend; if (!l) return;
     const s = l.uebungen[+el.dataset.u].saetze[+el.dataset.s], n = zahl(el.value);
-    if (was === 'satz-kg') s.kg = n == null ? null : clamp(n, 0, 500); else s.wdh = n == null ? 0 : clamp(Math.round(n), 0, 100);
+    if (was === 'satz-kg') s.kg = n == null ? null : clamp(n, 0, 500); else s.wdh = n == null ? 0 : clamp(Math.round(n), 0, UEBUNGEN[l.uebungen[+el.dataset.u].id].sek ? 600 : 100);
     speichern();
+  } else if (el.id === 'uw-suche') { UI.uw.suche = el.value; $('#uw-liste').innerHTML = uwListe(); document.querySelectorAll('.uw-filter .wahl').forEach(b => b.classList.toggle('an', !el.value.trim() && b.dataset.wert === UI.uw.gruppe)); }
+  else if (el.id === 'pl-name') { const n = el.value.trim().slice(0, 40); if (n) { planAendern(UI.plan.id, p => { p.name = n; }); render(); } }
+  else if (el.dataset && el.dataset.pl) {
+    const uid = el.dataset.id, b = Object.assign({}, bereichVon(Z, uid)), n = zahl(el.value); if (!(n >= 1 && n <= 600)) return; b[el.dataset.pl] = Math.round(n);
+    if (b.von <= b.bis) { Z.training.bereich[uid] = { von: b.von, bis: b.bis }; speichern(); render(); }
   }
 });
+document.addEventListener('change', ev => {
+  const el = ev.target;
+  if (el.id === 'pl-rot') { const t = Z.training, id = UI.plan.id, rot = rotationVon(Z).filter(x => x !== id); if (el.checked) rot.push(id); if (!rot.length) { el.checked = true; toast('Ein Training muss im Wechsel bleiben.'); return; } t.rotation = rot; speichern(); render(); }
+  else if (el.dataset && el.dataset.pl) { // nicht neu zeichnen, sonst geht der Tipp auf den nächsten Knopf verloren
+    const uid = el.dataset.id, b = bereichVon(Z, uid), U = UEBUNGEN[uid], k = el.closest('li').querySelector('.es-name small'); el.value = b[el.dataset.pl]; if (k) k.textContent = `${b.von}–${b.bis} ${U.sek ? 'Sek.' : 'Wdh.'}${U.seite ? ' je Seite' : ''}`;
+  }
+});
+FORMULARE.uebung = f => {
+  const n = UI.uw.neu, E = f.elements, name = E.name.value.trim().slice(0, 40), von = Math.round(zahl(E.von.value)), bis = Math.round(zahl(E.bis.value)); if (!name) return;
+  if (!(von >= 1 && bis >= von && bis <= 600)) { toast('„Von“ muss kleiner sein als „bis“.', 'fehler'); return; }
+  const x = { id: erstelleId('e'), name, gruppe: n.gruppe, von, bis, art: n.art, weg: false }; Z.training.eigene.push(x); meldeEigene(Z.training); speichern(); toast(`„${esc(name)}“ angelegt.`, 'erfolg'); uwNimm(x.id);
+};
 document.addEventListener('change', ev => {
   if (ev.target.id === 'sport-art') { const s = SPORTARTEN.find(x => x.id === ev.target.value), m = $('#sport-min'); if (s && m) m.value = s.min; }
 });
@@ -7332,13 +7651,18 @@ async function essenFotos(el) {
   } catch (e) { console.warn('Scan', e); M.fehler = navigator.onLine === false ? 'Für den ersten Scan brauchst du Internet. Such dein Essen solange unten.' : inClaude() ? 'Claude konnte das Foto gerade nicht ansehen. Such dein Essen unten.' : 'Das Foto ließ sich nicht auswerten. Such dein Essen unten.'; }
   M.laden = null; if (UI.mahl === M && UI.sheet === 'essen' && $('#sheet-root .sheet')) essenZeigen();
 }
+/* Zahlen auffrischen, ohne neu zu zeichnen: sonst geht der Tipp auf den nächsten Knopf verloren */
+function mahlZahlen() {
+  const l = UI.mahl.liste, w = l.map(x => essenWert(x)), s = $('.es-summe p'); document.querySelectorAll('.es-liste > li').forEach((li, i) => { if (!l[i]) return; li.querySelector('.es-name small').textContent = `${fmtZahl(w[i].kcal)} kcal, ${w[i].protein} g Protein`; li.querySelector('[data-es]').value = mengeZahl(l[i].einheit === '100 g' ? l[i].n * 100 : l[i].n); });
+  if (s) s.innerHTML = `<b>${fmtZahl(w.reduce((a, x) => a + x.kcal, 0))} kcal</b> ${w.reduce((a, x) => a + x.protein, 0)} g Protein, geschätzt`;
+}
 function essenZahl(i, n) { const x = UI.mahl.liste[i]; if (!x || !Number.isFinite(n)) return; x.n = Math.min(60, Math.max(.1, Math.round(n * 100) / 100)); }
 
 document.addEventListener('input', e => { if (e.target.id === 'es-suche') { UI.mahl.suche = e.target.value; UI.mahl.neu = null; feldHoehe(e.target); essenTrefferNeu(); } });
 document.addEventListener('keydown', e => { if (e.target.id === 'es-suche' && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); e.target.blur(); } });
 function feldHoehe(f) { f.style.height = 'auto'; f.style.height = Math.min(180, f.scrollHeight + 2) + 'px'; }
 document.addEventListener('focusin', e => { if (e.target.id === 'es-suche') setTimeout(() => e.target.closest('.feld').scrollIntoView({ block: 'start', behavior: reduzierteBewegung() ? 'auto' : 'smooth' }), 260); });
-document.addEventListener('change', e => { const t = e.target; if (t.id === 'es-foto') essenFotos(t); else if (t.dataset && t.dataset.es != null) { const x = UI.mahl.liste[+t.dataset.es], n = zahl(t.value); if (x && n > 0) essenZahl(+t.dataset.es, x.einheit === '100 g' ? n / 100 : n); essenZeigen(); } });
+document.addEventListener('change', e => { const t = e.target; if (t.id === 'es-foto') essenFotos(t); else if (t.dataset && t.dataset.es != null) { const x = UI.mahl.liste[+t.dataset.es], n = zahl(t.value); if (x && n > 0) essenZahl(+t.dataset.es, x.einheit === '100 g' ? n / 100 : n); mahlZahlen(); } });
 Object.assign(HANDLER, {
   'es-auf': () => essenAuf(), 'es-suchen': () => { essenAuf(); $('#es-suche').focus(); },
   'es-offen': el => { const i = +el.dataset.i; UI.mahl.offen = UI.mahl.offen === i ? -1 : i; essenZeigen(); },

@@ -63,6 +63,12 @@ Live: https://solerooo.github.io/mampf-dojo/ (GitHub Pages, Branch `main`, Root)
 - **Neu in 2.6.0, Einträge ändern:** `tagesEintraege(z, datum)` liefert alles, was für den Tag zählt (abgehakte Plan-Mahlzeiten und Extras). Die Liste „Heute gegessen“ muss immer
   dieselbe Summe zeigen wie `tagesUebersicht`. Extras haben ihre Menge in `m`, ältere nur im Text (`eintragMenge` liest beides). `slot.anteil` = gegessener Teil einer Plan-Mahlzeit.
   Entfernen läuft über `eintragWeg` und lässt sich rückgängig machen.
+- **Neu in 2.7.0, Training:** `UEBUNGEN_ROH` (rund 120 Übungen, eine Zeile je Übung: Gruppe, Bereich, Eigenschaften, Muskelanteile, Technik-Tipp), `REIHEN` (leicht nach schwer),
+  `PLAENE` (fertige Trainings), `ROTATION` (Wechsel an den Trainingstagen). Plan-IDs und Übungs-IDs nie umbenennen, der Verlauf hängt daran.
+  `naechsterPlan` nimmt das Training, das am besten zu `PAUSE_TAGE` und Muskelkater (`Z.training.weh`) passt, `einheitHeute` lässt schmerzende Muskeln weg und füllt aus `ERSATZ` auf.
+  Geänderte und eigene Trainings liegen in `Z.training.plaene`, eigene Übungen in `Z.training.eigene` (`meldeEigene` trägt sie in `UEBUNGEN` ein), Wiederholungsbereiche in `Z.training.bereich`.
+  Alles davon läuft beim Laden durch `pruefeTraining`. Namen eigener Übungen immer mit `esc()` ausgeben.
+- **Nach einer Zahleneingabe nie im `change`-Ereignis neu zeichnen:** Der Tipp auf den nächsten Knopf geht sonst verloren. Werte an Ort und Stelle auffrischen (`mahlZahlen`).
 - **`.nojekyll` nicht löschen:** Die Seite ist fertig gebaut, GitHub Pages soll sie direkt ausliefern statt über Jekyll.
 - **Icon und Name:** iOS ändert beides an einer abgelegten Web-App nie. Dafür gibt es `umzugSheet` (Stand kopieren, neu ablegen, Stand einfügen).
 - Vollbild-Ebenen heißen `.vollbild` (Klasse `.voll` ist für breite Knöpfe vergeben). Uhrzeit immer über `stunde()` lesen (Tests setzen `UI.stundeTest`).
