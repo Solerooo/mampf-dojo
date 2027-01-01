@@ -78,6 +78,10 @@ Live: https://solerooo.github.io/mampf-dojo/ (GitHub Pages, Branch `main`, Root)
   `MASKEN_NEU` sagt, was neu ist. `rangInfo(level)`, `maskeNr(level)`, `maske(level, klasse)`. Nach Level 50 bleibt die letzte Maske („Legende V +3“). Die XP je Level sind unverändert.
   `aufstiegSzene(level, neu)`: neuer Rang = alte Maske zerspringt, neue Stufe = alte Maske glüht auf und kommt ausgebaut zurück. Die Masken liegen wie die Scroll-Bilder im Cache `dojo-scroll-1`,
   die nächste wird vorgeladen (`maskeVorladen`). Gesperrte Masken zeigt die Leiter nur als Umriss.
+- **Neu in 2.10.0, Athletenplan:** `PROGRAMME` (athlet: O1, TB, SK, HX an Mo, Di, Do, Sa; muskeln: O1, BG, O2), gewählt in `training.programm`; ein eigener `rotation` geht vor. Alte Stände stellt `neuesProgramm` um und friert vorher alle alten Wochenziele in `training.ziele` ein, sonst gingen gewonnene Wochen nachträglich verloren.
+  Pläne: `'id:4'` = vier Sätze (`soll`, im Comeback einer weniger), `'@1'`/`'@2'` = Übung der aktuellen Stufe des Fokus-Skills, aufgelöst nur in `planVon`. `SKILLS`: Stufen `[Übung, Menge in einem Satz]`, `skillStand` liest sie aus den Einheiten, „Kann ich schon“ steht in `training.skills.kann` und gibt keine XP. Reihenfolge der Stufen nie ändern.
+  Übungen mit Flag `d` zählen in Metern (`U.meter`), immer `zaehltIn(U)` und `hoechstens(U)` benutzen. `athletStand` = Sätze der Woche je Fähigkeit (`GUETE`). Ein Hyrox-Kurs ab 30 Minuten zählt als HX-Tag und als Beintraining (`spaeter`).
+- **Neu in 2.10.0, Form:** `formStand` zeigt auf der Körper-Seite, was gerade abbaut, was als Nächstes dran ist, und das Gewicht mit Eingabe. Muskeln (ab Tag 8) und die fünf Werte sinken, XP, Level und Masken nie.
 - **Nach einer Zahleneingabe nie im `change`-Ereignis neu zeichnen:** Der Tipp auf den nächsten Knopf geht sonst verloren. Werte an Ort und Stelle auffrischen (`mahlZahlen`).
 - **`.nojekyll` nicht löschen:** Die Seite ist fertig gebaut, GitHub Pages soll sie direkt ausliefern statt über Jekyll.
 - **Icon und Name:** iOS ändert beides an einer abgelegten Web-App nie. Dafür gibt es `umzugSheet` (Stand kopieren, neu ablegen, Stand einfügen).
